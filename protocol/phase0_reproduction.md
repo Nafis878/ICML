@@ -121,3 +121,23 @@ this session; the definitions below are the ones those checks used, and are not 
 
 The three failures above (one identified reversal, the run time, and "A_det >= 0.98") are
 corrected in the text to the logged values and listed in `audit/phase0_report.md`.
+
+## Amendment 5 (2026-12-23, before resuming the rerun)
+
+The full rerun into `results_rerun/` (started 2026-12-22 23:53) was killed from outside at about
+01:29 during stage 5b, the deep extension of the classification study (readmission, seed 2); no
+stage reported an error at that point and no process survived (the editor session that owned it
+restarted). The deep stage checkpoints each completed (dataset, seed) in
+`results_rerun/cls_deep/_resume_done.csv` (readmission seeds 0 and 1 were complete).
+
+Procedure: no completed stage is repeated and no output is edited. The remaining commands of
+`run_all.ps1`, unchanged (deep extension with its existing `--resume` flag, deep comparison,
+Prophet Arena, WN18RR, derived totals, figures), are run into the same directory, each logged to
+`results_rerun/run_stages.txt` after a line that marks the resumption. The four recount stages
+that were added to `run_all.ps1` after the interrupted instance had read it
+(`flusight_vintage_unknown.py`, `flusight_season_coverage.py`, `iclr_counts.py`,
+`data_counts.py`) are run first, with the arguments `run_all.ps1` gives them.
+
+Pass rule unchanged: every number in the text, recomputed from `results_rerun/` by
+`code/audit_numbers.py`, equals the printed value at its printed precision. Every mismatch is
+listed in `audit/phase0_report.md`; nothing is tuned.
