@@ -65,3 +65,11 @@ them from the same data and write new result files; nothing existing is overwrit
   It is removed from the text rather than recomputed, and listed as untraced in the report.
 - The registry is the Python file `audit/numbers_registry.py` (not a CSV), so that each source
   expression is code that `code/audit_numbers.py` evaluates.
+
+## Amendment 2 (written before the ICLR recount was run)
+
+| script | output | printed values it must reproduce |
+|---|---|---|
+| `code/iclr_counts.py` | `results/rebuild_iclr/exp_aiscientist_counts.csv` | 500 submissions; 87 with maximum rating at most 5, none accepted; 316 negatives ($\rho=87/316$) |
+
+Same pass/fail rule as Amendment 1.
