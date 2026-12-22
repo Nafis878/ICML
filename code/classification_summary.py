@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Summary tables of the classification study (revision 4), from exp_J_cls_*.csv only.
+"""Summary tables of the classification study, from exp_J_cls_*.csv only.
 
 Writes
   results/exp_J_cls_summary.csv       one row per (dataset, rule): support, ranking stability,

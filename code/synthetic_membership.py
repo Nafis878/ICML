@@ -1,5 +1,5 @@
 ﻿#!/usr/bin/env python3
-"""Controlled study of imperfect feasibility identification (revision 4, Theorem T4).
+"""Controlled study of imperfect feasibility identification (the robust-certificate theorem).
 
 Each replicate: n units, positive share 0.2, true determined negatives D (share rho of the
 negatives). Eight models: positives ~ N(mu_k, 1), attainable negatives ~ N(0, 1), determined

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Timing audit of the electricity-share rule (rev. 4): Category I or II?
+"""Timing audit of the electricity-share rule: Category I or II?
 
 Rule (protocol/protocol.json): Y = 1[outc > g * base] with shares in [0, 1], where base is the
 mean share over the 3 years ending at origin t and outc the mean over t+1..t+3. A unit with

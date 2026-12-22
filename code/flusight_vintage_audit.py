@@ -1,5 +1,5 @@
 ﻿#!/usr/bin/env python3
-"""Feasibility-timing audit for FluSight (taxonomy of determined support, revision 4).
+"""Feasibility-timing audit for FluSight (taxonomy of determined support).
 
 The paper's rule flags a rate-change category as impossible from the baseline count of the
 week before the reference date (`fa.annotate_determined`). That baseline is read from the

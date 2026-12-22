@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""How much disclosure would real leaderboards need? (revision 4, Theorem 3 on real data)
+"""How much disclosure would real leaderboards need? (the disclosure theorem on real data)
 
 For every model, the remainder score R (the mean kernel on the non-honest part: A_det for
 determined negatives) is recovered from the reported and honest scores, R = (M - wH)/(1 - w).

@@ -86,8 +86,8 @@ audit thirteen public benchmarks and find that where impossible outcomes are com
 scores establish almost nothing: on WN18RR link prediction a quarter of the scored candidates are
 impossible and published MRR orders no pair of six models, and on a nine-season influenza
 forecasting benchmark $230$ orderings that were significant after Holm correction reverse. No pair
-certified from published scores ever reversed, and three bits per model certify $52$ times more
-pairs than the scores alone.
+certified from published scores ever reversed, and three bits per model certify $4.1$ times as
+many pairs as the scores alone.
 \end{abstract}
 
 %=====================================================================
@@ -152,11 +152,12 @@ data vintages, and run the audit of \cref{fig:method} on each (\cref{sec:exp}). 
 outcomes are common, published scores establish almost nothing. On WN18RR, a standard
 link-prediction benchmark, $23.5\%$ of the scored candidates are impossible by WordNet's own
 structure: published MRR and Hits@$k$ order none of the $15$ pairs of six released models, and
-$37$--$42\%$ of every gap to the weakest model disappears once those candidates are removed. On an
+$37$--$42\%$ of every MRR gap to the weakest model disappears once those candidates are removed. On an
 influenza forecasting benchmark, $230$ orderings that were significant after Holm correction
 reverse. Where impossible outcomes are rare, as in tabular classification, published scores
 certify most pairs and model selection never changed. No pair certified from published scores
-ever reversed, and three bits per model certify $52$ times more pairs than the scores alone.
+ever reversed, and three bits per model certify $4.1$ times as many pairs as the scores alone
+($52$ times as many on the FluSight Network).
 
 \textbf{Contributions.}
 \begin{itemize}\itemsep1pt
@@ -493,8 +494,8 @@ tabular families added afterwards \citep{gorishniy2021} change none of this.
 brackets; all boards, with Kendall's $\tau$, in \cref{tab:stabfull}). Win: boards whose honest
 leader differs from the reported one. Leaders: median number of possible honest leaders.
 Certified pairs: from published scores (L0) and with three bits per model (K$=8$; reversals
-identified in brackets). Five others: readmission cross-validation, electricity, vaccination
-(rule falsified), lineages and ICLR, summed.}
+identified in brackets). Four others: readmission cross-validation, electricity, lineages and
+ICLR, summed. The vaccination grid, whose rule is falsified, is excluded from every total.}
 \label{tab:stab}
 \vskip 0.03in
 \centering\scriptsize\setlength{\tabcolsep}{2.4pt}
@@ -507,7 +508,7 @@ FSN (II, 30) & .63 & 3 & 1{,}004/10{,}530 & 27 & 70 & 3{,}642 (24)\\
 WN18RR, AUC (I, 1) & .235 & 0 & 0/15 & 6 & 0 & 5 (0)\\
 Prophet A.\ (I, 1) & .018 & -- & --/276 & 17 & 102 & --\\
 Classif.\ (I/III, 25) & .020 & 0 & 20/3{,}825 & 15 & 1{,}467 & 2{,}860 (0)\\
-Five others (23) & .002--.28 & 0 & 12/783 & -- & 285 & 517 (0)\\
+Four others (14) & .002--.28 & 0 & 12/459 & -- & 163 & 295 (0)\\
 \bottomrule
 \end{tabular}
 \vskip -0.12in
@@ -515,7 +516,7 @@ Five others (23) & .002--.28 & 0 & 12/783 & -- & 285 & 517 (0)\\
 
 \textbf{Where impossible outcomes are common, published scores establish almost nothing}
 (\cref{tab:stab}). On both hubs, WN18RR and ICLR nearly every model remains a possible honest
-leader, and on $6$ of the $12$ boards with $\rho>0.25$ (and $K\le22$, where we count exactly)
+leader, and on $6$ of the $9$ boards with $\rho>0.25$ (and $K\le22$, where we count exactly)
 every one of the $K!$ rankings is consistent with the published scores. Where $\rho$ is small
 relative to the gaps, published scores certify most pairs.
 
@@ -525,7 +526,8 @@ reported leader on $3$ of the $30$ FSN boards and on no other board (\cref{fig:m
 
 \textbf{A few bits change this.} Three bits per model certify $3{,}642$ instead of $70$ FSN pairs,
 more than two threshold counts per model ($3{,}128$), and identify $24$ reversals, which no amount
-of published scores can. Six bits identify $511$, including $112$ of the $230$ Holm-significant
+of published scores can. Over all boards of \cref{tab:stab}, three bits certify
+$7{,}130$ pairs against $1{,}751$ from published scores. Six bits identify $511$, including $112$ of the $230$ Holm-significant
 ones. On WN18RR, one disagreement rate per pair ($D_{ij}$ between $0.10$ and $0.19$) certifies $8$
 of the $15$ AUC pairs, more than three bits per model ($5$) and fewer than four ($11$); no
 certificate is wrong.
@@ -541,13 +543,14 @@ certificates (\cref{prop:popmain}) are stricter: $20$ of $10{,}530$ FSN pairs an
 \centering
 \includegraphics[width=\textwidth]{figs/fig1_overview.pdf}
 \caption{\textbf{Impossible outcomes and what published scores identify.} \textbf{A}~A
-\textsc{FluSight} item with last week's count of $6$: both decrease categories need a fall of at
+schematic \textsc{FluSight} item with last week's count of $6$: both decrease categories need a fall of at
 least $10$. \textbf{B}~\Cref{thm:rankidmain} on one real board (2024--25, one-vs-rest AUC for
 \textsf{decrease}, $13$ teams, $\rho=0.22$). Grey: identified interval of each team's honest AUC
 from its published score alone. Blue: with two threshold counts per team
 (\cref{thm:disclosuremain}). The honest value (orange) always lies inside. From scores alone $12$
-teams can be the honest leader; with the counts, one. \textbf{C}~Every real pairwise comparison
-on both hubs, the grid, readmission, lineages and the classification study. Pairs above
+teams can be the honest leader; with the counts, one. \textbf{C}~Every pair with honest scores on the
+boards of \cref{tab:stab} ($15{,}561$ pairs; Prophet Arena publishes no forecasts, and the
+falsified vaccination grid is excluded). Pairs above
 $|\Drep|=\rho$ are certified from published scores; none reordered. Outlined diamonds are
 orderings that were significant after a Holm correction over all pairs of their benchmark before
 determined units were removed and reversed after.}
@@ -572,7 +575,7 @@ confidence sets \citep{hansen2011} and comparisons across data sets
 \emph{identification} uncertainty that persists with infinite data; \cref{prop:popmain} combines
 the two. \emph{Skill and proper scores.} The reference forecast matters
 \citep{murphy1988,mason2004,hamill2006}; proper scoring \citep{brier1950,gneiting2007} underlies
-hub evaluation \citep{reich2019,bracher2021}. \emph{Leaderboard reliability.} Leakage
+hub evaluation \citep{reich2019pnas,bracher2021}. \emph{Leaderboard reliability.} Leakage
 \citep{kaufman2012,kapoor2023}, label errors \citep{northcutt2021}, reuse \citep{recht2019},
 variance \citep{agarwal2021} and spectrum effects \citep{ransohoff1978,janes2009} need predictions
 or re-runs. In link prediction, type constraints \citep{krompass2015} and semantic-validity
@@ -669,7 +672,7 @@ We have not evaluated the proposals with benchmark maintainers.
 (\cref{lem:hm,thm:rankid,thm:reversal,thm:disclosure}) hold for whatever partition the counts
 refer to (\cref{prop:needs}). The category decides what that partition means and which
 transfer result (\cref{thm:robust}) is needed. The full audit, with sources for every number,
-is \texttt{review/feasibility\_audit.md}.
+is in the supplementary archive (\texttt{docs/feasibility\_audit.md}).
 
 \begin{table}[h]
 \caption{Feasibility audit. E: exact; T: timely (\cref{def:categories}). $^*$exact relative to the benchmark's features, but the feature is post-call; $^\ddagger$timing auditable only for origins 2020--22.}
@@ -680,13 +683,13 @@ is \texttt{review/feasibility\_audit.md}.
 benchmark & rule & timing & cat. & validation / failures & guarantee and limits\\
 \midrule
 FluSight (CDC) & decrease categories need a count fall $\ge10$ and a rate fall; impossible below $\max\{10,\text{thr}\cdot\text{pop}/10^5\}$ & baseline count is revised: measured from \texttt{as\_of} vintages & II & final: 0 of 46{,}146 flagged rows positive; real time (lenient): 29 of 24{,}984; baseline revised in 44--79\% of audited rows; 33\% of rows lack a vintage & robust certificate with real-time $w$ (\cref{thm:robust}); unaudited rows excluded\\
-FluSight Network & peak $\ge\tau$ once the running maximum reaches $\tau$ (determined positives) & ILINet revised; vintages for all 99 region-seasons & II & final: 0 contradictions; real time: 61 of 6,677 flags wrong (CP bound 0.011), 277 of 15,895 memberships flip (CP bound 0.019) & robust certificate (51 of 70 kept); all results recomputed with real-time membership\\
+FluSight Network & peak $\ge\tau$ once the running maximum reaches $\tau$ (determined positives) & ILINet revised; vintages for all 99 region-seasons & II & final: 0 contradictions; real time: 61 of 6{,}677 flags wrong (CP bound 0.011), 277 of 15{,}895 memberships flip (CP bound 0.019) & robust certificate (51 of 70 kept); all results recomputed with real-time membership\\
 Readmission (UCI 296) & discharge disposition expired (codes 11, 19, 20, 21) & recorded at discharge & I & 0 of 1{,}652 readmitted & exact; coding errors not excluded\\
 Bank (UCI 222) & duration $=0\Rightarrow$ no (documented by the donors) & duration is known only after the call & I$^*$ & 0 of 4 & exact relative to the benchmark's features; $\rho\approx10^{-4}$\\
 Classification, learned rules & single-feature rule, zero training counterexamples, largest coverage & features at prediction time & III & test counterexamples and CP bound per seed (\cref{app:cls}) & probabilistic (\cref{thm:robust}iv)\\
 Electricity (OWID) & share of generation $\le1$ & shares are revised; first-published values from the 33 versions in the data's git history & I$^\ddagger$ & 0 counterexamples; origins 2020--22: 0 of 475 memberships change at any $g$ (CP bound 0.006), median revision of the baseline 0.002 & exact; earlier origins predate the version history\\
-Vaccination (OWID) & coverage $\le1$ (protocol) & current release & -- & falsified: coverage above 1 in 4 series (e.g.\ $1.196$), one counterexample in 6 of 9 settings, all at origins the pre-fixed filter excludes & no evaluated score affected; the protocol's bound is wrong\\
-Lineages (Nextstrain) & baseline global share $>0.1$ cannot grow tenfold & sequences arrive late: real-time counts rebuilt from submission dates (median 52\% submitted by the origin) & II & final: 0 of 100; real time: 0 of 97 flags wrong (CP bound 0.030); 33 of 43,189 memberships change (18 misses, 15 false flags) & robust certificate keeps all 87; exploratory specification\\
+Vaccination (OWID) & coverage $\le1$ (protocol) & current release & -- & falsified: coverage above 1 in 4 series (up to $1.269$), one counterexample in 6 of 9 settings, all at origins the pre-fixed filter excludes & no evaluated score affected; the protocol's bound is wrong\\
+Lineages (Nextstrain) & baseline global share $>0.1$ cannot grow tenfold & sequences arrive late: real-time counts rebuilt from submission dates (median 52\% submitted by the origin) & II & final: 0 of 100; real time: 0 of 97 flags wrong (CP bound 0.030); 33 of 43{,}189 memberships change (18 misses, 15 false flags) & robust certificate keeps all 87; exploratory specification\\
 ICLR reviews & maximum rating $\le5\Rightarrow$ rejected & reviews precede decision & III & 0 of 87, in sample (CP bound 0.034) & illustration only\\
 WN18RR (link prediction) & candidate's part-of-speech pair with the anchor is never linked by the relation's pointer in WordNet~3.0 & fixed by the source database before any model is scored & I & 0 of 93{,}003 triples in any split; rule read from all 377{,}592 pointers & exact; conservative for 232 ambiguous offsets (\cref{app:external})\\
 Prophet Arena (LLMs) & Kalshi market settled before the event's snapshot (first pre-close submission) & Kalshi's public settlement times & I & settled result equals the recorded outcome on all 35{,}670 markets; 854 settled & measured on the public sample only; the evaluator's liquidity filter leaves 2 settled markets\\
@@ -809,7 +812,8 @@ FT-Transformer: one token per original feature (the one-hot columns of a categor
 share a token), token width $16/32/64$, $1/2/2$ pre-norm layers, four heads. Both: AdamW, binary
 cross-entropy, batch $512$, early stopping on an internal stratified $10\%$ of the training split
 (the study's validation split stays reserved for selection), standardised inputs, fixed seeds;
-PyTorch on eight CPU threads, $3.0$ hours for all eight families. The six original families
+PyTorch on eight CPU threads; model fitting took $2.2$ hours for all eight families (sum of the
+per-configuration times in the run log). The six original families
 reproduce the pre-registered run to within $1.8\times10^{-7}$ AUC and give the same $1{,}467$
 certified and $20$ reversed pairs. Mean honest test AUC of the best deep family against the best
 overall: readmission $0.6665$ (FT-Transformer) against $0.6672$ (XGBoost); Covertype $0.9335$
@@ -828,21 +832,23 @@ expired encounters; of the $6{,}900$ pairs, $44$ reverse, none significantly.
 from the latest \texttt{as\_of} vintage of \texttt{target-data/time-series} at most $\ell$ days
 before the reference date, with $\ell=3$ (strict, Wednesday deadline) or $\ell=0$ (lenient).
 The rule is then recomputed with the hub's thresholds. Rows with a known real-time baseline:
-$111{,}800$ (strict) and $118{,}160$ (lenient) of $175{,}495$. Lenient, four seasons: both rules
+$111{,}800$ (strict) and $118{,}160$ (lenient) of $175{,}495$. Lenient, three full seasons and part of a fourth: both rules
 flag $24{,}110$ rows; $22{,}036$ are flagged only on final data ($21{,}935$ because the real-time
 baseline is unknown); $874$ only in real time. Real-time counterexamples: $29$ (strict: $46$ of
 $23{,}836$ flagged). Real-time panels: $366$ non-reference pairs per class; median $\rho$
 $0.252$ (final) and $0.261$ (real time) for \textsf{decrease}, $0.690$ and $0.725$ for
-\textsf{large decrease}; real-time $\pi\le0.018$. Reordered pairs: $11$ vs $12$
+\textsf{large decrease}; largest real-time $\pi$ $0.018$. Reordered pairs: $11$ vs $12$
 (\textsf{decrease}); $42$ vs $44$ (lenient) and $43$ vs $46$ (strict) for \textsf{large
 decrease}.
 
 \paragraph{Two-count disclosure, sensitivity.} Non-reference pairs certified with the counts
 of \cref{thm:disclosure}(iv): \textsc{FluSight} $265$, $293$, $219$ at $t=0.001,0.01,0.05$;
-FluSight Network $3{,}007$, $3{,}128$, $3{,}194$. Certified and reordered: $0$ at every
-threshold. Every count interval contains the honest AUC. For the seven models behind the
-second hub's reversals, the median width of the disclosed $\Adet$ interval is $1.0$, against
-$0.057$ for the other models. This is why the counts identify no reversal.
+FluSight Network $3{,}007$, $3{,}128$, $3{,}194$. Every count interval contains the honest AUC.
+The counts identify no reversal on \textsc{FluSight} at any threshold; on FluSight Network they
+identify none at $t=0.001$ or $0.01$ and $1$ at $t=0.05$, between two models outside the seven
+below. For the seven models behind the second hub's reversals, the median width of the disclosed
+$\Adet$ interval at $t=0.01$ is $1.0$, against $0.057$ for the other models. This is why the
+counts identify none of the reversals that involve them.
 
 \paragraph{FluSight Network.} Component forecasts of $27$ models, 2010/11--2018/19, with the
 season's peak ILI percentage in $131$ bins. Panels hold all $27$ models on $308$--$363$ identical
@@ -852,8 +858,7 @@ determined set computed from final values. On final data, of the $1{,}004$ stric
 significant for $230$ after Holm over all pairs and for $450$ under Benjamini--Hochberg; by
 $\tau=2,\dots,6$ the Holm count is $1$, $14$, $51$, $75$, $89$. A further $41$ pairs ($33$ of
 them Holm-significant) become exact ties, typically two honest AUCs of $1.0$ on a small
-attainable set, and $4$ reported ties separate. An earlier version of this analysis counted
-the ties as reversals ($1{,}049$ and $263$). The seven models with median $\Adet<0.9$ appear in
+attainable set, and $4$ reported ties separate. The seven models with median $\Adet<0.9$ appear in
 $99.6\%$ of the Holm-significant reversals and in $45.9\%$ of all pairs.
 
 \emph{Real-time membership.} ILINet as published in each weekly issue (Delphi Epidata
@@ -884,9 +889,8 @@ $0.78$, $0.76$), while the median team ranks them almost perfectly ($\Adet$ $0.9
 \label{app:flusight}
 
 \paragraph{Reproduction.} Report: categorical evaluation of 2026-12-17. Outcome file: the
-commit live on that date. Item-level ranked probability score, halved item-level Brier score
-and raw Brier skill against \textsf{FluSight-equal\_cat} match the published values at two
-decimals for $28/28$ models (maximum absolute differences $0.0045$, $0.0049$, $0.0049$).
+commit live on that date. Item-level ranked probability score and halved item-level Brier score match the published
+values at two decimals for $28/28$ models (maximum absolute differences $0.0045$ and $0.0049$).
 
 \paragraph{Skill by horizon.} Per-season balanced panels contain $15$, $13$, $13$ and $15$
 non-reference teams on $4{,}635$, $4{,}508$, $5{,}724$ and $1{,}556$ identical items. Against the
@@ -909,7 +913,8 @@ horizon ($0.012\to0.013$).
 \begin{table}[h]
 \caption{\textsc{FluSight} ensemble: published skill ($S_{\mathrm{hub}}$, uniform reference)
 and gap to the support-aware reference at horizons $0$ and $3$, and the team-level slope test
-(teams with a significantly steeper decline / teams).}
+(teams with a significantly steeper decline / teams). $^\dagger$Partial season: reference dates
+2026-10-10 to 2026-12-12 ($10$ weeks), the last scored in the hub snapshot.}
 \label{tab:seasons}
 \centering\small
 \begin{tabular}{@{}lccccc@{}}
@@ -917,9 +922,9 @@ and gap to the support-aware reference at horizons $0$ and $3$, and the team-lev
 season & $S_{\mathrm{hub}}$ h0 & gap h0 & $S_{\mathrm{hub}}$ h3 & gap h3 & steeper (sig.) \\
 \midrule
 2023--24 & 0.173 & 0.037 & 0.051 & 0.093 & 14/15 \\
-2024--25 & 0.321 & 0.019 & 0.341 & 0.034 & 10/13 \\
+2024--25 & 0.320 & 0.019 & 0.341 & 0.034 & 10/13 \\
 2025--26 & 0.404 & 0.027 & 0.426 & 0.053 & 12/13 \\
-2026--27 & 0.288 & 0.020 & 0.358 & 0.066 & 14/15 \\
+2026--27$^\dagger$ & 0.288 & 0.020 & 0.357 & 0.066 & 14/15 \\
 \bottomrule
 \end{tabular}
 \end{table}
@@ -948,8 +953,8 @@ seasons.}
 \begin{table}[h]
 \caption{\Cref{thm:rankidmain,thm:disclosuremain} on every leaderboard (number of boards in
 brackets); columns as in \cref{tab:stab}. Prophet Arena publishes no per-market forecasts, so
-only the published-score columns are computable. Vaccination: the rule as specified is
-falsified (\cref{tab:auditfull}).}
+only the published-score columns are computable. $^*$The vaccination rule as specified is
+falsified (\cref{tab:auditfull}); this row is excluded from every total.}
 \label{tab:stabfull}
 \centering\small
 \begin{tabular}{@{}lrcrrrrr@{}}
@@ -961,7 +966,7 @@ FSN (II, 30) & .63 & .83 (.56) & 3 & 1{,}004/10{,}530 & 27 & 70 & 3{,}642 (24)\\
 Classif.\ (I/III, 25) & .020 & 1.0 (.92) & 0 & 20/3{,}825 & 15 & 1{,}467 & 2{,}860 (0)\\
 Readm.\ CV (I, 2) & .018 & 1.0 (1.0) & 0 & 0/30 & 5.5 & 4 & 18 (0)\\
 Electricity (I, 9) & .20 & .94 (.89) & 0 & 10/324 & 8 & 72 & 183 (0)\\
-Vaccination ($\times$, 9) & .18 & 1.0 (1.0) & 0 & 0/324 & 8 & 122 & 222 (0)\\
+Vaccination ($\times$, 9)$^*$ & .18 & 1.0 (1.0) & 0 & 0/324 & 8 & 122 & 222 (0)\\
 Lineages (II, 2) & .002 & 1.0 (1.0) & 0 & 0/90 & 1 & 87 & 90 (0)\\
 ICLR (III, 1) & .28 & .73 & 0 & 2/15 & 6 & 0 & 4 (0)\\
 WN18RR, AUC (I, 1) & .235 & 1.0 & 0 & 0/15 & 6 & 0 & 5 (0)\\
@@ -979,9 +984,10 @@ pipeline from the public data, reproducing the original construction exactly ($4
 electricity windows over $36$ origins). Three deviations are logged: learned scorers are trained
 by forward chaining over origins; the protocol's duplicate scorer (an exact negation) is
 excluded; random forest, LightGBM and XGBoost are added. Every learned scorer is flattered
-($\Adet\ge0.98$; mean bias $0.036$--$0.039$ AUC for electricity, $0.006$--$0.009$ for
-vaccination). Of $648$ scorer pairs, $194$ are certified from published scores alone and $10$
-(all electricity) are reordered; none is both. The leader never changes.
+(mean $\Adet$ over the settings $0.98$--$1.00$; mean bias $0.036$--$0.039$ AUC for electricity, $0.006$--$0.009$ for
+vaccination). Of the $324$ electricity scorer pairs, $72$ are certified from published scores
+alone and $10$ are reordered; none is both. The vaccination grid ($324$ pairs, $122$
+certified, $0$ reordered) rests on a falsified rule and is excluded from every total. The leader never changes.
 \emph{Timing.} The data's git history holds $33$ versions of the electricity file
 (2020-09 to 2026-04). A (country, source, year) share counts as first published if it appears
 in the version that introduced that data year; series added later arrive with back-filled

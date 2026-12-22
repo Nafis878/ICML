@@ -1,4 +1,4 @@
-# Reproduces every result in the paper, in order. Windows PowerShell 5.1 or later.
+﻿# Reproduces every result in the paper, in order. Windows PowerShell 5.1 or later.
 # All data are public; no account or key is needed (a free Delphi key only speeds up step 4).
 # Usage:  powershell -ExecutionPolicy Bypass -File run_all.ps1 -Data D:\icml_data
 param(
@@ -76,8 +76,10 @@ Invoke-Py (Join-Path $C "flusight_seasons.py") --hub $hub --out $R --cache $cach
 Invoke-Py (Join-Path $C "flusight_reorder_sig.py") --hub $hub --out $R --cache $cache
 Invoke-Py (Join-Path $C "flusight_theory_checks.py") --hub $hub --cache $cache --out $R
 Invoke-Py (Join-Path $C "flusight_multiplicity.py") --hub $hub --cache $cache --out $R
-# rev. 4: real-time membership audit and robust certificates (E24, E25)
+# real-time membership audit and robust certificates (E24, E25)
 Invoke-Py (Join-Path $C "flusight_vintage_audit.py") --hub $hub --out $R
+Invoke-Py (Join-Path $C "flusight_vintage_unknown.py") --hub $hub --out $R
+Invoke-Py (Join-Path $C "flusight_season_coverage.py") --hub $hub --cache $cache --out $R
 Invoke-Py (Join-Path $C "flusight_realtime.py") --hub $hub --cache $cache --out $R
 
 # ---------------------------------------------------------------- 3. grid, readmission, external (E14-E19)
@@ -88,6 +90,7 @@ Invoke-Py (Join-Path $C "uci_readmission.py") --data (Join-Path $uci "x\diabetic
 Invoke-Py (Join-Path $C "synthetic_study.py") --out $R
 Invoke-Py (Join-Path $C "recheck_external.py") --results $R
 Invoke-Py (Join-Path $C "iclr_reviewer_analysis.py") --bench (Join-Path $Data "AI-Scientist\review_iclr_bench") --out (Join-Path $R "rebuild_iclr")
+Invoke-Py (Join-Path $C "iclr_counts.py") --bench (Join-Path $Data "AI-Scientist\review_iclr_bench") --out (Join-Path $R "rebuild_iclr")
 Invoke-Py (Join-Path $C "nextstrain_lineages.py") --counts (Join-Path $Data "pango_global.tsv.gz") --out $R
 
 # ---------------------------------------------------------------- 4. second hub (E21, E22, E26)
@@ -112,8 +115,10 @@ Invoke-Py (Join-Path $C "grid_vintage_audit.py") --repo $eg --git $git --energy 
 $meta = Join-Path $Data "ncov_open_metadata.tsv.zst"      # ~910 MB
 if (-not $SkipDownloads -and -not (Test-Path $meta)) { & curl.exe -sS -L -o $meta https://data.nextstrain.org/files/ncov/open/metadata.tsv.zst }
 Invoke-Py (Join-Path $C "lineage_vintage_audit.py") --meta $meta --counts (Join-Path $Data "pango_global.tsv.gz") --out $R
+Invoke-Py (Join-Path $C "data_counts.py") --energy-git $eg --git $git --vacc (Join-Path $Data "vaccinations.csv") --fsn $fsn `
+  --counts (Join-Path $Data "pango_global.tsv.gz") --meta $meta --bank (Join-Path $uci "bank\x\bank-additional\bank-additional\bank-additional-full.csv") --out $R
 
-# ---------------------------------------------------------------- 5. rev. 4 studies (E27-E29)
+# ---------------------------------------------------------------- 5. membership, classification and disclosure studies (E27-E29)
 Invoke-Py (Join-Path $C "classification_study.py") --uci $uci --protocol (Join-Path $PSScriptRoot "protocol\classification.json") --out $R
 Invoke-Py (Join-Path $C "classification_summary.py") --results $R
 Invoke-Py (Join-Path $C "synthetic_membership.py") --out $R
@@ -131,9 +136,12 @@ Invoke-Py (Join-Path $C "deep_compare.py") --main $R --deep $cd
 $pa = Join-Path $Data "prophet"; New-Item -ItemType Directory -Force $pa | Out-Null
 $pcsv = Join-Path $pa "subset_data_3000.csv"
 if (-not $SkipDownloads -and -not (Test-Path $pcsv)) { Invoke-WebRequest https://huggingface.co/datasets/prophetarena/Prophet-Arena-Subset-3000/resolve/main/subset_data_3000.csv -OutFile $pcsv }
-$pr = Join-Path $R "prophet"
+$pr = Join-Path $R "prophet"; New-Item -ItemType Directory -Force $pr | Out-Null
+# input, not a result: the leaderboard paper's published table, transcribed (yang2026prophet, Table 6)
+$ptab = Join-Path $pr "prophet_table6_published.csv"
+if (-not (Test-Path $ptab)) { Copy-Item (Join-Path $PSScriptRoot "results\prophet\prophet_table6_published.csv") $ptab }
 Invoke-Py (Join-Path $C "prophet_settled_audit.py") --csv $pcsv --cache (Join-Path $Data "kalshi_cache") --out $pr
-Invoke-Py (Join-Path $C "prophet_certify.py") --units (Join-Path $pr "exp_Q_prophet_units.csv") --table (Join-Path $pr "prophet_table6_published.csv") --out $pr
+Invoke-Py (Join-Path $C "prophet_certify.py") --units (Join-Path $pr "exp_Q_prophet_units.csv") --table $ptab --out $pr
 
 # ---------------------------------------------------------------- 5c. knowledge graph (E37)
 # WN18RR + WordNet 3.0 database + the six released LibKGE checkpoints (Ruffinelli et al. 2020), ~1 GB.
@@ -147,11 +155,17 @@ $kgfiles = @{ "wnrr.tar.gz" = "https://www.uni-mannheim.de/media/Einrichtungen/d
 foreach ($k in $kgfiles.Keys) { $p = Join-Path $kgr $k; if (-not $SkipDownloads -and -not (Test-Path $p)) { & curl.exe -sS -L --retry 3 -o $p $kgfiles[$k] } }
 foreach ($pair in @(@("wnrr.tar.gz", "wnrr"), @("WNdb-3.0.tar.gz", "wndb"))) { $dst = Join-Path $kg $pair[1]; if (-not (Test-Path $dst)) { New-Item -ItemType Directory -Force $dst | Out-Null; tar -xzf (Join-Path $kgr $pair[0]) -C $dst } }
 Invoke-Py (Join-Path $C "kg_pos_study.py") --data $kg --out (Join-Path $R "kg")
+Invoke-Py (Join-Path $C "kg_wordnet_counts.py") --data $kg --out (Join-Path $R "kg")
 # MovieLens (E38, exactness check of the release-year rule only); needs ml-1m.zip / ml-20m.zip in $Data\movielens
 # (GroupLens' TLS chain does not verify on some Windows trust stores: use colab/run_colab.py movielens)
 $ml = Join-Path $Data "movielens"; if (Test-Path (Join-Path $ml "ml-20m.zip")) { Invoke-Py (Join-Path $C "movielens_rule_check.py") --data $ml --out (Join-Path $R "movielens") }
 
-# ---------------------------------------------------------------- 6. figures
+# ---------------------------------------------------------------- 6. totals quoted in the paper (results\derived, rebuilt each run)
+Invoke-Py (Join-Path $C "board_pairs.py") --results $R
+Invoke-Py (Join-Path $C "paper_totals.py") --results $R
+Invoke-Py (Join-Path $C "paper_derived.py") --results $R
+
+# ---------------------------------------------------------------- 7. figures
 Invoke-Py (Join-Path $C "make_figures_v2.py") $R $FigDir
 Invoke-Py (Join-Path $C "fig_method.py") $FigDir
 Write-Host "done"

@@ -1,6 +1,6 @@
-% Full statements and proofs (revision 4). Included from paper.tex after \appendix.
+% Full statements and proofs. Included from paper.tex after \appendix.
 % Every statement is checked numerically in code/test_supportaudit.py (exhaustive small
-% cases and random search); the audit of the revision-3 results is in review/theorem_audit.md.
+% cases and random search).
 
 \section{Proofs and Further Results}
 \label{app:theory}
@@ -159,8 +159,8 @@ determined positive below (above) every negative; these placements do not change
 attainable block.
 \end{proof}
 \Cref{lem:hm} is the contaminated-sampling bound of \citet{horowitz1995} for a mixture
-with known weight, specialised to kernel means; we claim no novelty for it. Revision~3
-stated optimality only ``up to the lattice''; the endpoints are in fact attained exactly.
+with known weight, specialised to kernel means; we claim no novelty for it. Both
+endpoints are attained exactly, not only up to the lattice.
 
 \subsection{Identification of rankings}
 
@@ -258,8 +258,8 @@ iff the upper end for $i$ lies below the lower end for $j$, i.e.\
 $M_i-\rho\ell_i<M_j-\rho u_j$. 4. Solve \cref{eq:blend} for $\Datt$; the signs differ iff
 $\Drep(\Drep-\rho\Ddet)<0$; and $|\Ddet|\le B$.
 \end{proof}
-Part~1 corrects revision~3, which stated that model-specific shares can certify a reversal:
-they cannot. Only disclosure beyond published scores (part~3) can.
+In particular, model-specific shares cannot certify a reversal; only disclosure beyond
+published scores (part~3) can.
 
 \subsection{Dependent remainders}
 \label{app:dependent}
@@ -446,8 +446,7 @@ Unlike the confidence intervals of \citet{imbens2004} and \citet{stoye2009}, thi
 cover a point of an estimated identified set: it asks whether zero lies in the identified set
 of the honest difference, whose half-width $\rho B/(1-\rho)$ is known (or bounded) rather than
 estimated, so their uniformity problem at small widths does not arise; with $\rho$ estimated,
-the union bound in (b) is used. Revision~3's statement (intervals combined by a union bound,
-Holm ``on intervals'') is replaced by this test.
+the union bound in (b) is used.
 
 \begin{proposition}[Macro averages; sufficient condition]\label{prop:macro}
 If a reported score is a fixed-weight average $\sum_c\lambda_cM_{i,c}$ of components with

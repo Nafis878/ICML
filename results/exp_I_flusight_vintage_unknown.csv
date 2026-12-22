@@ -1,0 +1,17 @@
+vintage,rule,season,rows,final_only,final_only_baseline_unknown,final_only_baseline_known
+strict (Wed deadline),det_ld,2023-24,46200,2499,2462,37
+strict (Wed deadline),det_ld,2024-25,54565,4303,4291,12
+strict (Wed deadline),det_ld,2025-26,55120,3576,3570,6
+strict (Wed deadline),det_ld,2026-27,19610,1902,1899,3
+strict (Wed deadline),det_both,2023-24,46200,4853,4774,79
+strict (Wed deadline),det_both,2024-25,54565,8208,8176,32
+strict (Wed deadline),det_both,2025-26,55120,6733,6722,11
+strict (Wed deadline),det_both,2026-27,19610,3598,3594,4
+lenient (reference date),det_ld,2023-24,46200,2485,2462,23
+lenient (reference date),det_ld,2024-25,54565,3496,3484,12
+lenient (reference date),det_ld,2025-26,55120,3576,3570,6
+lenient (reference date),det_ld,2026-27,19610,1902,1899,3
+lenient (reference date),det_both,2023-24,46200,4815,4774,41
+lenient (reference date),det_both,2024-25,54565,6890,6845,45
+lenient (reference date),det_both,2025-26,55120,6733,6722,11
+lenient (reference date),det_both,2026-27,19610,3598,3594,4

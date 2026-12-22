@@ -1,4 +1,4 @@
-\begin{thebibliography}{57}
+\begin{thebibliography}{56}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -261,16 +261,10 @@ Recht, B., Roelofs, R., Schmidt, L., and Shankar, V.
 \newblock Do {ImageNet} classifiers generalize to {ImageNet}?
 \newblock \emph{Proceedings of the 36th International Conference on Machine Learning}, 97:\penalty0 5389--5400, 2019.
 
-\bibitem[Reich et~al.(2019{\natexlab{a}})Reich, Brooks, Fox, Kandula, McGowan, et~al.]{reich2019}
+\bibitem[Reich et~al.(2019)Reich, Brooks, Fox, Kandula, McGowan, et~al.]{reich2019pnas}
 Reich, N.~G., Brooks, L.~C., Fox, S.~J., Kandula, S., McGowan, C.~J., et~al.
 \newblock A collaborative multiyear, multimodel assessment of seasonal influenza forecasting in the {United States}.
-\newblock \emph{Proceedings of the National Academy of Sciences}, 116\penalty0 (8):\penalty0 3146--3154, 2019{\natexlab{a}}.
-\newblock \doi{10.1073/pnas.1812594116}.
-
-\bibitem[Reich et~al.(2019{\natexlab{b}})Reich, Brooks, Fox, Kandula, McGowan, et~al.]{reich2019pnas}
-Reich, N.~G., Brooks, L.~C., Fox, S.~J., Kandula, S., McGowan, C.~J., et~al.
-\newblock A collaborative multiyear, multimodel assessment of seasonal influenza forecasting in the {United States}.
-\newblock \emph{Proceedings of the National Academy of Sciences}, 116\penalty0 (8):\penalty0 3146--3154, 2019{\natexlab{b}}.
+\newblock \emph{Proceedings of the National Academy of Sciences}, 116\penalty0 (8):\penalty0 3146--3154, 2019.
 \newblock \doi{10.1073/pnas.1812594116}.
 
 \bibitem[Romano \& Shaikh(2010)Romano and Shaikh]{romano2010}

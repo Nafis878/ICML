@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Timing audit of the lineage rule (rev. 4): Category I or II?
+"""Timing audit of the lineage rule: Category I or II?
 
 Benchmark (nextstrain_lineages.py, E19): unit (lineage, origin month t); f0 = global share over
 months t-3..t-1; label y = 1 iff f1 >= 10 f0 and f1 >= 0.01; rule f0 > 0.1 => y = 0, exact on

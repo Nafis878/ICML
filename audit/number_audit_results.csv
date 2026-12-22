@@ -1,0 +1,1480 @@
+file,line,printed,kind,expr,note,source_value,ok
+paper/paper.tex,88,230,result,tot('fsn.final.holm'),,230.0,True
+paper/paper.tex,89,4.1,result,tot('pooled_ratio_K8_over_L0'),,4.0719588806396345,True
+paper/paper.tex,159,4.1,result,tot('pooled_ratio_K8_over_L0'),,4.0719588806396345,True
+paper/paper.tex,160,52,result,tot('FluSight Network.ratio_K8_over_L0'),,52.02857142857143,True
+paper/paper.tex,101,1,id,,stage labels 1-4,,True
+paper/paper.tex,103,2,id,,stage labels 1-4,,True
+paper/paper.tex,105,3,id,,stage labels 1-4,,True
+paper/paper.tex,106,4,id,,stage labels 1-4,,True
+paper/paper.tex,118,"46{,}146",result,tot('flusight.det_final'),,46146.0,True
+paper/paper.tex,118,"175{,}495",result,tot('flusight.lenient.rows'),,175495.0,True
+paper/paper.tex,128,1,math,,,,True
+paper/paper.tex,153,23.5,result,"at('kg/exp_R_kg_metrics.csv', 'rho', model='transe')",,23.540067717494445,True
+paper/paper.tex,154,15,result,"len(where('kg/exp_R_kg_rankmetric_pairs.csv', metric='MRR'))",,15.0,True
+paper/paper.tex,434,15,result,"len(where('kg/exp_R_kg_rankmetric_pairs.csv', metric='MRR'))",,15.0,True
+paper/paper.tex,155,37,result,tot('kg.mrr_gap_share_transe_min'),,37.42412512717118,True
+paper/paper.tex,155,42,result,tot('kg.mrr_gap_share_transe_max'),,42.17942503708561,True
+paper/paper.tex,156,230,result,tot('fsn.final.holm'),,230.0,True
+paper/paper.tex,182,0,math,,,,True
+paper/paper.tex,182,1,math,,,,True
+paper/paper.tex,186,1,math,,,,True
+paper/paper.tex,186,0,math,,,,True
+paper/paper.tex,186,1,math,,,,True
+paper/paper.tex,187,0,math,,,,True
+paper/paper.tex,205,1,math,,,,True
+paper/paper.tex,206,1,math,,,,True
+paper/paper.tex,206,1,math,,,,True
+paper/paper.tex,246,22,param,"float(rx('code/supportaudit/certify.py', 'max_models=(\\d+)', 1, REPO))",,22.0,True
+paper/paper.tex,278,1,math,,,,True
+paper/paper.tex,278,2,math,,,,True
+paper/paper.tex,298,1,math,,,,True
+paper/paper.tex,300,0,math,,,,True
+paper/paper.tex,301,0,math,,,,True
+paper/paper.tex,372,10,param,"float(rx('code/flusight_analysis.py', 'MIN_COUNT_CHANGE = (\\d+)', 1, REPO))",,10.0,True
+paper/paper.tex,372,.14,result,tot('flusight.rho_min'),,0.13834788448623236,True
+paper/paper.tex,372,.74,result,tot('flusight.rho_max'),,0.7381689517912429,True
+paper/paper.tex,372,0,result,tot('flusight.det_final_cex'),,0.0,True
+paper/paper.tex,372,"46{,}146",result,tot('flusight.det_final'),,46146.0,True
+paper/paper.tex,372,29,result,tot('flusight.lenient.realtime_counterexamples'),,29.0,True
+paper/paper.tex,372,"24{,}984",result,tot('flusight.lenient.realtime_flagged'),,24984.0,True
+paper/paper.tex,373,.31,result,tot('fsn.final.rho_min'),,0.3125,True
+paper/paper.tex,373,.72,result,tot('fsn.final.rho_max'),,0.71875,True
+paper/paper.tex,373,0,result,tot('fsn.final_contradictions'),,0.0,True
+paper/paper.tex,373,61,result,tot('fsn.membership.rt_cex'),,61.0,True
+paper/paper.tex,373,"6{,}677",result,tot('fsn.membership.rt_flags'),,6677.0,True
+paper/paper.tex,374,.235,result,"at('kg/exp_R_kg_metrics.csv', 'rho', model='transe')",WordNet 3.0,0.23540067717494445,True
+paper/paper.tex,374,0,result,tot('kg.rule_violations'),WordNet 3.0,0.0,True
+paper/paper.tex,374,"93{,}003",result,tot('kg.triples'),WordNet 3.0,93003.0,True
+paper/paper.tex,374,3.0,id,,WordNet 3.0,,True
+paper/paper.tex,375,.018,result,"at('prophet/exp_Q_prophet_rho.csv', 'rho', **{'slice': 'paper window', 'rule': 'settled_before'})",,0.018268380624453563,True
+paper/paper.tex,375,854,result,"at('prophet/exp_Q_prophet_settled.csv', 'settled_before', scope='all events') - at('prophet/exp_Q_prophet_settled.csv', 'result_disagree', scope='all events')",,854.0,True
+paper/paper.tex,375,854,result,"at('prophet/exp_Q_prophet_settled.csv', 'settled_before', **{'scope': 'all events'})",,854.0,True
+paper/paper.tex,376,30,id,,30-day label,,True
+paper/paper.tex,376,.018,result,csv('exp_C_readmission.csv').rho.iloc[0],30-day label,0.01827251711665874,True
+paper/paper.tex,376,0,result,"rxn('log_uci_readmission.txt', r'expired [\d,]+ \(positive (\d+)\)')",30-day label,0.0,True
+paper/paper.tex,376,"1{,}652",result,"rxn('log_uci_readmission.txt', r'expired ([\d,]+)')",30-day label,1652.0,True
+paper/paper.tex,377,.02,result,tot('cls.learned.rho_min'),,0.01795472287275568,True
+paper/paper.tex,377,.12,result,tot('cls.learned.rho_max'),,0.12447388438133877,True
+paper/paper.tex,377,2,result,tot('cls.learned.cex'),,2.0,True
+paper/paper.tex,377,"4{,}967",result,tot('cls.learned.flagged'),,4967.0,True
+paper/paper.tex,378,.002,result,tot('table1.others.rho_min'),"electricity, lineages and ICLR counterexamples",0.0019771046400937076,True
+paper/paper.tex,378,.42,result,tot('table1.others.rho_max'),"electricity, lineages and ICLR counterexamples",0.42292490118577075,True
+paper/paper.tex,378,0,result,"csv('exp_B_grid_settings.csv').query(""domain == 'electricity generation share'"").counterexamples.sum() + csv('exp_F_nextstrain_summary.csv').counterexamples.sum() + at('rebuild_iclr/exp_aiscientist_counts.csv', 'determined_accepted')","electricity, lineages and ICLR counterexamples",0.0,True
+paper/paper.tex,388,27,result,tot('fsn.models'),,27.0,True
+paper/paper.tex,392,44,result,tot('flusight.revised_share_min'),,43.93626438477427,True
+paper/paper.tex,392,79,result,tot('flusight.revised_share_max'),,79.3103448275862,True
+paper/paper.tex,392,99,result,tot('fsn.backfill.region_seasons'),,99.0,True
+paper/paper.tex,394,70,result,tot('fsn.final.certified'),,70.0,True
+paper/paper.tex,394,"10{,}530",result,tot('fsn.final.pairs'),,10530.0,True
+paper/paper.tex,395,0.7,result,tot('flusight.ld.rho_med'),,0.6927000394156448,True
+paper/paper.tex,398,"1{,}004",result,tot('fsn.final.strict'),,1004.0,True
+paper/paper.tex,399,230,result,tot('fsn.final.holm'),,230.0,True
+paper/paper.tex,400,1000,result,tot('fsn.final.boot'),,1000.0,True
+paper/paper.tex,401,173,result,tot('fsn.rt.holm'),,173.0,True
+paper/paper.tex,403,0.9,param,"float(rx('code/paper_derived.py', 'med\\[med < ([\\d.]+)\\]', 1, REPO))",,0.9,True
+paper/paper.tex,403,46,result,tot('fsn.final.seven_share_pairs'),,45.86894586894587,True
+paper/paper.tex,403,99.6,result,tot('fsn.final.seven_share_holm'),,99.56521739130434,True
+paper/paper.tex,404,96.5,result,tot('fsn.rt.seven_share_holm'),,96.53179190751445,True
+paper/paper.tex,404,55,result,tot('FluSight.reversed'),,55.0,True
+paper/paper.tex,404,732,result,tot('FluSight.pairs'),,732.0,True
+paper/paper.tex,408,49,result,"at('exp_I_flusight_realtime_summary.csv', 'cert_naive', **{'vintage': 'lenient', 'metric': 'AUC[decrease]'})",,49.0,True
+paper/paper.tex,408,366,result,"at('exp_I_flusight_realtime_summary.csv', 'pairs', **{'vintage': 'lenient', 'metric': 'AUC[decrease]'})",,366.0,True
+paper/paper.tex,409,33,result,"at('exp_I_flusight_realtime_summary.csv', 'cert_robust', **{'vintage': 'lenient', 'metric': 'AUC[decrease]'})",,33.0,True
+paper/paper.tex,410,61,result,tot('fsn.membership.rt_cex'),,61.0,True
+paper/paper.tex,410,"6{,}677",result,tot('fsn.membership.rt_flags'),,6677.0,True
+paper/paper.tex,411,0.011,result,tot('fsn.membership.rt_cex_cp95'),,0.01129439143186041,True
+paper/paper.tex,411,95,param,"100*(1-float(rx('code/fsn_membership_audit.py', 'def cp_upper\\(k, n, alpha=([\\d.]+)\\)', 1, REPO)))",,95.0,True
+paper/paper.tex,411,51,result,"at('exp_I_fsn_robust_cert.csv', 'certified_robust', **{})",,51.0,True
+paper/paper.tex,412,70,result,"at('exp_I_fsn_robust_cert.csv', 'certified_published', **{})",,70.0,True
+paper/paper.tex,418,"40{,}943",result,"rxn('kg/log.txt', r'entities (\d+)')",,40943.0,True
+paper/paper.tex,420,"377{,}592",result,tot('kg.pointers'),WordNet 3.0,377592.0,True
+paper/paper.tex,420,3.0,id,,WordNet 3.0,,True
+paper/paper.tex,422,"93{,}003",result,tot('kg.triples'),,93003.0,True
+paper/paper.tex,423,0.235,result,"at('kg/exp_R_kg_metrics.csv', 'rho', model='transe')",,0.23540067717494445,True
+paper/paper.tex,428,22,result,tot('kg.reproduced_3dp'),,22.0,True
+paper/paper.tex,428,24,result,tot('kg.published_values'),,24.0,True
+paper/paper.tex,429,"6{,}268",result,"rxn('kg/log.txt', r'queries \d+/(\d+)')",,6268.0,True
+paper/paper.tex,432,2.8,result,"at('kg/exp_R_kg_rankmetric_bounds.csv', 'share_queries_no_infeasible', metric='MRR', model='transe')",,2.791959157626037,True
+paper/paper.tex,434,1,result,"where('kg/exp_R_kg_rankmetric_bounds.csv', metric='MRR').upper.min()",,1.0,True
+paper/paper.tex,435,0.235,result,"at('kg/exp_R_kg_metrics.csv', 'rho', model='transe')",,0.23540067717494445,True
+paper/paper.tex,438,10,id,,metric name Hits@10,,True
+paper/paper.tex,440,2000,param,"float(rx('code/kg_pos_study.py', '""--boot"", type=int, default=(\\d+)', 1, REPO))",,2000.0,True
+paper/paper.tex,440,0.228,result,"at('kg/exp_R_kg_metrics.csv', 'MRR_rep', **{'model': 'transe'})",ID: metric name Hits@1,0.22781816317303677,True
+paper/paper.tex,440,0.323,result,"at('kg/exp_R_kg_metrics.csv', 'MRR_hon', **{'model': 'transe'})",ID: metric name Hits@1,0.3229738884829636,True
+paper/paper.tex,441,1,id,,ID: metric name Hits@1,,True
+paper/paper.tex,441,0.053,result,"at('kg/exp_R_kg_metrics.csv', 'H1_rep', **{'model': 'transe'})",ID: metric name Hits@1,0.05312699425654116,True
+paper/paper.tex,441,0.189,result,"at('kg/exp_R_kg_metrics.csv', 'H1_hon', **{'model': 'transe'})",ID: metric name Hits@1,0.18937460114869176,True
+paper/paper.tex,441,37,result,tot('kg.mrr_gap_share_transe_min'),ID: metric name Hits@1,37.42412512717118,True
+paper/paper.tex,441,42,result,tot('kg.mrr_gap_share_transe_max'),ID: metric name Hits@1,42.17942503708561,True
+paper/paper.tex,443,72,result,"at('kg/exp_R_kg_metrics.csv', 'top_is_anchor', **{'model': 'transe'})",,72.16017868538609,True
+paper/paper.tex,443,16,result,"at('kg/exp_R_kg_metrics.csv', 'top_is_infeasible_anchor', **{'model': 'transe'})",,15.810465858328016,True
+paper/paper.tex,444,87,result,tot('kg.transe.gain_share_infeasible_anchor'),,86.59982704603081,True
+paper/paper.tex,449,23,result,tot('prophet.llms'),,23.0,True
+paper/paper.tex,455,"3{,}000",result,"at('prophet/exp_Q_prophet_settled.csv', 'events', **{'scope': 'all events'})",,3000.0,True
+paper/paper.tex,455,854,result,"at('prophet/exp_Q_prophet_settled.csv', 'settled_before', **{'scope': 'all events'})",,854.0,True
+paper/paper.tex,455,"35{,}670",result,"at('prophet/exp_Q_prophet_settled.csv', 'markets', **{'scope': 'all events'})",,35670.0,True
+paper/paper.tex,456,77,result,tot('prophet.settled_median_hours'),,77.23894747083334,True
+paper/paper.tex,457,0.018,result,"at('prophet/exp_Q_prophet_rho.csv', 'rho', **{'slice': 'paper window', 'rule': 'settled_before'})",,0.018268380624453563,True
+paper/paper.tex,457,95,param,"100*(1-2*float(rx('code/prophet_certify.py', 'rho_lo=np\\.quantile\\(bs, ([\\d.]+)\\)', 1, REPO)))",,95.0,True
+paper/paper.tex,457,0.011,result,"at('prophet/exp_Q_prophet_rho.csv', 'rho_lo', **{'slice': 'paper window', 'rule': 'settled_before'})",,0.010854240023474179,True
+paper/paper.tex,457,0.027,result,"at('prophet/exp_Q_prophet_rho.csv', 'rho_hi', **{'slice': 'paper window', 'rule': 'settled_before'})",,0.02706173096454394,True
+paper/paper.tex,458,102,result,"at('prophet/exp_Q_prophet_certificates.csv', 'certified', **{'slice': 'paper window', 'rho_used': 'rho'})",,102.0,True
+paper/paper.tex,458,276,result,"at('prophet/exp_Q_prophet_certificates.csv', 'pairs', **{'slice': 'paper window', 'rho_used': 'rho'})",,276.0,True
+paper/paper.tex,458,17,result,"at('prophet/exp_Q_prophet_certificates.csv', 'possible_winners', **{'slice': 'paper window', 'rho_used': 'rho'})",,17.0,True
+paper/paper.tex,459,24,result,tot('prophet.entries'),,24.0,True
+paper/paper.tex,460,0.012,result,"at('prophet/exp_Q_prophet_market.csv', 'penalty_rho_times_R', **{'slice': 'paper window', 'liquidity_filter': False})",,0.012490097529622178,True
+paper/paper.tex,461,0.003,result,tot('prophet.best_llm_gap'),,0.0030000000000000027,True
+paper/paper.tex,470,130,id,,dataset name Diabetes 130-US,,True
+paper/paper.tex,474,18,param,"sum(len(v) for v in js('protocol/classification.json', REPO)['models'].values())",,18.0,True
+paper/paper.tex,475,153,result,csv('exp_J_cls_selection.csv').pairs.max(),,153.0,True
+paper/paper.tex,476,0.018,result,"at('exp_J_cls_summary.csv', 'rho_med', **{'dataset': 'readmission', 'rule': 'documented'})",,0.018136850783182168,True
+paper/paper.tex,477,2,result,tot('cls.learned.cex'),,2.0,True
+paper/paper.tex,477,"4{,}967",result,tot('cls.learned.flagged'),,4967.0,True
+paper/paper.tex,480,25,result,tot('classification.boards'),,25.0,True
+paper/paper.tex,482,0.92,result,tot('classification.kendall_min'),,0.9215686274509804,True
+paper/paper.tex,483,0.007,result,tot('cls.bias_max'),,0.007215265619933686,True
+paper/paper.tex,483,17,result,"at('exp_J_cls_summary.csv', 'sig_status_changed', **{'dataset': 'readmission', 'rule': 'documented'})",,17.0,True
+paper/paper.tex,483,25,result,"at('exp_J_cls_summary.csv', 'sig_status_changed', **{'dataset': 'bank', 'rule': 'empirical'})",,25.0,True
+paper/paper.tex,484,15,result,tot('cls.improvement.share_from_determined_min'),,15.325731314377677,True
+paper/paper.tex,484,25,result,tot('cls.improvement.share_from_determined_max'),,25.23760064218824,True
+paper/paper.tex,496,8,math,,three bits: K=8 levels,,True
+paper/paper.tex,780,8,math,,three bits: K=8 levels,,True
+paper/paper.tex,504,8,math,,three bits: K=8 levels,,True
+paper/paper.tex,962,8,math,,three bits: K=8 levels,,True
+paper/paper.tex,506,8,result,tot('FluSight.boards'),,8.0,True
+paper/paper.tex,506,.47,result,tot('FluSight.rho_med'),,0.4698311880781711,True
+paper/paper.tex,506,0,result,tot('FluSight.win'),,0.0,True
+paper/paper.tex,506,55,result,tot('FluSight.reversed'),,55.0,True
+paper/paper.tex,506,732,result,tot('FluSight.pairs'),,732.0,True
+paper/paper.tex,506,13,result,tot('FluSight.leaders_med'),,13.0,True
+paper/paper.tex,506,51,result,tot('FluSight.L0'),,51.0,True
+paper/paper.tex,506,328,result,tot('FluSight.K8'),,328.0,True
+paper/paper.tex,506,0,result,tot('FluSight.K8_rev_id'),,0.0,True
+paper/paper.tex,507,30,result,tot('FluSight Network.boards'),,30.0,True
+paper/paper.tex,507,.63,result,tot('FluSight Network.rho_med'),,0.6309630102040816,True
+paper/paper.tex,507,3,result,tot('FluSight Network.win'),,3.0,True
+paper/paper.tex,507,"1{,}004",result,tot('FluSight Network.reversed'),,1004.0,True
+paper/paper.tex,507,"10{,}530",result,tot('FluSight Network.pairs'),,10530.0,True
+paper/paper.tex,507,27,result,tot('FluSight Network.leaders_med'),,27.0,True
+paper/paper.tex,507,70,result,tot('FluSight Network.L0'),,70.0,True
+paper/paper.tex,507,"3{,}642",result,tot('FluSight Network.K8'),,3642.0,True
+paper/paper.tex,507,24,result,tot('FluSight Network.K8_rev_id'),,24.0,True
+paper/paper.tex,508,1,result,tot('WN18RR AUC.boards'),,1.0,True
+paper/paper.tex,508,.235,result,tot('WN18RR AUC.rho_med'),,0.2354006771749444,True
+paper/paper.tex,508,0,result,tot('WN18RR AUC.win'),,0.0,True
+paper/paper.tex,508,0,result,tot('WN18RR AUC.reversed'),,0.0,True
+paper/paper.tex,508,15,result,tot('WN18RR AUC.pairs'),,15.0,True
+paper/paper.tex,508,6,result,tot('WN18RR AUC.leaders_med'),,6.0,True
+paper/paper.tex,508,0,result,tot('WN18RR AUC.L0'),,0.0,True
+paper/paper.tex,508,5,result,tot('WN18RR AUC.K8'),,5.0,True
+paper/paper.tex,508,0,result,tot('WN18RR AUC.K8_rev_id'),,0.0,True
+paper/paper.tex,510,25,result,tot('classification.boards'),,25.0,True
+paper/paper.tex,510,.020,result,tot('classification.rho_med'),,0.020101893897441547,True
+paper/paper.tex,510,0,result,tot('classification.win'),,0.0,True
+paper/paper.tex,510,20,result,tot('classification.reversed'),,20.0,True
+paper/paper.tex,510,"3{,}825",result,tot('classification.pairs'),,3825.0,True
+paper/paper.tex,510,15,result,tot('classification.leaders_med'),,15.0,True
+paper/paper.tex,510,"1{,}467",result,tot('classification.L0'),,1467.0,True
+paper/paper.tex,510,"2{,}860",result,tot('classification.K8'),,2860.0,True
+paper/paper.tex,510,0,result,tot('classification.K8_rev_id'),,0.0,True
+paper/paper.tex,511,14,result,tot('others.boards'),,14.0,True
+paper/paper.tex,511,.002,result,tot('others.rho_lo'),,0.0016313291158045473,True
+paper/paper.tex,511,.28,result,tot('others.rho_hi'),,0.27531645569620256,True
+paper/paper.tex,511,0,result,tot('others.win'),,0.0,True
+paper/paper.tex,511,12,result,tot('others.reversed'),,12.0,True
+paper/paper.tex,511,459,result,tot('others.pairs'),,459.0,True
+paper/paper.tex,511,163,result,tot('others.L0'),,163.0,True
+paper/paper.tex,511,295,result,tot('others.K8'),,295.0,True
+paper/paper.tex,511,0,result,tot('others.K8_rev_id'),,0.0,True
+paper/paper.tex,509,1,result,"len(where('prophet/exp_Q_prophet_certificates.csv', slice='paper window', rho_used='rho'))",,1.0,True
+paper/paper.tex,509,.018,result,tot('Prophet Arena.rho_med'),,0.018268380624453563,True
+paper/paper.tex,509,276,result,tot('Prophet Arena.pairs'),,276.0,True
+paper/paper.tex,509,17,result,tot('Prophet Arena.leaders_med'),,17.0,True
+paper/paper.tex,509,102,result,tot('Prophet Arena.L0'),,102.0,True
+paper/paper.tex,519,6,result,tot('boards.rho_gt_025.all_rankings'),,6.0,True
+paper/paper.tex,519,9,result,tot('boards.rho_gt_025'),,9.0,True
+paper/paper.tex,519,0.25,param,"float(rx('code/paper_derived.py', 'ok\\.rho_eff > ([\\d.]+)', 1, REPO))",,0.25,True
+paper/paper.tex,519,22,param,"float(rx('code/supportaudit/certify.py', 'max_models=(\\d+)', 1, REPO))",,22.0,True
+paper/paper.tex,525,3,result,tot('FluSight Network.win'),,3.0,True
+paper/paper.tex,525,30,result,tot('FluSight Network.boards'),,30.0,True
+paper/paper.tex,527,"3{,}642",result,tot('FluSight Network.K8'),,3642.0,True
+paper/paper.tex,527,70,result,tot('FluSight Network.L0'),,70.0,True
+paper/paper.tex,528,"3{,}128",result,"at('exp_L_ranking_stability_summary.csv', 'l1_certified', **{'source': 'FluSight Network (II)'})",,3128.0,True
+paper/paper.tex,528,24,result,tot('FluSight Network.K8_rev_id'),,24.0,True
+paper/paper.tex,530,"7{,}130",result,tot('table2.K8'),,7130.0,True
+paper/paper.tex,530,"1{,}751",result,tot('table2.L0'),,1751.0,True
+paper/paper.tex,530,511,result,"at('exp_M_disclosure_bits_summary.csv', 'rev_id_K64', **{'source': 'FluSight Network'})",,511.0,True
+paper/paper.tex,530,112,result,"at('exp_M_disclosure_bits_summary.csv', 'rev_holm_id_K64', **{'source': 'FluSight Network'})",,112.0,True
+paper/paper.tex,530,230,result,tot('fsn.final.holm'),,230.0,True
+paper/paper.tex,531,0.10,result,tot('kg.disagree_min'),,0.09941235466101198,True
+paper/paper.tex,531,0.19,result,tot('kg.disagree_max'),,0.19145742449374079,True
+paper/paper.tex,531,8,result,"int(where('kg/exp_R_kg_certificates.csv', disclosure='pairwise disagreement').certified.sum())",,8.0,True
+paper/paper.tex,532,15,result,tot('WN18RR AUC.pairs'),,15.0,True
+paper/paper.tex,532,5,result,"int(where('kg/exp_R_kg_certificates.csv', disclosure='K=8 levels').certified.sum())",,5.0,True
+paper/paper.tex,532,11,result,"int(where('kg/exp_R_kg_certificates.csv', disclosure='K=16 levels').certified.sum())",,11.0,True
+paper/paper.tex,537,22,result,"where('exp_K_synthetic_membership.csv', certificate='naive', fn=0.1).false_cert_per_pair.max()",,21.803571428571427,True
+paper/paper.tex,537,10,result,sorted(set(csv('exp_K_synthetic_membership.csv').fn))[1],,10.0,True
+paper/paper.tex,538,5,param,"100*float(rx('code/synthetic_membership.py', 'def cp_upper\\(k, n, alpha=([\\d.]+)\\)', 1, REPO))",,5.0,True
+paper/paper.tex,539,20,result,"at('exp_N_hub_population.csv', 'population_certified_holm', **{'hub': 'FluSight Network'})",,20.0,True
+paper/paper.tex,539,"10{,}530",result,"at('exp_N_hub_population.csv', 'pairs', **{'hub': 'FluSight Network'})",,10530.0,True
+paper/paper.tex,539,9,result,"at('exp_N_hub_population.csv', 'population_certified_holm', **{'hub': 'FluSight'})",,9.0,True
+paper/paper.tex,539,732,result,"at('exp_N_hub_population.csv', 'pairs', **{'hub': 'FluSight'})",,732.0,True
+paper/paper.tex,546,6,id,,6: illustrative count of the schematic panel A; 2024-25: season of panel B,,True
+paper/paper.tex,547,10,param,"float(rx('code/flusight_analysis.py', 'MIN_COUNT_CHANGE = (\\d+)', 1, REPO))",6: illustrative count of the schematic panel A; 2024-25: season of panel B,10.0,True
+paper/paper.tex,547,2024,id,,6: illustrative count of the schematic panel A; 2024-25: season of panel B,,True
+paper/paper.tex,547,25,id,,6: illustrative count of the schematic panel A; 2024-25: season of panel B,,True
+paper/paper.tex,548,13,result,"at('exp_L_ranking_stability.csv', 'K', **{'source': 'FluSight (II)', 'board': '2024-25 decrease'})",6: illustrative count of the schematic panel A; 2024-25: season of panel B,13.0,True
+paper/paper.tex,548,0.22,result,"at('exp_L_ranking_stability.csv', 'rho_eff', **{'source': 'FluSight (II)', 'board': '2024-25 decrease'})",6: illustrative count of the schematic panel A; 2024-25: season of panel B,0.22118197776477477,True
+paper/paper.tex,550,12,result,"at('exp_L_ranking_stability.csv', 'l0_possible_winners', **{'source': 'FluSight (II)', 'board': '2024-25 decrease'})",6: illustrative count of the schematic panel A; 2024-25: season of panel B,12.0,True
+paper/paper.tex,552,"15{,}561",result,tot('fig2c.pairs'),6: illustrative count of the schematic panel A; 2024-25: season of panel B,15561.0,True
+paper/paper.tex,594,40,result,tot('kg.mrr_gap_share_transe_mean'),,39.64035919939354,True
+paper/paper.tex,613,2020,id,,years 2020-22,,True
+paper/paper.tex,613,22,id,,years 2020-22,,True
+paper/paper.tex,618,2020,id,,2020: release year of the LibKGE checkpoints,,True
+paper/paper.tex,619,232,result,"rxn('kg/log.txt', r'multi_pos_offsets.: (\d+)')",2020: release year of the LibKGE checkpoints,232.0,True
+paper/paper.tex,635,3.0,id,,WordNet 3.0,,True
+paper/paper.tex,636,"3{,}000",result,"at('prophet/exp_Q_prophet_settled.csv', 'events', **{'scope': 'all events'})",WordNet 3.0,3000.0,True
+paper/paper.tex,678,2020,result,csv('exp_O_grid_vintage_units.csv').origin.min(),,2020.0,True
+paper/paper.tex,678,22,result,csv('exp_O_grid_vintage_units.csv').origin.max() % 100,,22.0,True
+paper/paper.tex,685,10,param,"float(rx('code/flusight_analysis.py', 'MIN_COUNT_CHANGE = (\\d+)', 1, REPO))","10^5: rates per 100,000",10.0,True
+paper/paper.tex,685,10,param,"float(rx('code/flusight_analysis.py', 'MIN_COUNT_CHANGE = (\\d+)', 1, REPO))","10^5: rates per 100,000",10.0,True
+paper/paper.tex,685,10,math,,"10^5: rates per 100,000",,True
+paper/paper.tex,685,5,math,,"10^5: rates per 100,000",,True
+paper/paper.tex,685,0,result,tot('flusight.det_final_cex'),"10^5: rates per 100,000",0.0,True
+paper/paper.tex,685,"46{,}146",result,tot('flusight.det_final'),"10^5: rates per 100,000",46146.0,True
+paper/paper.tex,685,29,result,tot('flusight.lenient.realtime_counterexamples'),"10^5: rates per 100,000",29.0,True
+paper/paper.tex,685,"24{,}984",result,tot('flusight.lenient.realtime_flagged'),"10^5: rates per 100,000",24984.0,True
+paper/paper.tex,685,44,result,tot('flusight.revised_share_min'),"10^5: rates per 100,000",43.93626438477427,True
+paper/paper.tex,685,79,result,tot('flusight.revised_share_max'),"10^5: rates per 100,000",79.3103448275862,True
+paper/paper.tex,685,33,result,tot('flusight.lenient.no_vintage_share'),"10^5: rates per 100,000",32.67044645146585,True
+paper/paper.tex,686,99,result,tot('fsn.backfill.region_seasons'),,99.0,True
+paper/paper.tex,686,0,result,tot('fsn.final_contradictions'),,0.0,True
+paper/paper.tex,686,61,result,tot('fsn.membership.rt_cex'),,61.0,True
+paper/paper.tex,686,"6{,}677",result,tot('fsn.membership.rt_flags'),,6677.0,True
+paper/paper.tex,686,0.011,result,tot('fsn.membership.rt_cex_cp95'),,0.01129439143186041,True
+paper/paper.tex,686,277,result,tot('fsn.membership.differ'),,277.0,True
+paper/paper.tex,686,"15{,}895",result,tot('fsn.membership.units'),,15895.0,True
+paper/paper.tex,686,0.019,result,"at('exp_I_fsn_robust_cert.csv', 'e_bar', **{})",,0.019232579383336425,True
+paper/paper.tex,686,51,result,"at('exp_I_fsn_robust_cert.csv', 'certified_robust', **{})",,51.0,True
+paper/paper.tex,686,70,result,"at('exp_I_fsn_robust_cert.csv', 'certified_published', **{})",,70.0,True
+paper/paper.tex,687,296,id,,296: UCI dataset id,,True
+paper/paper.tex,687,11,param,"float(rx('protocol/classification.json', 'discharge_disposition_id in \\{(\\d+),(\\d+),(\\d+),(\\d+)\\}', 1, REPO))",296: UCI dataset id,11.0,True
+paper/paper.tex,687,19,param,"float(rx('protocol/classification.json', 'discharge_disposition_id in \\{(\\d+),(\\d+),(\\d+),(\\d+)\\}', 2, REPO))",296: UCI dataset id,19.0,True
+paper/paper.tex,687,20,param,"float(rx('protocol/classification.json', 'discharge_disposition_id in \\{(\\d+),(\\d+),(\\d+),(\\d+)\\}', 3, REPO))",296: UCI dataset id,20.0,True
+paper/paper.tex,687,21,param,"float(rx('protocol/classification.json', 'discharge_disposition_id in \\{(\\d+),(\\d+),(\\d+),(\\d+)\\}', 4, REPO))",296: UCI dataset id,21.0,True
+paper/paper.tex,687,0,result,"rxn('log_uci_readmission.txt', r'expired [\d,]+ \(positive (\d+)\)')",296: UCI dataset id,0.0,True
+paper/paper.tex,687,"1{,}652",result,"rxn('log_uci_readmission.txt', r'expired ([\d,]+)')",296: UCI dataset id,1652.0,True
+paper/paper.tex,688,222,id,,222: UCI dataset id; 10^-4: order of magnitude of rho (duration-0 calls among negatives),,True
+paper/paper.tex,688,0,param,"float(rx('protocol/classification.json', 'duration == (\\d+)', 1, REPO))",222: UCI dataset id; 10^-4: order of magnitude of rho (duration-0 calls among negatives),0.0,True
+paper/paper.tex,688,0,result,"at('exp_S_data_counts.csv', 'value', **{'quantity': 'bank_duration0_yes'})",222: UCI dataset id; 10^-4: order of magnitude of rho (duration-0 calls among negatives),0.0,True
+paper/paper.tex,688,4,result,"at('exp_S_data_counts.csv', 'value', **{'quantity': 'bank_duration0'})",222: UCI dataset id; 10^-4: order of magnitude of rho (duration-0 calls among negatives),4.0,True
+paper/paper.tex,688,10,math,,222: UCI dataset id; 10^-4: order of magnitude of rho (duration-0 calls among negatives),,True
+paper/paper.tex,688,4,result,"-round(math.log10(at('exp_S_data_counts.csv', 'value', quantity='bank_duration0') / (rxn('log_classification.txt', r'== bank: n ([\d,]+)') - rxn('log_classification.txt', r'== bank: n [\d,]+, positives ([\d,]+)'))))",222: UCI dataset id; 10^-4: order of magnitude of rho (duration-0 calls among negatives),4.0,True
+paper/paper.tex,690,1,math,,,,True
+paper/paper.tex,690,33,result,"at('exp_S_data_counts.csv', 'value', **{'quantity': 'energy_versions'})",,33.0,True
+paper/paper.tex,690,0,result,"where('exp_B_counterexample_check.csv', domain='electricity generation share').counterexamples.sum()",,0.0,True
+paper/paper.tex,690,2020,result,csv('exp_O_grid_vintage_units.csv').origin.min(),,2020.0,True
+paper/paper.tex,690,22,result,csv('exp_O_grid_vintage_units.csv').origin.max() % 100,,22.0,True
+paper/paper.tex,690,0,result,(csv('exp_O_grid_vintage_audit.csv').final_only + csv('exp_O_grid_vintage_audit.csv').rt_only).max(),,0.0,True
+paper/paper.tex,690,475,result,csv('exp_O_grid_vintage_audit.csv').units.max(),,475.0,True
+paper/paper.tex,690,0.006,result,csv('exp_O_grid_vintage_audit.csv').disagree_cp95.max(),,0.006286958636970968,True
+paper/paper.tex,690,0.002,result,tot('grid.revision_median'),,0.0022166666666666723,True
+paper/paper.tex,691,1,math,,,,True
+paper/paper.tex,691,1,math,,,,True
+paper/paper.tex,691,4,result,"at('exp_S_data_counts.csv', 'value', **{'quantity': 'vacc_series_above_1'})",,4.0,True
+paper/paper.tex,691,1.269,result,"at('exp_S_data_counts.csv', 'value', **{'quantity': 'vacc_max_coverage'})",,1.2689,True
+paper/paper.tex,691,6,result,tot('grid.vaccination.settings_with_cex'),,6.0,True
+paper/paper.tex,691,9,result,tot('grid.vaccination.settings'),,9.0,True
+paper/paper.tex,692,0.1,param,"float(rx('code/nextstrain_lineages.py', 'X\\[""det""\\] = X\\.f0 > ([\\d.]+)', 1, REPO))",,0.1,True
+paper/paper.tex,692,52,result,"at('exp_P_lineage_vintage_audit.csv', 'rt_coverage_median', **{})",,51.76056240457327,True
+paper/paper.tex,692,0,result,"at('exp_P_lineage_vintage_audit.csv', 'final_counterexamples', **{})",,0.0,True
+paper/paper.tex,692,100,result,"at('exp_P_lineage_vintage_audit.csv', 'final_flag', **{})",,100.0,True
+paper/paper.tex,692,0,result,"at('exp_P_lineage_vintage_audit.csv', 'rt_counterexamples', **{})",,0.0,True
+paper/paper.tex,692,97,result,"at('exp_P_lineage_vintage_audit.csv', 'rt_flag', **{})",,97.0,True
+paper/paper.tex,692,0.030,result,"at('exp_P_lineage_vintage_audit.csv', 'rt_cex_cp95', **{})",,0.030411804036931098,True
+paper/paper.tex,692,33,result,tot('lineage.disagree'),,33.0,True
+paper/paper.tex,692,"43{,}189",result,"at('exp_P_lineage_vintage_audit.csv', 'units', **{})",,43189.0,True
+paper/paper.tex,692,18,result,"at('exp_P_lineage_vintage_audit.csv', 'final_only', **{})",,18.0,True
+paper/paper.tex,692,15,result,"at('exp_P_lineage_vintage_audit.csv', 'rt_only', **{})",,15.0,True
+paper/paper.tex,692,87,result,tot('lineage.certified_robust'),,87.0,True
+paper/paper.tex,693,5,param,"float(rx('code/iclr_reviewer_analysis.py', 'np\\.nanmax\\(M, axis=1\\) <= (\\d+)', 1, REPO))",,5.0,True
+paper/paper.tex,693,0,result,"at('rebuild_iclr/exp_aiscientist_counts.csv', 'determined_accepted', **{})",,0.0,True
+paper/paper.tex,693,87,result,"at('rebuild_iclr/exp_aiscientist_counts.csv', 'determined', **{})",,87.0,True
+paper/paper.tex,693,0.034,result,tot('iclr.cp95'),,0.033847610681619573,True
+paper/paper.tex,694,3.0,id,,WordNet 3.0,,True
+paper/paper.tex,694,0,result,tot('kg.rule_violations'),WordNet 3.0,0.0,True
+paper/paper.tex,694,"93{,}003",result,tot('kg.triples'),WordNet 3.0,93003.0,True
+paper/paper.tex,694,"377{,}592",result,tot('kg.pointers'),WordNet 3.0,377592.0,True
+paper/paper.tex,694,232,result,"rxn('kg/log.txt', r'multi_pos_offsets.: (\d+)')",WordNet 3.0,232.0,True
+paper/paper.tex,695,"35{,}670",result,"at('prophet/exp_Q_prophet_settled.csv', 'matched', scope='all events') - at('prophet/exp_Q_prophet_settled.csv', 'result_disagree', scope='all events')",,35670.0,True
+paper/paper.tex,695,854,result,"at('prophet/exp_Q_prophet_settled.csv', 'settled_before', **{'scope': 'all events'})",,854.0,True
+paper/paper.tex,695,2,result,"at('prophet/exp_Q_prophet_settled.csv', 'settled_before', **{'scope': 'default liquidity filter'})",,2.0,True
+paper/paper.tex,722,0,param,"1 * js('protocol/classification.json', REPO)['seeds'][0]",,0.0,True
+paper/paper.tex,722,4,param,"1 * js('protocol/classification.json', REPO)['seeds'][-1]",,4.0,True
+paper/paper.tex,722,60,param,"100 * js('protocol/classification.json', REPO)['split']['train']",,60.0,True
+paper/paper.tex,722,20,param,"100 * js('protocol/classification.json', REPO)['split']['val']",,20.0,True
+paper/paper.tex,722,20,param,"100 * js('protocol/classification.json', REPO)['split']['test']",,20.0,True
+paper/paper.tex,724,"50{,}000",param,"1 * js('protocol/classification.json', REPO)['covertype_subsample']",,50000.0,True
+paper/paper.tex,724,0,param,"float(rx('code/classification_study.py', 'default_rng\\((\\d+)\\)\\s+n = proto\\[""covertype_subsample""\\]', 1, REPO))",,0.0,True
+paper/paper.tex,725,2,param,"1 * js('protocol/classification.json', REPO)['covertype_positive_class']",,2.0,True
+paper/paper.tex,728,0.01,param,"1 * js('protocol/classification.json', REPO)['models']['logistic_regression'][0]['C']",,0.01,True
+paper/paper.tex,728,0.1,param,"1 * js('protocol/classification.json', REPO)['models']['logistic_regression'][1]['C']",,0.1,True
+paper/paper.tex,728,1,param,"1 * js('protocol/classification.json', REPO)['models']['logistic_regression'][2]['C']",,1.0,True
+paper/paper.tex,728,200,param,"float(rx('code/classification_study.py', 'RandomForestClassifier\\((\\d+),', 1, REPO))",,200.0,True
+paper/paper.tex,729,1,param,"1 * js('protocol/classification.json', REPO)['models']['random_forest'][0]['min_samples_leaf']",,1.0,True
+paper/paper.tex,729,10,param,"1 * js('protocol/classification.json', REPO)['models']['random_forest'][1]['min_samples_leaf']",,10.0,True
+paper/paper.tex,729,50,param,"1 * js('protocol/classification.json', REPO)['models']['random_forest'][2]['min_samples_leaf']",,50.0,True
+paper/paper.tex,729,0.03,param,"1 * js('protocol/classification.json', REPO)['models']['hist_gradient_boosting'][0]['learning_rate']",,0.03,True
+paper/paper.tex,729,0.1,param,"1 * js('protocol/classification.json', REPO)['models']['hist_gradient_boosting'][1]['learning_rate']",,0.1,True
+paper/paper.tex,729,0.3,param,"1 * js('protocol/classification.json', REPO)['models']['hist_gradient_boosting'][2]['learning_rate']",,0.3,True
+paper/paper.tex,730,15,param,"1 * js('protocol/classification.json', REPO)['models']['lightgbm'][0]['num_leaves']",,15.0,True
+paper/paper.tex,730,63,param,"1 * js('protocol/classification.json', REPO)['models']['lightgbm'][1]['num_leaves']",,63.0,True
+paper/paper.tex,730,255,param,"1 * js('protocol/classification.json', REPO)['models']['lightgbm'][2]['num_leaves']",,255.0,True
+paper/paper.tex,730,3,param,"1 * js('protocol/classification.json', REPO)['models']['xgboost'][0]['max_depth']",,3.0,True
+paper/paper.tex,730,6,param,"1 * js('protocol/classification.json', REPO)['models']['xgboost'][1]['max_depth']",,6.0,True
+paper/paper.tex,730,9,param,"1 * js('protocol/classification.json', REPO)['models']['xgboost'][2]['max_depth']",,9.0,True
+paper/paper.tex,730,32,param,"1 * js('protocol/classification.json', REPO)['models']['mlp'][0]['hidden'][0]",,32.0,True
+paper/paper.tex,731,128,param,"1 * js('protocol/classification.json', REPO)['models']['mlp'][1]['hidden'][0]",,128.0,True
+paper/paper.tex,731,64,param,"1 * js('protocol/classification.json', REPO)['models']['mlp'][1]['hidden'][1]",,64.0,True
+paper/paper.tex,731,256,param,"1 * js('protocol/classification.json', REPO)['models']['mlp'][2]['hidden'][0]",,256.0,True
+paper/paper.tex,731,128,param,"1 * js('protocol/classification.json', REPO)['models']['mlp'][2]['hidden'][1]",,128.0,True
+paper/paper.tex,731,64,param,"1 * js('protocol/classification.json', REPO)['models']['mlp'][2]['hidden'][2]",,64.0,True
+paper/paper.tex,732,5,param,"100 * js('protocol/classification.json', REPO)['precision_at_k_fraction']",,5.0,True
+paper/paper.tex,733,0.5,param,"1 * js('protocol/classification.json', REPO)['ladder_threshold']",,0.5,True
+paper/paper.tex,734,500,param,"1 * js('protocol/classification.json', REPO)['bootstrap']['B']",,500.0,True
+paper/paper.tex,735,0.05,param,"1 * js('protocol/classification.json', REPO)['alpha']",,0.05,True
+paper/paper.tex,735,153,result,csv('exp_J_cls_selection.csv').pairs.max(),,153.0,True
+paper/paper.tex,740,1,param,"float(rx('protocol/classification.json', 'training percentiles (\\d+)\\.\\.(\\d+)', 1, REPO))",,1.0,True
+paper/paper.tex,740,99,param,"float(rx('protocol/classification.json', 'training percentiles (\\d+)\\.\\.(\\d+)', 2, REPO))",,99.0,True
+paper/paper.tex,742,30,param,"float(rx('protocol/classification.json', 'max\\((\\d+) units, ([\\d.]+)% of training', 1, REPO))",,30.0,True
+paper/paper.tex,742,0.5,param,"float(rx('protocol/classification.json', 'max\\((\\d+) units, ([\\d.]+)% of training', 2, REPO))",,0.5,True
+paper/paper.tex,747,95,param,"float(rx('protocol/classification.json', 'one-sided (\\d+)% Clopper', 1, REPO))",,95.0,True
+paper/paper.tex,747,95,param,"float(rx('protocol/classification.json', 'one-sided (\\d+)% Clopper', 1, REPO))",,95.0,True
+paper/paper.tex,752,95,param,"float(rx('protocol/classification.json', 'one-sided (\\d+)% Clopper', 1, REPO))",,95.0,True
+paper/paper.tex,754,"1{,}649",result,"at('exp_J_cls_summary.csv', 'flagged_total', **{'dataset': 'readmission', 'rule': 'documented'})",,1649.0,True
+paper/paper.tex,754,0,result,"at('exp_J_cls_summary.csv', 'counterexamples', **{'dataset': 'readmission', 'rule': 'documented'})",,0.0,True
+paper/paper.tex,754,0.010,result,"at('exp_J_cls_summary.csv', 'eps_upper95_max', **{'dataset': 'readmission', 'rule': 'documented'})",,0.00990323570269468,True
+paper/paper.tex,755,0,param,"float(rx('protocol/classification.json', 'duration == (\\d+)', 1, REPO))",,0.0,True
+paper/paper.tex,755,3,result,"at('exp_J_cls_summary.csv', 'flagged_total', **{'dataset': 'bank', 'rule': 'documented'})",,3.0,True
+paper/paper.tex,755,0,result,"at('exp_J_cls_summary.csv', 'counterexamples', **{'dataset': 'bank', 'rule': 'documented'})",,0.0,True
+paper/paper.tex,756,36,result,tot('clsrules.bank.le.mode'),,36.0,True
+paper/paper.tex,756,3,result,tot('clsrules.bank.le.mode_seeds'),,3.0,True
+paper/paper.tex,756,59,result,tot('clsrules.bank.le.other0'),,59.0,True
+paper/paper.tex,756,62,result,tot('clsrules.bank.le.other1'),,62.0,True
+paper/paper.tex,756,"3{,}001",result,"at('exp_J_cls_summary.csv', 'flagged_total', **{'dataset': 'bank', 'rule': 'empirical'})",,3001.0,True
+paper/paper.tex,756,2,result,"at('exp_J_cls_summary.csv', 'counterexamples', **{'dataset': 'bank', 'rule': 'empirical'})",,2.0,True
+paper/paper.tex,756,0.007,result,"at('exp_J_cls_summary.csv', 'eps_upper95_max', **{'dataset': 'bank', 'rule': 'empirical'})",,0.007244823656909398,True
+paper/paper.tex,757,18,result,tot('clsrules.adult.le.min'),one threshold in all seeds: clsrules.adult.le.mode_seeds = clsrules.adult.le.seeds,18.0,True
+paper/paper.tex,757,"1{,}460",result,"at('exp_J_cls_summary.csv', 'flagged_total', **{'dataset': 'adult', 'rule': 'empirical'})",one threshold in all seeds: clsrules.adult.le.mode_seeds = clsrules.adult.le.seeds,1460.0,True
+paper/paper.tex,757,0,result,"at('exp_J_cls_summary.csv', 'counterexamples', **{'dataset': 'adult', 'rule': 'empirical'})",one threshold in all seeds: clsrules.adult.le.mode_seeds = clsrules.adult.le.seeds,0.0,True
+paper/paper.tex,757,0.011,result,"at('exp_J_cls_summary.csv', 'eps_upper95_max', **{'dataset': 'adult', 'rule': 'empirical'})",one threshold in all seeds: clsrules.adult.le.mode_seeds = clsrules.adult.le.seeds,0.010642012638938061,True
+paper/paper.tex,758,"3{,}435",result,tot('clsrules.covertype.ge.min'),,3435.0,True
+paper/paper.tex,758,"3{,}438",result,tot('clsrules.covertype.ge.max'),,3438.0,True
+paper/paper.tex,758,3,result,tot('clsrules.covertype.ge.seeds'),,3.0,True
+paper/paper.tex,758,"2{,}120",result,tot('clsrules.covertype.le.min'),,2120.0,True
+paper/paper.tex,758,"2{,}126",result,tot('clsrules.covertype.le.max'),,2126.0,True
+paper/paper.tex,758,2,result,tot('clsrules.covertype.le.seeds'),,2.0,True
+paper/paper.tex,758,506,result,"at('exp_J_cls_summary.csv', 'flagged_total', **{'dataset': 'covertype', 'rule': 'empirical'})",,506.0,True
+paper/paper.tex,758,0,result,"at('exp_J_cls_summary.csv', 'counterexamples', **{'dataset': 'covertype', 'rule': 'empirical'})",,0.0,True
+paper/paper.tex,758,0.032,result,"at('exp_J_cls_summary.csv', 'eps_upper95_max', **{'dataset': 'covertype', 'rule': 'empirical'})",,0.03203786317545172,True
+paper/paper.tex,759,0,result,tot('clsrules.credit.flagged'),,0.0,True
+paper/paper.tex,765,2,result,tot('cls.hp_changed_cases'),,2.0,True
+paper/paper.tex,765,150,result,tot('cls.hp_cases'),,150.0,True
+paper/paper.tex,766,0.001,result,tot('cls.hp_cost_min'),,0.0009142869711357138,True
+paper/paper.tex,766,0.002,result,tot('cls.hp_cost_max'),,0.0015572674582361445,True
+paper/paper.tex,767,5,param,"100 * js('protocol/classification.json', REPO)['precision_at_k_fraction']",,5.0,True
+paper/paper.tex,774,18,param,"sum(len(v) for v in js('protocol/classification.json', REPO)['models'].values())",,18.0,True
+paper/paper.tex,774,153,result,csv('exp_J_cls_selection.csv').pairs.max(),,153.0,True
+paper/paper.tex,786,8,math,,three bits: K=8 levels,,True
+paper/paper.tex,788,.018,result,"at('exp_J_cls_summary.csv', 'rho_med', **{'dataset': 'readmission', 'rule': 'documented'})",,0.018136850783182168,True
+paper/paper.tex,788,.0059,result,"at('exp_J_cls_summary.csv', 'bias_mean', **{'dataset': 'readmission', 'rule': 'documented'})",,0.005933639445303201,True
+paper/paper.tex,788,0,result,"at('exp_J_cls_summary.csv', 'winner_changed', **{'dataset': 'readmission', 'rule': 'documented'})",,0.0,True
+paper/paper.tex,788,5,result,"at('exp_J_cls_summary.csv', 'seeds', **{'dataset': 'readmission', 'rule': 'documented'})",,5.0,True
+paper/paper.tex,788,0,result,"at('exp_J_cls_summary.csv', 'val_selection_changed', **{'dataset': 'readmission', 'rule': 'documented'})",,0.0,True
+paper/paper.tex,788,5,result,"at('exp_J_cls_summary.csv', 'seeds', **{'dataset': 'readmission', 'rule': 'documented'})",,5.0,True
+paper/paper.tex,788,.97,result,"at('exp_J_cls_summary.csv', 'kendall_med', **{'dataset': 'readmission', 'rule': 'documented'})",,0.9738562091503269,True
+paper/paper.tex,788,.92,result,"at('exp_J_cls_summary.csv', 'kendall_min', **{'dataset': 'readmission', 'rule': 'documented'})",,0.9215686274509804,True
+paper/paper.tex,788,12,result,"at('exp_J_cls_summary.csv', 'reordered', **{'dataset': 'readmission', 'rule': 'documented'})",,12.0,True
+paper/paper.tex,788,0,result,"at('exp_J_cls_summary.csv', 'reordered_sig_rep_holm', **{'dataset': 'readmission', 'rule': 'documented'})",,0.0,True
+paper/paper.tex,788,17,result,"at('exp_J_cls_summary.csv', 'sig_status_changed', **{'dataset': 'readmission', 'rule': 'documented'})",,17.0,True
+paper/paper.tex,788,122,result,"at('exp_J_cls_summary.csv', 'certified_l0', **{'dataset': 'readmission', 'rule': 'documented'})",,122.0,True
+paper/paper.tex,788,600,result,"at('exp_M_disclosure_bits_summary.csv', 'cert_K8', **{'source': 'classification readmission (documented)'})",,600.0,True
+paper/paper.tex,788,0,result,"at('exp_J_cls_summary.csv', 'cert_l0_and_reordered', dataset='readmission', rule='documented') + at('exp_M_disclosure_bits_summary.csv', 'rev_id_K8', source='classification readmission (documented)')",,0.0,True
+paper/paper.tex,789,0,param,"float(rx('protocol/classification.json', 'duration == (\\d+)', 1, REPO))",,0.0,True
+paper/paper.tex,789,.000,result,"at('exp_J_cls_summary.csv', 'rho_med', **{'dataset': 'bank', 'rule': 'documented'})",,0.0,True
+paper/paper.tex,789,.0000,result,"at('exp_J_cls_summary.csv', 'bias_mean', **{'dataset': 'bank', 'rule': 'documented'})",,4.482077962328666e-06,True
+paper/paper.tex,789,0,result,"at('exp_J_cls_summary.csv', 'winner_changed', **{'dataset': 'bank', 'rule': 'documented'})",,0.0,True
+paper/paper.tex,789,5,result,"at('exp_J_cls_summary.csv', 'seeds', **{'dataset': 'bank', 'rule': 'documented'})",,5.0,True
+paper/paper.tex,789,0,result,"at('exp_J_cls_summary.csv', 'val_selection_changed', **{'dataset': 'bank', 'rule': 'documented'})",,0.0,True
+paper/paper.tex,789,5,result,"at('exp_J_cls_summary.csv', 'seeds', **{'dataset': 'bank', 'rule': 'documented'})",,5.0,True
+paper/paper.tex,789,1.00,result,"at('exp_J_cls_summary.csv', 'kendall_med', **{'dataset': 'bank', 'rule': 'documented'})",,1.0,True
+paper/paper.tex,789,1.00,result,"at('exp_J_cls_summary.csv', 'kendall_min', **{'dataset': 'bank', 'rule': 'documented'})",,1.0,True
+paper/paper.tex,789,0,result,"at('exp_J_cls_summary.csv', 'reordered', **{'dataset': 'bank', 'rule': 'documented'})",,0.0,True
+paper/paper.tex,789,0,result,"at('exp_J_cls_summary.csv', 'reordered_sig_rep_holm', **{'dataset': 'bank', 'rule': 'documented'})",,0.0,True
+paper/paper.tex,789,0,result,"at('exp_J_cls_summary.csv', 'sig_status_changed', **{'dataset': 'bank', 'rule': 'documented'})",,0.0,True
+paper/paper.tex,789,758,result,"at('exp_J_cls_summary.csv', 'certified_l0', **{'dataset': 'bank', 'rule': 'documented'})",,758.0,True
+paper/paper.tex,789,761,result,"at('exp_M_disclosure_bits_summary.csv', 'cert_K8', **{'source': 'classification bank (documented)'})",,761.0,True
+paper/paper.tex,789,0,result,"at('exp_J_cls_summary.csv', 'cert_l0_and_reordered', dataset='bank', rule='documented') + at('exp_M_disclosure_bits_summary.csv', 'rev_id_K8', source='classification bank (documented)')",,0.0,True
+paper/paper.tex,790,.059,result,"at('exp_J_cls_summary.csv', 'rho_med', **{'dataset': 'bank', 'rule': 'empirical'})",,0.05937072503419971,True
+paper/paper.tex,790,.0044,result,"at('exp_J_cls_summary.csv', 'bias_mean', **{'dataset': 'bank', 'rule': 'empirical'})",,0.004395565865349088,True
+paper/paper.tex,790,0,result,"at('exp_J_cls_summary.csv', 'winner_changed', **{'dataset': 'bank', 'rule': 'empirical'})",,0.0,True
+paper/paper.tex,790,5,result,"at('exp_J_cls_summary.csv', 'seeds', **{'dataset': 'bank', 'rule': 'empirical'})",,5.0,True
+paper/paper.tex,790,0,result,"at('exp_J_cls_summary.csv', 'val_selection_changed', **{'dataset': 'bank', 'rule': 'empirical'})",,0.0,True
+paper/paper.tex,790,5,result,"at('exp_J_cls_summary.csv', 'seeds', **{'dataset': 'bank', 'rule': 'empirical'})",,5.0,True
+paper/paper.tex,790,.99,result,"at('exp_J_cls_summary.csv', 'kendall_med', **{'dataset': 'bank', 'rule': 'empirical'})",,0.9869281045751636,True
+paper/paper.tex,790,.96,result,"at('exp_J_cls_summary.csv', 'kendall_min', **{'dataset': 'bank', 'rule': 'empirical'})",,0.9607843137254903,True
+paper/paper.tex,790,7,result,"at('exp_J_cls_summary.csv', 'reordered', **{'dataset': 'bank', 'rule': 'empirical'})",,7.0,True
+paper/paper.tex,790,0,result,"at('exp_J_cls_summary.csv', 'reordered_sig_rep_holm', **{'dataset': 'bank', 'rule': 'empirical'})",,0.0,True
+paper/paper.tex,790,25,result,"at('exp_J_cls_summary.csv', 'sig_status_changed', **{'dataset': 'bank', 'rule': 'empirical'})",,25.0,True
+paper/paper.tex,790,0,result,"at('exp_J_cls_summary.csv', 'certified_l0', **{'dataset': 'bank', 'rule': 'empirical'})",,0.0,True
+paper/paper.tex,790,251,result,"at('exp_M_disclosure_bits_summary.csv', 'cert_K8', **{'source': 'classification bank (empirical)'})",,251.0,True
+paper/paper.tex,790,0,result,"at('exp_J_cls_summary.csv', 'cert_l0_and_reordered', dataset='bank', rule='empirical') + at('exp_M_disclosure_bits_summary.csv', 'rev_id_K8', source='classification bank (empirical)')",,0.0,True
+paper/paper.tex,791,.039,result,"at('exp_J_cls_summary.csv', 'rho_med', **{'dataset': 'adult', 'rule': 'empirical'})",,0.038621988965146015,True
+paper/paper.tex,791,.0033,result,"at('exp_J_cls_summary.csv', 'bias_mean', **{'dataset': 'adult', 'rule': 'empirical'})",,0.0033154506925442847,True
+paper/paper.tex,791,0,result,"at('exp_J_cls_summary.csv', 'winner_changed', **{'dataset': 'adult', 'rule': 'empirical'})",,0.0,True
+paper/paper.tex,791,5,result,"at('exp_J_cls_summary.csv', 'seeds', **{'dataset': 'adult', 'rule': 'empirical'})",,5.0,True
+paper/paper.tex,791,0,result,"at('exp_J_cls_summary.csv', 'val_selection_changed', **{'dataset': 'adult', 'rule': 'empirical'})",,0.0,True
+paper/paper.tex,791,5,result,"at('exp_J_cls_summary.csv', 'seeds', **{'dataset': 'adult', 'rule': 'empirical'})",,5.0,True
+paper/paper.tex,791,1.00,result,"at('exp_J_cls_summary.csv', 'kendall_med', **{'dataset': 'adult', 'rule': 'empirical'})",,1.0,True
+paper/paper.tex,791,.99,result,"at('exp_J_cls_summary.csv', 'kendall_min', **{'dataset': 'adult', 'rule': 'empirical'})",,0.9869281045751636,True
+paper/paper.tex,791,1,result,"at('exp_J_cls_summary.csv', 'reordered', **{'dataset': 'adult', 'rule': 'empirical'})",,1.0,True
+paper/paper.tex,791,0,result,"at('exp_J_cls_summary.csv', 'reordered_sig_rep_holm', **{'dataset': 'adult', 'rule': 'empirical'})",,0.0,True
+paper/paper.tex,791,4,result,"at('exp_J_cls_summary.csv', 'sig_status_changed', **{'dataset': 'adult', 'rule': 'empirical'})",,4.0,True
+paper/paper.tex,791,0,result,"at('exp_J_cls_summary.csv', 'certified_l0', **{'dataset': 'adult', 'rule': 'empirical'})",,0.0,True
+paper/paper.tex,791,529,result,"at('exp_M_disclosure_bits_summary.csv', 'cert_K8', **{'source': 'classification adult (empirical)'})",,529.0,True
+paper/paper.tex,791,0,result,"at('exp_J_cls_summary.csv', 'cert_l0_and_reordered', dataset='adult', rule='empirical') + at('exp_M_disclosure_bits_summary.csv', 'rev_id_K8', source='classification adult (empirical)')",,0.0,True
+paper/paper.tex,792,.020,result,"at('exp_J_cls_summary.csv', 'rho_med', **{'dataset': 'covertype', 'rule': 'empirical'})",,0.01990632318501173,True
+paper/paper.tex,792,.0018,result,"at('exp_J_cls_summary.csv', 'bias_mean', **{'dataset': 'covertype', 'rule': 'empirical'})",,0.001845010982510157,True
+paper/paper.tex,792,0,result,"at('exp_J_cls_summary.csv', 'winner_changed', **{'dataset': 'covertype', 'rule': 'empirical'})",,0.0,True
+paper/paper.tex,792,5,result,"at('exp_J_cls_summary.csv', 'seeds', **{'dataset': 'covertype', 'rule': 'empirical'})",,5.0,True
+paper/paper.tex,792,0,result,"at('exp_J_cls_summary.csv', 'val_selection_changed', **{'dataset': 'covertype', 'rule': 'empirical'})",,0.0,True
+paper/paper.tex,792,5,result,"at('exp_J_cls_summary.csv', 'seeds', **{'dataset': 'covertype', 'rule': 'empirical'})",,5.0,True
+paper/paper.tex,792,1.00,result,"at('exp_J_cls_summary.csv', 'kendall_med', **{'dataset': 'covertype', 'rule': 'empirical'})",,1.0,True
+paper/paper.tex,792,1.00,result,"at('exp_J_cls_summary.csv', 'kendall_min', **{'dataset': 'covertype', 'rule': 'empirical'})",,1.0,True
+paper/paper.tex,792,0,result,"at('exp_J_cls_summary.csv', 'reordered', **{'dataset': 'covertype', 'rule': 'empirical'})",,0.0,True
+paper/paper.tex,792,0,result,"at('exp_J_cls_summary.csv', 'reordered_sig_rep_holm', **{'dataset': 'covertype', 'rule': 'empirical'})",,0.0,True
+paper/paper.tex,792,1,result,"at('exp_J_cls_summary.csv', 'sig_status_changed', **{'dataset': 'covertype', 'rule': 'empirical'})",,1.0,True
+paper/paper.tex,792,587,result,"at('exp_J_cls_summary.csv', 'certified_l0', **{'dataset': 'covertype', 'rule': 'empirical'})",,587.0,True
+paper/paper.tex,792,719,result,"at('exp_M_disclosure_bits_summary.csv', 'cert_K8', **{'source': 'classification covertype (empirical)'})",,719.0,True
+paper/paper.tex,792,0,result,"at('exp_J_cls_summary.csv', 'cert_l0_and_reordered', dataset='covertype', rule='empirical') + at('exp_M_disclosure_bits_summary.csv', 'rev_id_K8', source='classification covertype (empirical)')",,0.0,True
+paper/paper.tex,793,0,result,tot('clsrules.credit.rules'),"no admissible rule: no determined unit, so rho = 0 and reported = honest (bias 0)",0.0,True
+paper/paper.tex,793,0,result,tot('clsrules.credit.rules'),"no admissible rule: no determined unit, so rho = 0 and reported = honest (bias 0)",0.0,True
+paper/paper.tex,798,1,param,"1 * js('protocol/classification.json', REPO)['prevalence_fractions'][0]",,1.0,True
+paper/paper.tex,798,0.5,param,"1 * js('protocol/classification.json', REPO)['prevalence_fractions'][1]",,0.5,True
+paper/paper.tex,798,0.25,param,"1 * js('protocol/classification.json', REPO)['prevalence_fractions'][2]",,0.25,True
+paper/paper.tex,798,0.1,param,"1 * js('protocol/classification.json', REPO)['prevalence_fractions'][3]",,0.1,True
+paper/paper.tex,800,0.018,result,"at('exp_J_cls_prev_summary.csv', 'rho_med', dataset='readmission', rule='documented', fraction=js('protocol/classification.json', REPO)['prevalence_fractions'][0])",,0.018136850783182168,True
+paper/paper.tex,800,0.009,result,"at('exp_J_cls_prev_summary.csv', 'rho_med', dataset='readmission', rule='documented', fraction=js('protocol/classification.json', REPO)['prevalence_fractions'][1])",,0.009151414309484185,True
+paper/paper.tex,800,0.005,result,"at('exp_J_cls_prev_summary.csv', 'rho_med', dataset='readmission', rule='documented', fraction=js('protocol/classification.json', REPO)['prevalence_fractions'][2])",,0.004600022439133822,True
+paper/paper.tex,800,0.002,result,"at('exp_J_cls_prev_summary.csv', 'rho_med', dataset='readmission', rule='documented', fraction=js('protocol/classification.json', REPO)['prevalence_fractions'][3])",,0.0018563312144905808,True
+paper/paper.tex,800,0.0059,result,"at('exp_J_cls_prev_summary.csv', 'bias_mean', dataset='readmission', rule='documented', fraction=js('protocol/classification.json', REPO)['prevalence_fractions'][0])",,0.005933639445303201,True
+paper/paper.tex,800,0.0030,result,"at('exp_J_cls_prev_summary.csv', 'bias_mean', dataset='readmission', rule='documented', fraction=js('protocol/classification.json', REPO)['prevalence_fractions'][1])",,0.0029982970210454063,True
+paper/paper.tex,800,0.0015,result,"at('exp_J_cls_prev_summary.csv', 'bias_mean', dataset='readmission', rule='documented', fraction=js('protocol/classification.json', REPO)['prevalence_fractions'][2])",,0.0015094059158771822,True
+paper/paper.tex,800,0.0006,result,"at('exp_J_cls_prev_summary.csv', 'bias_mean', dataset='readmission', rule='documented', fraction=js('protocol/classification.json', REPO)['prevalence_fractions'][3])",,0.0005974078471467335,True
+paper/paper.tex,801,24,result,"at('exp_J_cls_prev_summary.csv', 'certified_mean', dataset='readmission', rule='documented', fraction=js('protocol/classification.json', REPO)['prevalence_fractions'][0])",,24.4,True
+paper/paper.tex,801,127,result,"at('exp_J_cls_prev_summary.csv', 'certified_mean', dataset='readmission', rule='documented', fraction=js('protocol/classification.json', REPO)['prevalence_fractions'][3])",,126.6,True
+paper/paper.tex,801,2.4,result,"at('exp_J_cls_prev_summary.csv', 'reordered_mean', dataset='readmission', rule='documented', fraction=js('protocol/classification.json', REPO)['prevalence_fractions'][0])",,2.4,True
+paper/paper.tex,802,0.2,result,"at('exp_J_cls_prev_summary.csv', 'reordered_mean', dataset='readmission', rule='documented', fraction=js('protocol/classification.json', REPO)['prevalence_fractions'][3])",,0.2,True
+paper/paper.tex,805,0.029,result,tot('cls.improvement.gain_rep_min'),,0.02853386793897794,True
+paper/paper.tex,805,0.045,result,tot('cls.improvement.gain_rep_max'),,0.044691447999653966,True
+paper/paper.tex,806,0.022,result,tot('cls.improvement.gain_att_min'),,0.02229158707925616,True
+paper/paper.tex,806,0.038,result,tot('cls.improvement.gain_att_max'),,0.03775019434529825,True
+paper/paper.tex,806,0.15,result,tot('cls.improvement.share_from_determined_min'),,0.15325731314377677,True
+paper/paper.tex,806,0.25,result,tot('cls.improvement.share_from_determined_max'),,0.2523760064218824,True
+paper/paper.tex,807,0.20,result,tot('cls.improvement.share_from_determined_med'),,0.19778894039387906,True
+paper/paper.tex,807,1.4,result,tot('cls.improvement.p_att_max_mantissa'),,1.3630380208958013,True
+paper/paper.tex,807,10,math,,,,True
+paper/paper.tex,807,5,result,tot('cls.improvement.p_att_max_exponent'),,5.0,True
+paper/paper.tex,810,64,param,"1 * js('protocol/classification_deep.json', REPO)['models']['resnet'][0]['d']",,64.0,True
+paper/paper.tex,810,128,param,"1 * js('protocol/classification_deep.json', REPO)['models']['resnet'][1]['d']",,128.0,True
+paper/paper.tex,810,256,param,"1 * js('protocol/classification_deep.json', REPO)['models']['resnet'][2]['d']",,256.0,True
+paper/paper.tex,810,2,param,"1 * js('protocol/classification_deep.json', REPO)['models']['resnet'][0]['blocks']",,2.0,True
+paper/paper.tex,810,3,param,"1 * js('protocol/classification_deep.json', REPO)['models']['resnet'][1]['blocks']",,3.0,True
+paper/paper.tex,810,4,param,"1 * js('protocol/classification_deep.json', REPO)['models']['resnet'][2]['blocks']",,4.0,True
+paper/paper.tex,810,0.1,param,"1 * js('protocol/classification_deep.json', REPO)['models']['resnet'][0]['dropout']",,0.1,True
+paper/paper.tex,810,0.2,param,"1 * js('protocol/classification_deep.json', REPO)['models']['resnet'][1]['dropout']",,0.2,True
+paper/paper.tex,810,0.3,param,"1 * js('protocol/classification_deep.json', REPO)['models']['resnet'][2]['dropout']",,0.3,True
+paper/paper.tex,812,16,param,"1 * js('protocol/classification_deep.json', REPO)['models']['ft_transformer'][0]['d_token']",,16.0,True
+paper/paper.tex,812,32,param,"1 * js('protocol/classification_deep.json', REPO)['models']['ft_transformer'][1]['d_token']",,32.0,True
+paper/paper.tex,812,64,param,"1 * js('protocol/classification_deep.json', REPO)['models']['ft_transformer'][2]['d_token']",,64.0,True
+paper/paper.tex,812,1,param,"1 * js('protocol/classification_deep.json', REPO)['models']['ft_transformer'][0]['layers']",,1.0,True
+paper/paper.tex,812,2,param,"1 * js('protocol/classification_deep.json', REPO)['models']['ft_transformer'][1]['layers']",,2.0,True
+paper/paper.tex,812,2,param,"1 * js('protocol/classification_deep.json', REPO)['models']['ft_transformer'][2]['layers']",,2.0,True
+paper/paper.tex,813,512,param,"float(rx('code/deep_tabular.py', 'lr, wd, batch, max_epochs, patience = \\S+, \\S+, (\\d+)', 1, REPO))",,512.0,True
+paper/paper.tex,813,10,param,"100*float(rx('code/deep_tabular.py', 'int\\(round\\(([\\d.]+) \\* len\\(idx\\)\\)\\)', 1, REPO))",,10.0,True
+paper/paper.tex,815,2.2,result,tot('deep.fit_hours'),,2.1875,True
+paper/paper.tex,817,1.8,result,tot('deep.repro_max_diff_mantissa'),,1.7956171149968725,True
+paper/paper.tex,817,10,math,,,,True
+paper/paper.tex,817,7,result,tot('deep.repro_max_diff_exponent'),,7.0,True
+paper/paper.tex,817,"1{,}467",result,"at('cls_deep/exp_J_deep_pairs_summary.csv', 'certified_l0', **{'scope': 'original-family pairs'})",,1467.0,True
+paper/paper.tex,818,20,result,"at('cls_deep/exp_J_deep_pairs_summary.csv', 'reordered', **{'scope': 'original-family pairs'})",,20.0,True
+paper/paper.tex,819,0.6665,result,tot('deep.best.readmission.documented.deep'),,0.6664788437623645,True
+paper/paper.tex,819,0.6672,result,tot('deep.best.readmission.documented.all'),,0.6671728404238647,True
+paper/paper.tex,819,0.9335,result,tot('deep.best.covertype.empirical.deep'),,0.9334600853495439,True
+paper/paper.tex,820,0.9358,result,tot('deep.best.covertype.empirical.all'),,0.9357989446024233,True
+paper/paper.tex,820,0.006,result,tot('deep.gap_bank_adult_min'),,0.006294601468920247,True
+paper/paper.tex,820,0.014,result,tot('deep.gap_bank_adult_max'),,0.01423182786252164,True
+paper/paper.tex,821,0.976,result,tot('deep.readmission.A_det.ft_transformer'),,0.9757742784917952,True
+paper/paper.tex,821,0.998,result,tot('deep.readmission.A_det.resnet'),,0.9983736038807187,True
+paper/paper.tex,821,0.0056,result,tot('deep.readmission.bias.ft_transformer'),,0.005646414040599171,True
+paper/paper.tex,821,0.0062,result,tot('deep.readmission.bias.resnet'),,0.0061680352341929815,True
+paper/paper.tex,822,0.0050,result,tot('deep.readmission.bias_other_min'),,0.004961229205813707,True
+paper/paper.tex,822,0.0063,result,tot('deep.readmission.bias_other_max'),,0.006298312307877281,True
+paper/paper.tex,822,72,result,csv('cls_deep/exp_J_cls_summary.csv').sig_status_changed.sum(),,72.0,True
+paper/paper.tex,823,"6{,}900",result,csv('cls_deep/exp_J_cls_summary.csv').pairs.sum(),,6900.0,True
+paper/paper.tex,823,0.94,result,csv('cls_deep/exp_J_cls_summary.csv').kendall_min.min(),,0.9420289855072465,True
+paper/paper.tex,823,3,result,csv('cls_deep/exp_J_cls_summary.csv').hp_changed_families.sum(),,3.0,True
+paper/paper.tex,824,24,result,csv('cls_deep/exp_J_deep_boards.csv').n_configs.max(),,24.0,True
+paper/paper.tex,825,17,result,tot('deep.share_min'),,17.081733222367845,True
+paper/paper.tex,825,27,result,tot('deep.share_max'),,27.108429103566923,True
+paper/paper.tex,826,"6{,}900",result,"at('cls_deep/exp_J_deep_pairs_summary.csv', 'pairs', **{'scope': 'all pairs'})",,6900.0,True
+paper/paper.tex,826,44,result,"at('cls_deep/exp_J_deep_pairs_summary.csv', 'reordered', **{'scope': 'all pairs'})",,44.0,True
+paper/paper.tex,833,3,param,"float(rx('code/flusight_vintage_audit.py', '\\(""strict \\(Wed deadline\\)"", (\\d+)\\)', 1, REPO))",,3.0,True
+paper/paper.tex,833,0,param,"float(rx('code/flusight_vintage_audit.py', '\\(""lenient \\(reference date\\)"", (\\d+)\\)', 1, REPO))",,0.0,True
+paper/paper.tex,835,"111{,}800",result,tot('flusight.strict.known'),,111800.0,True
+paper/paper.tex,835,"118{,}160",result,tot('flusight.lenient.known'),,118160.0,True
+paper/paper.tex,835,"175{,}495",result,tot('flusight.lenient.rows'),,175495.0,True
+paper/paper.tex,836,"24{,}110",result,tot('flusight.lenient.both'),,24110.0,True
+paper/paper.tex,836,"22{,}036",result,tot('flusight.lenient.final_only'),,22036.0,True
+paper/paper.tex,836,"21{,}935",result,tot('flusight.lenient.final_only_unknown'),,21935.0,True
+paper/paper.tex,837,874,result,tot('flusight.lenient.realtime_only'),,874.0,True
+paper/paper.tex,837,29,result,tot('flusight.lenient.realtime_counterexamples'),,29.0,True
+paper/paper.tex,837,46,result,tot('flusight.strict.realtime_counterexamples'),,46.0,True
+paper/paper.tex,838,"23{,}836",result,tot('flusight.strict.realtime_flagged'),,23836.0,True
+paper/paper.tex,838,366,result,"at('exp_I_flusight_realtime_summary.csv', 'pairs', **{'vintage': 'lenient', 'metric': 'AUC[decrease]'})",,366.0,True
+paper/paper.tex,839,0.252,result,"at('exp_I_flusight_realtime_summary.csv', 'rho_final_med', **{'vintage': 'lenient', 'metric': 'AUC[decrease]'})",,0.2520544035165337,True
+paper/paper.tex,839,0.261,result,"at('exp_I_flusight_realtime_summary.csv', 'rho_rt_med', **{'vintage': 'lenient', 'metric': 'AUC[decrease]'})",,0.26082021671075484,True
+paper/paper.tex,839,0.690,result,"at('exp_I_flusight_realtime_summary.csv', 'rho_final_med', **{'vintage': 'lenient', 'metric': 'AUC[large_decrease]'})",,0.6898569570871261,True
+paper/paper.tex,839,0.725,result,"at('exp_I_flusight_realtime_summary.csv', 'rho_rt_med', **{'vintage': 'lenient', 'metric': 'AUC[large_decrease]'})",,0.7252413151022353,True
+paper/paper.tex,840,0.018,result,csv('exp_I_flusight_realtime_summary.csv').pi_rt_max.max(),,0.018484288354898338,True
+paper/paper.tex,840,11,result,"at('exp_I_flusight_realtime_summary.csv', 'reordered_final', **{'vintage': 'lenient', 'metric': 'AUC[decrease]'})",,11.0,True
+paper/paper.tex,840,12,result,"at('exp_I_flusight_realtime_summary.csv', 'reordered_rt', **{'vintage': 'lenient', 'metric': 'AUC[decrease]'})",,12.0,True
+paper/paper.tex,841,42,result,"at('exp_I_flusight_realtime_summary.csv', 'reordered_final', **{'vintage': 'lenient', 'metric': 'AUC[large_decrease]'})",,42.0,True
+paper/paper.tex,841,44,result,"at('exp_I_flusight_realtime_summary.csv', 'reordered_rt', **{'vintage': 'lenient', 'metric': 'AUC[large_decrease]'})",,44.0,True
+paper/paper.tex,841,43,result,"at('exp_I_flusight_realtime_summary.csv', 'reordered_final', **{'vintage': 'strict', 'metric': 'AUC[large_decrease]'})",,43.0,True
+paper/paper.tex,841,46,result,"at('exp_I_flusight_realtime_summary.csv', 'reordered_rt', **{'vintage': 'strict', 'metric': 'AUC[large_decrease]'})",,46.0,True
+paper/paper.tex,845,265,result,tot('twocount.flusight.t0.001.certified'),,265.0,True
+paper/paper.tex,845,293,result,tot('twocount.flusight.t0.01.certified'),,293.0,True
+paper/paper.tex,845,219,result,tot('twocount.flusight.t0.05.certified'),,219.0,True
+paper/paper.tex,845,0.001,result,sorted(set(csv('exp_G_ladder_models.csv').t))[0],,0.001,True
+paper/paper.tex,845,0.01,result,sorted(set(csv('exp_G_ladder_models.csv').t))[1],,0.01,True
+paper/paper.tex,845,0.05,result,sorted(set(csv('exp_G_ladder_models.csv').t))[2],,0.05,True
+paper/paper.tex,846,"3{,}007",result,tot('twocount.fsn.t0.001.certified'),,3007.0,True
+paper/paper.tex,846,"3{,}128",result,tot('twocount.fsn.t0.01.certified'),,3128.0,True
+paper/paper.tex,846,"3{,}194",result,tot('twocount.fsn.t0.05.certified'),,3194.0,True
+paper/paper.tex,848,0.001,result,sorted(set(csv('exp_G_ladder_models.csv').t))[0],,0.001,True
+paper/paper.tex,848,0.01,result,sorted(set(csv('exp_G_ladder_models.csv').t))[1],,0.01,True
+paper/paper.tex,848,1,result,tot('twocount.fsn.t0.05.rev_id'),,1.0,True
+paper/paper.tex,848,0.05,result,sorted(set(csv('exp_G_ladder_models.csv').t))[2],,0.05,True
+paper/paper.tex,850,0.01,result,sorted(set(csv('exp_G_ladder_models.csv').t))[1],,0.01,True
+paper/paper.tex,850,1.0,result,tot('fsn.width_seven'),,1.0,True
+paper/paper.tex,850,0.057,result,tot('fsn.width_others'),,0.05660377358490565,True
+paper/paper.tex,853,27,result,tot('fsn.models'),seasons 2010/11 to 2018/19; 1.0: the largest AUC,27.0,True
+paper/paper.tex,853,2010,id,,seasons 2010/11 to 2018/19; 1.0: the largest AUC,,True
+paper/paper.tex,853,11,id,,seasons 2010/11 to 2018/19; 1.0: the largest AUC,,True
+paper/paper.tex,853,2018,id,,seasons 2010/11 to 2018/19; 1.0: the largest AUC,,True
+paper/paper.tex,853,19,id,,seasons 2010/11 to 2018/19; 1.0: the largest AUC,,True
+paper/paper.tex,854,131,result,"at('exp_S_data_counts.csv', 'value', **{'quantity': 'fsn_bins'})",seasons 2010/11 to 2018/19; 1.0: the largest AUC,131.0,True
+paper/paper.tex,854,27,result,tot('fsn.models'),seasons 2010/11 to 2018/19; 1.0: the largest AUC,27.0,True
+paper/paper.tex,854,308,result,tot('fsn.items_min'),seasons 2010/11 to 2018/19; 1.0: the largest AUC,308.0,True
+paper/paper.tex,854,363,result,tot('fsn.items_max'),seasons 2010/11 to 2018/19; 1.0: the largest AUC,363.0,True
+paper/paper.tex,856,2,result,csv('exp_H_fsn_models.csv').tau.min(),seasons 2010/11 to 2018/19; 1.0: the largest AUC,2.0,True
+paper/paper.tex,856,6,result,csv('exp_H_fsn_models.csv').tau.max(),seasons 2010/11 to 2018/19; 1.0: the largest AUC,6.0,True
+paper/paper.tex,856,0.31,result,tot('fsn.final.rho_min'),seasons 2010/11 to 2018/19; 1.0: the largest AUC,0.3125,True
+paper/paper.tex,856,0.72,result,tot('fsn.final.rho_max'),seasons 2010/11 to 2018/19; 1.0: the largest AUC,0.71875,True
+paper/paper.tex,856,"10{,}530",result,tot('fsn.final.pairs'),seasons 2010/11 to 2018/19; 1.0: the largest AUC,10530.0,True
+paper/paper.tex,857,"1{,}004",result,tot('fsn.final.strict'),seasons 2010/11 to 2018/19; 1.0: the largest AUC,1004.0,True
+paper/paper.tex,858,230,result,tot('fsn.final.holm'),seasons 2010/11 to 2018/19; 1.0: the largest AUC,230.0,True
+paper/paper.tex,858,450,result,tot('fsn.final.bh'),seasons 2010/11 to 2018/19; 1.0: the largest AUC,450.0,True
+paper/paper.tex,859,2,result,csv('exp_H_fsn_models.csv').tau.min(),seasons 2010/11 to 2018/19; 1.0: the largest AUC,2.0,True
+paper/paper.tex,859,6,result,csv('exp_H_fsn_models.csv').tau.max(),seasons 2010/11 to 2018/19; 1.0: the largest AUC,6.0,True
+paper/paper.tex,859,1,result,tot('fsn.final.holm_tau2'),seasons 2010/11 to 2018/19; 1.0: the largest AUC,1.0,True
+paper/paper.tex,859,14,result,tot('fsn.final.holm_tau3'),seasons 2010/11 to 2018/19; 1.0: the largest AUC,14.0,True
+paper/paper.tex,859,51,result,tot('fsn.final.holm_tau4'),seasons 2010/11 to 2018/19; 1.0: the largest AUC,51.0,True
+paper/paper.tex,859,75,result,tot('fsn.final.holm_tau5'),seasons 2010/11 to 2018/19; 1.0: the largest AUC,75.0,True
+paper/paper.tex,859,89,result,tot('fsn.final.holm_tau6'),seasons 2010/11 to 2018/19; 1.0: the largest AUC,89.0,True
+paper/paper.tex,859,41,result,tot('fsn.final.ties'),seasons 2010/11 to 2018/19; 1.0: the largest AUC,41.0,True
+paper/paper.tex,859,33,result,tot('fsn.final.ties_holm'),seasons 2010/11 to 2018/19; 1.0: the largest AUC,33.0,True
+paper/paper.tex,860,1.0,math,,seasons 2010/11 to 2018/19; 1.0: the largest AUC,,True
+paper/paper.tex,861,4,result,tot('fsn.final.separate'),seasons 2010/11 to 2018/19; 1.0: the largest AUC,4.0,True
+paper/paper.tex,861,0.9,param,"float(rx('code/paper_derived.py', 'med\\[med < ([\\d.]+)\\]', 1, REPO))",seasons 2010/11 to 2018/19; 1.0: the largest AUC,0.9,True
+paper/paper.tex,862,99.6,result,tot('fsn.final.seven_share_holm'),seasons 2010/11 to 2018/19; 1.0: the largest AUC,99.56521739130434,True
+paper/paper.tex,862,45.9,result,tot('fsn.final.seven_share_pairs'),seasons 2010/11 to 2018/19; 1.0: the largest AUC,45.86894586894587,True
+paper/paper.tex,865,99,result,tot('fsn.backfill.region_seasons'),,99.0,True
+paper/paper.tex,866,55,result,tot('fsn.backfill.share_weeks_differ'),,54.922931739540736,True
+paper/paper.tex,867,2.6,result,tot('fsn.backfill.max_revision'),,2.6000000000000005,True
+paper/paper.tex,867,"15{,}895",result,tot('fsn.membership.units'),,15895.0,True
+paper/paper.tex,867,277,result,tot('fsn.membership.differ'),,277.0,True
+paper/paper.tex,868,86,result,tot('fsn.membership.final_only'),,86.0,True
+paper/paper.tex,868,191,result,tot('fsn.membership.rt_only'),,191.0,True
+paper/paper.tex,868,61,result,tot('fsn.membership.rt_cex'),,61.0,True
+paper/paper.tex,868,"6{,}677",result,tot('fsn.membership.rt_flags'),,6677.0,True
+paper/paper.tex,869,14,result,tot('fsn.rt.boards_with_cex'),,14.0,True
+paper/paper.tex,869,30,result,tot('fsn.rt.boards'),,30.0,True
+paper/paper.tex,871,0.629,result,tot('fsn.rt.rho_med'),,0.6289723278713527,True
+paper/paper.tex,871,0.631,result,tot('fsn.final.rho_med'),,0.6309630102040816,True
+paper/paper.tex,871,70,result,tot('fsn.rt.certified'),,70.0,True
+paper/paper.tex,871,"1{,}028",result,tot('fsn.rt.strict'),,1028.0,True
+paper/paper.tex,872,806,result,tot('fsn.rt.strict_shared'),,806.0,True
+paper/paper.tex,872,168,result,tot('fsn.rt.ties'),,168.0,True
+paper/paper.tex,872,173,result,tot('fsn.rt.holm'),,173.0,True
+paper/paper.tex,873,3,result,tot('fsn.rt.holm_tau2'),,3.0,True
+paper/paper.tex,873,11,result,tot('fsn.rt.holm_tau3'),,11.0,True
+paper/paper.tex,873,26,result,tot('fsn.rt.holm_tau4'),,26.0,True
+paper/paper.tex,873,60,result,tot('fsn.rt.holm_tau5'),,60.0,True
+paper/paper.tex,873,73,result,tot('fsn.rt.holm_tau6'),,73.0,True
+paper/paper.tex,873,446,result,tot('fsn.rt.bh'),,446.0,True
+paper/paper.tex,874,96.5,result,tot('fsn.rt.seven_share_holm'),,96.53179190751445,True
+paper/paper.tex,878,0.10,result,tot('fsn.skill.deflation_first'),,0.1038296115815761,True
+paper/paper.tex,879,0.54,result,tot('fsn.skill.deflation_max'),,0.5365718178049913,True
+paper/paper.tex,879,0.01,result,tot('fsn.skill.support_error_first'),,0.009017769527791502,True
+paper/paper.tex,879,0.44,result,tot('fsn.skill.support_error_min'),,0.4381968523838506,True
+paper/paper.tex,881,55,result,tot('flusight.sep.reordered'),,55.0,True
+paper/paper.tex,882,9,result,tot('flusight.sep.before'),,9.0,True
+paper/paper.tex,882,5,result,tot('flusight.sep.after_only'),,5.0,True
+paper/paper.tex,883,732,result,tot('flusight.mult.pairs'),,732.0,True
+paper/paper.tex,883,5,result,tot('flusight.mult.bh_rep'),,5.0,True
+paper/paper.tex,883,5,result,tot('flusight.mult.bh_att'),,5.0,True
+paper/paper.tex,884,7,result,tot('flusight.mult.bh_uvaflux'),,7.0,True
+paper/paper.tex,884,10,result,tot('flusight.mult.bh_any'),,10.0,True
+paper/paper.tex,885,0.85,result,"at('exp_A_ovr_auc.csv', 'A_det', **{'season': '2023-24', 'model': 'UVAFluX-Ensemble', 'cls': 'large_decrease'})",,0.8486892686522055,True
+paper/paper.tex,885,0.78,result,"at('exp_A_ovr_auc.csv', 'A_det', **{'season': '2024-25', 'model': 'UVAFluX-Ensemble', 'cls': 'large_decrease'})",,0.7831158419758223,True
+paper/paper.tex,885,0.82,result,"at('exp_A_ovr_auc.csv', 'A_det', **{'season': '2025-26', 'model': 'UVAFluX-Ensemble', 'cls': 'large_decrease'})",,0.8199925139914014,True
+paper/paper.tex,885,0.85,result,"at('exp_A_ovr_auc.csv', 'A_att', **{'season': '2023-24', 'model': 'UVAFluX-Ensemble', 'cls': 'large_decrease'})",,0.846332366658694,True
+paper/paper.tex,886,0.78,result,"at('exp_A_ovr_auc.csv', 'A_att', **{'season': '2024-25', 'model': 'UVAFluX-Ensemble', 'cls': 'large_decrease'})",,0.7798871927862021,True
+paper/paper.tex,886,0.76,result,"at('exp_A_ovr_auc.csv', 'A_att', **{'season': '2025-26', 'model': 'UVAFluX-Ensemble', 'cls': 'large_decrease'})",,0.7640002670733679,True
+paper/paper.tex,886,0.95,result,tot('flusight.ld.median_team_adet_min'),,0.9534390790945774,True
+paper/paper.tex,886,0.99,result,tot('flusight.ld.median_team_adet_max'),,0.9883033512152852,True
+paper/paper.tex,891,2026,id,,report date 2026-12-17,,True
+paper/paper.tex,891,12,id,,report date 2026-12-17,,True
+paper/paper.tex,891,17,id,,report date 2026-12-17,,True
+paper/paper.tex,893,28,result,"min(js('exp_fix3_reconcile.json')['rps_item_vs_rps_pub_within_rounding'], js('exp_fix3_reconcile.json')['brier_item_half_vs_brier_pub_within_rounding'])",report date 2026-12-17,28.0,True
+paper/paper.tex,893,28,result,js('exp_fix3_reconcile.json')['n_models'],report date 2026-12-17,28.0,True
+paper/paper.tex,893,0.0045,result,js('exp_fix3_reconcile.json')['rps_item_vs_rps_pub_max_abs_diff'],report date 2026-12-17,0.004534309960923175,True
+paper/paper.tex,893,0.0049,result,js('exp_fix3_reconcile.json')['brier_item_half_vs_brier_pub_max_abs_diff'],report date 2026-12-17,0.004949255284776799,True
+paper/paper.tex,895,15,result,tot('flusight.skill.2023-24.teams'),,15.0,True
+paper/paper.tex,895,13,result,tot('flusight.skill.2024-25.teams'),,13.0,True
+paper/paper.tex,895,13,result,tot('flusight.skill.2025-26.teams'),,13.0,True
+paper/paper.tex,895,15,result,tot('flusight.skill.2026-27.teams'),,15.0,True
+paper/paper.tex,896,"4{,}635",result,tot('flusight.skill.2023-24.items'),,4635.0,True
+paper/paper.tex,896,"4{,}508",result,tot('flusight.skill.2024-25.items'),,4508.0,True
+paper/paper.tex,896,"5{,}724",result,tot('flusight.skill.2025-26.items'),,5724.0,True
+paper/paper.tex,896,"1{,}556",result,tot('flusight.skill.2026-27.items'),,1556.0,True
+paper/paper.tex,897,55,result,tot('flusight.slopes.week.steeper'),,55.0,True
+paper/paper.tex,897,56,result,tot('flusight.slopes.week.n'),,56.0,True
+paper/paper.tex,898,95,param,"100-2*float(rx('code/flusight_support.py', '""slope_diff_lo"": np\\.percentile\\(diff, ([\\d.]+)\\)', 1, REPO))",,95.0,True
+paper/paper.tex,898,50,result,tot('flusight.slopes.week.sig'),,50.0,True
+paper/paper.tex,899,53,result,tot('flusight.slopes.location.sig'),,53.0,True
+paper/paper.tex,900,220,result,tot('flusight.gap.positive'),,220.0,True
+paper/paper.tex,900,224,result,tot('flusight.gap.cells'),,224.0,True
+paper/paper.tex,901,100,result,tot('flusight.gap.deflation_share_median'),,100.00069413171025,True
+paper/paper.tex,903,0.001,result,tot('flusight.clim.gap_median'),,0.0011452174869708287,True
+paper/paper.tex,903,0.012,result,tot('flusight.clim.gap_q25'),,0.01233902854517191,True
+paper/paper.tex,903,0.002,result,tot('flusight.clim.gap_q75'),,0.0019135658321492166,True
+paper/paper.tex,904,0.059,result,tot('flusight.clim.mean_mr_median'),,0.05941462517397807,True
+paper/paper.tex,904,0.170,result,tot('flusight.uniform.mean_mr_median'),,0.17015839140299532,True
+paper/paper.tex,908,1.1,param,"float(rx('code/flusight_seasons.py', 'for f in \\(0\\.9, ([\\d.]+)\\):', 1, REPO))",,1.1,True
+paper/paper.tex,908,1.05,param,"float(rx('code/flusight_seasons.py', 'for f in \\(0\\.95, ([\\d.]+)\\):', 1, REPO))",,1.05,True
+paper/paper.tex,908,4,result,"at('exp_A_rule_sensitivity.csv', 'counterexamples', **{'variant': 'thresholds x1.1', 'horizon': 0})",,4.0,True
+paper/paper.tex,908,2,result,"at('exp_A_rule_sensitivity.csv', 'counterexamples', **{'variant': 'population x1.05', 'horizon': 0})",,2.0,True
+paper/paper.tex,908,75,result,"at('exp_A_rule_sensitivity.csv', 'counterexamples', **{'variant': 'baseline lag 2 weeks', 'horizon': 0})",,75.0,True
+paper/paper.tex,910,0.003,result,tot('flusight.sens.safe_max_change'),,0.0033600452747634124,True
+paper/paper.tex,910,10,param,"float(rx('code/flusight_analysis.py', 'MIN_COUNT_CHANGE = (\\d+)', 1, REPO))",,10.0,True
+paper/paper.tex,911,0.012,result,"at('exp_A_rule_sensitivity.csv', 'gap', **{'variant': 'count-only rule (y_base < 10)', 'horizon': 0})",,0.011836191741973812,True
+paper/paper.tex,911,0.013,result,"at('exp_A_rule_sensitivity.csv', 'gap', **{'variant': 'count-only rule (y_base < 10)', 'horizon': 3})",,0.012977511673190056,True
+paper/paper.tex,915,0,result,csv('exp_A_skill_decomp.csv').horizon.min(),,0.0,True
+paper/paper.tex,915,3,result,csv('exp_A_skill_decomp.csv').horizon.max(),,3.0,True
+paper/paper.tex,917,2026,result,"int(at('exp_A_season_coverage.csv', 'first_scored', season='2026-27').split('-')[0])",,2026.0,True
+paper/paper.tex,917,10,result,"int(at('exp_A_season_coverage.csv', 'first_scored', season='2026-27').split('-')[1])",,10.0,True
+paper/paper.tex,917,10,result,"int(at('exp_A_season_coverage.csv', 'first_scored', season='2026-27').split('-')[2])",,10.0,True
+paper/paper.tex,917,2026,result,"int(at('exp_A_season_coverage.csv', 'last_scored', season='2026-27').split('-')[0])",,2026.0,True
+paper/paper.tex,917,12,result,"int(at('exp_A_season_coverage.csv', 'last_scored', season='2026-27').split('-')[1])",,12.0,True
+paper/paper.tex,917,12,result,"int(at('exp_A_season_coverage.csv', 'last_scored', season='2026-27').split('-')[2])",,12.0,True
+paper/paper.tex,917,10,result,"at('exp_A_season_coverage.csv', 'scored_weeks', **{'season': '2026-27'})",,10.0,True
+paper/paper.tex,924,2023,id,,season labels,,True
+paper/paper.tex,924,24,id,,season labels,,True
+paper/paper.tex,924,0.173,result,"at('exp_A_skill_decomp.csv', 'S_hub', **{'season': '2023-24', 'model': 'FluSight-ensemble', 'horizon': 0})",season labels,0.17317369973263264,True
+paper/paper.tex,924,0.037,result,"at('exp_A_skill_decomp.csv', 'gap', **{'season': '2023-24', 'model': 'FluSight-ensemble', 'horizon': 0})",season labels,0.03706418115408383,True
+paper/paper.tex,924,0.051,result,"at('exp_A_skill_decomp.csv', 'S_hub', **{'season': '2023-24', 'model': 'FluSight-ensemble', 'horizon': 3})",season labels,0.051131353084770126,True
+paper/paper.tex,924,0.093,result,"at('exp_A_skill_decomp.csv', 'gap', **{'season': '2023-24', 'model': 'FluSight-ensemble', 'horizon': 3})",season labels,0.09252266913948448,True
+paper/paper.tex,924,14,result,tot('flusight.slopes.week.2023-24.sig'),season labels,14.0,True
+paper/paper.tex,924,15,result,tot('flusight.slopes.week.2023-24.n'),season labels,15.0,True
+paper/paper.tex,925,2024,id,,season labels,,True
+paper/paper.tex,925,25,id,,season labels,,True
+paper/paper.tex,925,0.320,result,"at('exp_A_skill_decomp.csv', 'S_hub', **{'season': '2024-25', 'model': 'FluSight-ensemble', 'horizon': 0})",season labels,0.32048043367406875,True
+paper/paper.tex,925,0.019,result,"at('exp_A_skill_decomp.csv', 'gap', **{'season': '2024-25', 'model': 'FluSight-ensemble', 'horizon': 0})",season labels,0.01906923264184779,True
+paper/paper.tex,925,0.341,result,"at('exp_A_skill_decomp.csv', 'S_hub', **{'season': '2024-25', 'model': 'FluSight-ensemble', 'horizon': 3})",season labels,0.3414417831591423,True
+paper/paper.tex,925,0.034,result,"at('exp_A_skill_decomp.csv', 'gap', **{'season': '2024-25', 'model': 'FluSight-ensemble', 'horizon': 3})",season labels,0.03356953737769619,True
+paper/paper.tex,925,10,result,tot('flusight.slopes.week.2024-25.sig'),season labels,10.0,True
+paper/paper.tex,925,13,result,tot('flusight.slopes.week.2024-25.n'),season labels,13.0,True
+paper/paper.tex,926,2025,id,,season labels,,True
+paper/paper.tex,926,26,id,,season labels,,True
+paper/paper.tex,926,0.404,result,"at('exp_A_skill_decomp.csv', 'S_hub', **{'season': '2025-26', 'model': 'FluSight-ensemble', 'horizon': 0})",season labels,0.40412874084009387,True
+paper/paper.tex,926,0.027,result,"at('exp_A_skill_decomp.csv', 'gap', **{'season': '2025-26', 'model': 'FluSight-ensemble', 'horizon': 0})",season labels,0.027079179486259708,True
+paper/paper.tex,926,0.426,result,"at('exp_A_skill_decomp.csv', 'S_hub', **{'season': '2025-26', 'model': 'FluSight-ensemble', 'horizon': 3})",season labels,0.42611586734100204,True
+paper/paper.tex,926,0.053,result,"at('exp_A_skill_decomp.csv', 'gap', **{'season': '2025-26', 'model': 'FluSight-ensemble', 'horizon': 3})",season labels,0.05258348335590213,True
+paper/paper.tex,926,12,result,tot('flusight.slopes.week.2025-26.sig'),season labels,12.0,True
+paper/paper.tex,926,13,result,tot('flusight.slopes.week.2025-26.n'),season labels,13.0,True
+paper/paper.tex,927,2026,id,,season labels,,True
+paper/paper.tex,927,27,id,,season labels,,True
+paper/paper.tex,927,0.288,result,"at('exp_A_skill_decomp.csv', 'S_hub', **{'season': '2026-27', 'model': 'FluSight-ensemble', 'horizon': 0})",season labels,0.2878173336467703,True
+paper/paper.tex,927,0.020,result,"at('exp_A_skill_decomp.csv', 'gap', **{'season': '2026-27', 'model': 'FluSight-ensemble', 'horizon': 0})",season labels,0.020174280041430404,True
+paper/paper.tex,927,0.357,result,"at('exp_A_skill_decomp.csv', 'S_hub', **{'season': '2026-27', 'model': 'FluSight-ensemble', 'horizon': 3})",season labels,0.35748271891965655,True
+paper/paper.tex,927,0.066,result,"at('exp_A_skill_decomp.csv', 'gap', **{'season': '2026-27', 'model': 'FluSight-ensemble', 'horizon': 3})",season labels,0.06607199369095274,True
+paper/paper.tex,927,14,result,tot('flusight.slopes.week.2026-27.sig'),season labels,14.0,True
+paper/paper.tex,927,15,result,tot('flusight.slopes.week.2026-27.n'),season labels,15.0,True
+paper/paper.tex,937,95,param,"100-2*float(rx('code/flusight_support.py', '""slope_diff_lo"": np\\.percentile\\(diff, ([\\d.]+)\\)', 1, REPO))",,95.0,True
+paper/paper.tex,964,8,result,tot('FluSight.boards'),,8.0,True
+paper/paper.tex,964,.47,result,tot('FluSight.rho_med'),,0.4698311880781711,True
+paper/paper.tex,964,.87,result,tot('FluSight.kendall_med'),,0.8666666666666667,True
+paper/paper.tex,964,.66,result,tot('FluSight.kendall_min'),,0.6623376623376623,True
+paper/paper.tex,964,0,result,tot('FluSight.win'),,0.0,True
+paper/paper.tex,964,55,result,tot('FluSight.reversed'),,55.0,True
+paper/paper.tex,964,732,result,tot('FluSight.pairs'),,732.0,True
+paper/paper.tex,964,13,result,tot('FluSight.leaders_med'),,13.0,True
+paper/paper.tex,964,51,result,tot('FluSight.L0'),,51.0,True
+paper/paper.tex,964,328,result,tot('FluSight.K8'),,328.0,True
+paper/paper.tex,964,0,result,tot('FluSight.K8_rev_id'),,0.0,True
+paper/paper.tex,965,30,result,tot('FluSight Network.boards'),,30.0,True
+paper/paper.tex,965,.63,result,tot('FluSight Network.rho_med'),,0.6309630102040816,True
+paper/paper.tex,965,.83,result,tot('FluSight Network.kendall_med'),,0.8257142857142856,True
+paper/paper.tex,965,.56,result,tot('FluSight Network.kendall_min'),,0.5599999999999999,True
+paper/paper.tex,965,3,result,tot('FluSight Network.win'),,3.0,True
+paper/paper.tex,965,"1{,}004",result,tot('FluSight Network.reversed'),,1004.0,True
+paper/paper.tex,965,"10{,}530",result,tot('FluSight Network.pairs'),,10530.0,True
+paper/paper.tex,965,27,result,tot('FluSight Network.leaders_med'),,27.0,True
+paper/paper.tex,965,70,result,tot('FluSight Network.L0'),,70.0,True
+paper/paper.tex,965,"3{,}642",result,tot('FluSight Network.K8'),,3642.0,True
+paper/paper.tex,965,24,result,tot('FluSight Network.K8_rev_id'),,24.0,True
+paper/paper.tex,966,25,result,tot('classification.boards'),,25.0,True
+paper/paper.tex,966,.020,result,tot('classification.rho_med'),,0.020101893897441547,True
+paper/paper.tex,966,1.0,result,tot('classification.kendall_med'),,1.0,True
+paper/paper.tex,966,.92,result,tot('classification.kendall_min'),,0.9215686274509804,True
+paper/paper.tex,966,0,result,tot('classification.win'),,0.0,True
+paper/paper.tex,966,20,result,tot('classification.reversed'),,20.0,True
+paper/paper.tex,966,"3{,}825",result,tot('classification.pairs'),,3825.0,True
+paper/paper.tex,966,15,result,tot('classification.leaders_med'),,15.0,True
+paper/paper.tex,966,"1{,}467",result,tot('classification.L0'),,1467.0,True
+paper/paper.tex,966,"2{,}860",result,tot('classification.K8'),,2860.0,True
+paper/paper.tex,966,0,result,tot('classification.K8_rev_id'),,0.0,True
+paper/paper.tex,967,2,result,tot('readmission CV.boards'),,2.0,True
+paper/paper.tex,967,.018,result,tot('readmission CV.rho_med'),,0.018272517116658782,True
+paper/paper.tex,967,1.0,result,tot('readmission CV.kendall_med'),,0.9999999999999999,True
+paper/paper.tex,967,1.0,result,tot('readmission CV.kendall_min'),,0.9999999999999999,True
+paper/paper.tex,967,0,result,tot('readmission CV.win'),,0.0,True
+paper/paper.tex,967,0,result,tot('readmission CV.reversed'),,0.0,True
+paper/paper.tex,967,30,result,tot('readmission CV.pairs'),,30.0,True
+paper/paper.tex,967,5.5,result,tot('readmission CV.leaders_med'),,5.5,True
+paper/paper.tex,967,4,result,tot('readmission CV.L0'),,4.0,True
+paper/paper.tex,967,18,result,tot('readmission CV.K8'),,18.0,True
+paper/paper.tex,967,0,result,tot('readmission CV.K8_rev_id'),,0.0,True
+paper/paper.tex,968,9,result,tot('electricity.boards'),,9.0,True
+paper/paper.tex,968,.20,result,tot('electricity.rho_med'),,0.1961042913665415,True
+paper/paper.tex,968,.94,result,tot('electricity.kendall_med'),,0.9444444444444445,True
+paper/paper.tex,968,.89,result,tot('electricity.kendall_min'),,0.8888888888888888,True
+paper/paper.tex,968,0,result,tot('electricity.win'),,0.0,True
+paper/paper.tex,968,10,result,tot('electricity.reversed'),,10.0,True
+paper/paper.tex,968,324,result,tot('electricity.pairs'),,324.0,True
+paper/paper.tex,968,8,result,tot('electricity.leaders_med'),,8.0,True
+paper/paper.tex,968,72,result,tot('electricity.L0'),,72.0,True
+paper/paper.tex,968,183,result,tot('electricity.K8'),,183.0,True
+paper/paper.tex,968,0,result,tot('electricity.K8_rev_id'),,0.0,True
+paper/paper.tex,969,9,result,tot('vaccination.boards'),,9.0,True
+paper/paper.tex,969,.18,result,tot('vaccination.rho_med'),,0.18027433050293928,True
+paper/paper.tex,969,1.0,result,tot('vaccination.kendall_med'),,1.0,True
+paper/paper.tex,969,1.0,result,tot('vaccination.kendall_min'),,1.0,True
+paper/paper.tex,969,0,result,tot('vaccination.win'),,0.0,True
+paper/paper.tex,969,0,result,tot('vaccination.reversed'),,0.0,True
+paper/paper.tex,969,324,result,tot('vaccination.pairs'),,324.0,True
+paper/paper.tex,969,8,result,tot('vaccination.leaders_med'),,8.0,True
+paper/paper.tex,969,122,result,tot('vaccination.L0'),,122.0,True
+paper/paper.tex,969,222,result,tot('vaccination.K8'),,222.0,True
+paper/paper.tex,969,0,result,tot('vaccination.K8_rev_id'),,0.0,True
+paper/paper.tex,970,2,result,tot('lineages.boards'),,2.0,True
+paper/paper.tex,970,.002,result,tot('lineages.rho_med'),,0.0016313291158045473,True
+paper/paper.tex,970,1.0,result,tot('lineages.kendall_med'),,0.9999999999999999,True
+paper/paper.tex,970,1.0,result,tot('lineages.kendall_min'),,0.9999999999999999,True
+paper/paper.tex,970,0,result,tot('lineages.win'),,0.0,True
+paper/paper.tex,970,0,result,tot('lineages.reversed'),,0.0,True
+paper/paper.tex,970,90,result,tot('lineages.pairs'),,90.0,True
+paper/paper.tex,970,1,result,tot('lineages.leaders_med'),,1.0,True
+paper/paper.tex,970,87,result,tot('lineages.L0'),,87.0,True
+paper/paper.tex,970,90,result,tot('lineages.K8'),,90.0,True
+paper/paper.tex,970,0,result,tot('lineages.K8_rev_id'),,0.0,True
+paper/paper.tex,971,1,result,tot('ICLR.boards'),,1.0,True
+paper/paper.tex,971,.28,result,tot('ICLR.rho_med'),,0.27531645569620256,True
+paper/paper.tex,971,.73,result,tot('ICLR.kendall_med'),,0.7333333333333333,True
+paper/paper.tex,971,0,result,tot('ICLR.win'),,0.0,True
+paper/paper.tex,971,2,result,tot('ICLR.reversed'),,2.0,True
+paper/paper.tex,971,15,result,tot('ICLR.pairs'),,15.0,True
+paper/paper.tex,971,6,result,tot('ICLR.leaders_med'),,6.0,True
+paper/paper.tex,971,0,result,tot('ICLR.L0'),,0.0,True
+paper/paper.tex,971,4,result,tot('ICLR.K8'),,4.0,True
+paper/paper.tex,971,0,result,tot('ICLR.K8_rev_id'),,0.0,True
+paper/paper.tex,972,1,result,tot('WN18RR AUC.boards'),,1.0,True
+paper/paper.tex,972,.235,result,tot('WN18RR AUC.rho_med'),,0.2354006771749444,True
+paper/paper.tex,972,1.0,result,tot('WN18RR AUC.kendall_med'),,0.9999999999999999,True
+paper/paper.tex,972,0,result,tot('WN18RR AUC.win'),,0.0,True
+paper/paper.tex,972,0,result,tot('WN18RR AUC.reversed'),,0.0,True
+paper/paper.tex,972,15,result,tot('WN18RR AUC.pairs'),,15.0,True
+paper/paper.tex,972,6,result,tot('WN18RR AUC.leaders_med'),,6.0,True
+paper/paper.tex,972,0,result,tot('WN18RR AUC.L0'),,0.0,True
+paper/paper.tex,972,5,result,tot('WN18RR AUC.K8'),,5.0,True
+paper/paper.tex,972,0,result,tot('WN18RR AUC.K8_rev_id'),,0.0,True
+paper/paper.tex,973,1,result,"len(where('prophet/exp_Q_prophet_certificates.csv', slice='paper window', rho_used='rho'))",,1.0,True
+paper/paper.tex,973,.018,result,tot('Prophet Arena.rho_med'),,0.018268380624453563,True
+paper/paper.tex,973,276,result,tot('Prophet Arena.pairs'),,276.0,True
+paper/paper.tex,973,17,result,tot('Prophet Arena.leaders_med'),,17.0,True
+paper/paper.tex,973,102,result,tot('Prophet Arena.L0'),,102.0,True
+paper/paper.tex,981,19,id,,disease name COVID-19,,True
+paper/paper.tex,981,3,param,"1 * js('protocol/protocol.json', REPO)['target']['baseline_window_periods']",,3.0,True
+paper/paper.tex,981,0.02,param,"1 * js('protocol/protocol.json', REPO)['sweep']['frequency_floor'][0]",,0.02,True
+paper/paper.tex,981,0.05,param,"1 * js('protocol/protocol.json', REPO)['sweep']['frequency_floor'][1]",,0.05,True
+paper/paper.tex,981,0.10,param,"1 * js('protocol/protocol.json', REPO)['sweep']['frequency_floor'][2]",,0.1,True
+paper/paper.tex,982,1.10,param,"1 * js('protocol/protocol.json', REPO)['sweep']['growth_factor'][0]",,1.1,True
+paper/paper.tex,982,1.25,param,"1 * js('protocol/protocol.json', REPO)['sweep']['growth_factor'][1]",,1.25,True
+paper/paper.tex,982,1.50,param,"1 * js('protocol/protocol.json', REPO)['sweep']['growth_factor'][2]",,1.5,True
+paper/paper.tex,982,1000,param,"1 * js('protocol/protocol.json', REPO)['inference']['replicates']",,1000.0,True
+paper/paper.tex,983,"40{,}793",result,"rxn('log_grid_rebuild.txt', r'electricity generation share: ([\d,]+) complete windows')",,40793.0,True
+paper/paper.tex,984,36,result,"rxn('log_grid_rebuild.txt', r'electricity generation share: [\d,]+ complete windows, \d+ series, (\d+) origins')",,36.0,True
+paper/paper.tex,987,0.98,result,tot('grid.learned.adet_mean_min'),,0.9796234349810979,True
+paper/paper.tex,987,1.00,result,tot('grid.learned.adet_mean_max'),,0.9996879324871318,True
+paper/paper.tex,987,0.036,result,tot('grid.learned.bias_electricity_min'),,0.03603378044584731,True
+paper/paper.tex,987,0.039,result,tot('grid.learned.bias_electricity_max'),,0.03939662707638963,True
+paper/paper.tex,987,0.006,result,tot('grid.learned.bias_vaccination_min'),,0.006266126236760249,True
+paper/paper.tex,987,0.009,result,tot('grid.learned.bias_vaccination_max'),,0.008514962041065475,True
+paper/paper.tex,988,324,result,tot('electricity.pairs'),,324.0,True
+paper/paper.tex,988,72,result,tot('electricity.L0'),,72.0,True
+paper/paper.tex,989,10,result,tot('electricity.reversed'),,10.0,True
+paper/paper.tex,989,324,result,tot('vaccination.pairs'),,324.0,True
+paper/paper.tex,989,122,result,tot('vaccination.L0'),,122.0,True
+paper/paper.tex,990,0,result,tot('vaccination.reversed'),,0.0,True
+paper/paper.tex,991,33,result,"at('exp_S_data_counts.csv', 'value', **{'quantity': 'energy_versions'})",,33.0,True
+paper/paper.tex,992,2020,result,"at('exp_S_data_counts.csv', 'value', **{'quantity': 'energy_first_year'})",,2020.0,True
+paper/paper.tex,992,09,result,"at('exp_S_data_counts.csv', 'value', **{'quantity': 'energy_first_month'})",,9.0,True
+paper/paper.tex,992,2026,result,"at('exp_S_data_counts.csv', 'value', **{'quantity': 'energy_last_year'})",,2026.0,True
+paper/paper.tex,992,04,result,"at('exp_S_data_counts.csv', 'value', **{'quantity': 'energy_last_month'})",,4.0,True
+paper/paper.tex,994,475,result,len(csv('exp_O_grid_vintage_units.csv')),,475.0,True
+paper/paper.tex,994,2020,result,csv('exp_O_grid_vintage_units.csv').origin.min(),,2020.0,True
+paper/paper.tex,994,22,result,csv('exp_O_grid_vintage_units.csv').origin.max() % 100,,22.0,True
+paper/paper.tex,995,0.002,result,tot('grid.revision_median'),,0.0022166666666666723,True
+paper/paper.tex,995,95,param,"100*float(rx('code/paper_derived.py', 'rev_\\.quantile\\(([\\d.]+)\\)', 1, REPO))",,95.0,True
+paper/paper.tex,995,0.023,result,tot('grid.revision_p95'),,0.022576666666666533,True
+paper/paper.tex,996,0,result,(csv('exp_O_grid_vintage_audit.csv').final_only + csv('exp_O_grid_vintage_audit.csv').rt_only).max(),,0.0,True
+paper/paper.tex,996,475,result,csv('exp_O_grid_vintage_audit.csv').units.max(),,475.0,True
+paper/paper.tex,996,0.006,result,csv('exp_O_grid_vintage_audit.csv').disagree_cp95.max(),,0.006286958636970968,True
+paper/paper.tex,997,2020,result,csv('exp_O_grid_vintage_units.csv').origin.min(),,2020.0,True
+paper/paper.tex,999,"101{,}766",result,"rxn('log_uci_readmission.txt', r'n ([\d,]+), patients')",30-day label,101766.0,True
+paper/paper.tex,999,"71{,}518",result,"rxn('log_uci_readmission.txt', r'patients ([\d,]+)')",30-day label,71518.0,True
+paper/paper.tex,1000,"1{,}652",result,"rxn('log_uci_readmission.txt', r'expired ([\d,]+)')",30-day label,1652.0,True
+paper/paper.tex,1000,30,id,,30-day label,,True
+paper/paper.tex,1000,0.018,result,csv('exp_C_readmission.csv').rho.iloc[0],30-day label,0.01827251711665874,True
+paper/paper.tex,1002,0.96,result,"where('exp_C_readmission.csv', variant='with disposition').A_det.min()",30-day label,0.9602483007461345,True
+paper/paper.tex,1002,0.005,result,"where('exp_C_readmission.csv', variant='with disposition').bias.min()",30-day label,0.0052511828967424234,True
+paper/paper.tex,1002,0.006,result,"where('exp_C_readmission.csv', variant='with disposition').bias.max()",30-day label,0.006243594593453472,True
+paper/paper.tex,1003,0.54,result,"where('exp_C_readmission.csv', variant='without disposition').A_det.min()",30-day label,0.5431094325672149,True
+paper/paper.tex,1003,0.58,result,"where('exp_C_readmission.csv', variant='without disposition').A_det.max()",30-day label,0.5833215362905109,True
+paper/paper.tex,1005,771,result,"rxn('log_uci_readmission.txt', r'hospice ([\d,]+)')",30-day label,771.0,True
+paper/paper.tex,1005,43,result,"rxn('log_uci_readmission.txt', r'hospice [\d,]+ \(positive (\d+)\)')",30-day label,43.0,True
+paper/paper.tex,1008,134,result,"at('exp_S_data_counts.csv', 'value', **{'quantity': 'lineage_countries'})",2024: first origin year of the 2024+ split; 1/N: cost of a miss,134.0,True
+paper/paper.tex,1009,1,math,,2024: first origin year of the 2024+ split; 1/N: cost of a miss,,True
+paper/paper.tex,1010,0.01,param,"float(rx('code/nextstrain_lineages.py', '\\(X\\.f1 >= ([\\d.]+)\\)\\)\\.astype', 1, REPO))",2024: first origin year of the 2024+ split; 1/N: cost of a miss,0.01,True
+paper/paper.tex,1011,0.1,param,"float(rx('code/nextstrain_lineages.py', 'X\\[""det""\\] = X\\.f0 > ([\\d.]+)', 1, REPO))",2024: first origin year of the 2024+ split; 1/N: cost of a miss,0.1,True
+paper/paper.tex,1011,"41{,}303",result,"at('exp_F_nextstrain_summary.csv', 'n', **{'split': 'all'})",2024: first origin year of the 2024+ split; 1/N: cost of a miss,41303.0,True
+paper/paper.tex,1012,0.0020,result,"at('exp_F_nextstrain_summary.csv', 'rho', **{'split': 'all'})",2024: first origin year of the 2024+ split; 1/N: cost of a miss,0.0019771046400937293,True
+paper/paper.tex,1012,44,result,tot('lineage.all.certified'),2024: first origin year of the 2024+ split; 1/N: cost of a miss,44.0,True
+paper/paper.tex,1012,45,result,"len(where('exp_F_nextstrain_pairs.csv', split='all'))",2024: first origin year of the 2024+ split; 1/N: cost of a miss,45.0,True
+paper/paper.tex,1013,2024,id,,2024: first origin year of the 2024+ split; 1/N: cost of a miss,,True
+paper/paper.tex,1013,43,result,tot('lineage.2024+.certified'),2024: first origin year of the 2024+ split; 1/N: cost of a miss,43.0,True
+paper/paper.tex,1013,45,result,"len(where('exp_F_nextstrain_pairs.csv', split='2024+'))",2024: first origin year of the 2024+ split; 1/N: cost of a miss,45.0,True
+paper/paper.tex,1014,9.4,result,"at('exp_S_data_counts.csv', 'value', quantity='metadata_records') / 1e6",2024: first origin year of the 2024+ split; 1/N: cost of a miss,9.358039,True
+paper/paper.tex,1015,0.9998,result,"at('exp_P_lineage_vintage_audit.csv', 'validation_corr_f0', **{})",2024: first origin year of the 2024+ split; 1/N: cost of a miss,0.9997798077671807,True
+paper/paper.tex,1016,52,result,"at('exp_P_lineage_vintage_audit.csv', 'rt_coverage_median', **{})",2024: first origin year of the 2024+ split; 1/N: cost of a miss,51.76056240457327,True
+paper/paper.tex,1016,97,result,"at('exp_P_lineage_vintage_audit.csv', 'rt_flag', **{})",2024: first origin year of the 2024+ split; 1/N: cost of a miss,97.0,True
+paper/paper.tex,1017,100,result,"at('exp_P_lineage_vintage_audit.csv', 'final_flag', **{})",2024: first origin year of the 2024+ split; 1/N: cost of a miss,100.0,True
+paper/paper.tex,1017,18,result,"at('exp_P_lineage_vintage_audit.csv', 'final_only', **{})",2024: first origin year of the 2024+ split; 1/N: cost of a miss,18.0,True
+paper/paper.tex,1017,15,result,"at('exp_P_lineage_vintage_audit.csv', 'rt_only', **{})",2024: first origin year of the 2024+ split; 1/N: cost of a miss,15.0,True
+paper/paper.tex,1017,33,result,tot('lineage.disagree'),2024: first origin year of the 2024+ split; 1/N: cost of a miss,33.0,True
+paper/paper.tex,1017,"43{,}189",result,"at('exp_P_lineage_vintage_audit.csv', 'units', **{})",2024: first origin year of the 2024+ split; 1/N: cost of a miss,43189.0,True
+paper/paper.tex,1018,97,result,"at('exp_P_lineage_vintage_audit.csv', 'rt_flag', **{})",2024: first origin year of the 2024+ split; 1/N: cost of a miss,97.0,True
+paper/paper.tex,1018,0.030,result,"at('exp_P_lineage_vintage_audit.csv', 'rt_cex_cp95', **{})",2024: first origin year of the 2024+ split; 1/N: cost of a miss,0.030411804036931098,True
+paper/paper.tex,1018,1,math,,2024: first origin year of the 2024+ split; 1/N: cost of a miss,,True
+paper/paper.tex,1019,87,result,tot('lineage.certified_robust'),2024: first origin year of the 2024+ split; 1/N: cost of a miss,87.0,True
+paper/paper.tex,1021,500,result,"at('rebuild_iclr/exp_aiscientist_counts.csv', 'papers', **{})",,500.0,True
+paper/paper.tex,1021,87,result,"at('rebuild_iclr/exp_aiscientist_counts.csv', 'determined', **{})",,87.0,True
+paper/paper.tex,1021,5,param,"float(rx('code/iclr_reviewer_analysis.py', 'np\\.nanmax\\(M, axis=1\\) <= (\\d+)', 1, REPO))",,5.0,True
+paper/paper.tex,1022,87,result,"at('rebuild_iclr/exp_aiscientist_counts.csv', 'determined', **{})",,87.0,True
+paper/paper.tex,1022,316,result,"at('rebuild_iclr/exp_aiscientist_counts.csv', 'negatives', **{})",,316.0,True
+paper/paper.tex,1022,0.026,result,tot('iclr.loss_min'),,0.025770418211793933,True
+paper/paper.tex,1022,0.041,result,tot('iclr.loss_max'),,0.040993314595535124,True
+paper/paper.tex,1026,"40{,}943",result,"rxn('kg/log.txt', r'entities (\d+)')",WordNet 3.0,40943.0,True
+paper/paper.tex,1026,11,result,"rxn('kg/log.txt', r'relations (\d+)')",WordNet 3.0,11.0,True
+paper/paper.tex,1027,"86{,}835",result,tot('kg.n_train'),WordNet 3.0,86835.0,True
+paper/paper.tex,1027,"3{,}034",result,tot('kg.n_valid'),WordNet 3.0,3034.0,True
+paper/paper.tex,1027,"3{,}134",result,tot('kg.n_test'),WordNet 3.0,3134.0,True
+paper/paper.tex,1027,3.0,id,,WordNet 3.0,,True
+paper/paper.tex,1029,"31{,}862",result,"at('kg/exp_R_kg_rule.csv', 'covered', **{'relation': '_derivationally_related_form'})",WordNet 3.0,31862.0,True
+paper/paper.tex,1029,"31{,}867",result,"at('kg/exp_R_kg_rule.csv', 'triples', **{'relation': '_derivationally_related_form'})",WordNet 3.0,31867.0,True
+paper/paper.tex,1032,232,result,"rxn('kg/log.txt', r'multi_pos_offsets.: (\d+)')",,232.0,True
+paper/paper.tex,1036,3,result,"at('kg/exp_R_kg_rule.csv', 'viol_trainrule_test', **{'relation': '_similar_to'})",,3.0,True
+paper/paper.tex,1038,0.08,result,tot('kg.relation_share_min'),,0.08019505375351957,True
+paper/paper.tex,1038,0.97,result,tot('kg.relation_share_max'),,0.9703033979100432,True
+paper/paper.tex,1041,1,math,,,,True
+paper/paper.tex,1041,2,math,,,,True
+paper/paper.tex,1043,24,result,tot('kg.published_values'),metric name Hits@1,24.0,True
+paper/paper.tex,1044,22,result,tot('kg.reproduced_3dp'),metric name Hits@1,22.0,True
+paper/paper.tex,1044,1,id,,metric name Hits@1,,True
+paper/paper.tex,1044,0.41353,result,"at('kg/exp_R_kg_metrics.csv', 'H1_rep', **{'model': 'distmult'})",metric name Hits@1,0.4135290363752393,True
+paper/paper.tex,1044,0.43953,result,"at('kg/exp_R_kg_metrics.csv', 'H1_rep', **{'model': 'rotate'})",metric name Hits@1,0.4395341416719847,True
+paper/paper.tex,1045,0.413,result,"at('kg/exp_R_kg_metrics.csv', 'pub_H1', **{'model': 'distmult'})",metric name Hits@1,0.413,True
+paper/paper.tex,1045,0.439,result,"at('kg/exp_R_kg_metrics.csv', 'pub_H1', **{'model': 'rotate'})",metric name Hits@1,0.439,True
+paper/paper.tex,1045,"6{,}268",result,"rxn('kg/log.txt', r'queries \d+/(\d+)')",metric name Hits@1,6268.0,True
+paper/paper.tex,1046,10,id,,metric name Hits@10,,True
+paper/paper.tex,1046,0.003,result,tot('kg.h10_rise_min'),metric name Hits@10,0.002871729419272495,True
+paper/paper.tex,1046,0.022,result,tot('kg.h10_rise_max'),metric name Hits@10,0.022016592214422426,True
+paper/paper.tex,1046,27,result,tot('kg.mr_fall_min'),metric name Hits@10,26.604833821073537,True
+paper/paper.tex,1046,30,result,tot('kg.mr_fall_max'),metric name Hits@10,30.343474865598232,True
+paper/paper.tex,1047,10,id,,metric name Hits@10,,True
+paper/paper.tex,1047,0.520,result,"at('kg/exp_R_kg_metrics.csv', 'H10_rep', **{'model': 'transe'})",metric name Hits@10,0.5202616464582004,True
+paper/paper.tex,1047,0.530,result,"at('kg/exp_R_kg_metrics.csv', 'H10_rep', **{'model': 'distmult'})",metric name Hits@10,0.530472239948947,True
+paper/paper.tex,1048,0.542,result,"at('kg/exp_R_kg_metrics.csv', 'H10_hon', **{'model': 'transe'})",metric name Hits@10,0.5422782386726228,True
+paper/paper.tex,1048,0.534,result,"at('kg/exp_R_kg_metrics.csv', 'H10_hon', **{'model': 'distmult'})",metric name Hits@10,0.5339821314613912,True
+paper/paper.tex,1048,0.08,result,"at('kg/exp_R_kg_pairs.csv', 'holm_rep', **{'metric': 'H10', 'i': 'transe', 'j': 'distmult'})",metric name Hits@10,0.0825,True
+paper/paper.tex,1048,0.23,result,"at('kg/exp_R_kg_pairs.csv', 'holm_hon', **{'metric': 'H10', 'i': 'transe', 'j': 'distmult'})",metric name Hits@10,0.22649999999999998,True
+paper/paper.tex,1048,10,id,,metric name Hits@10,,True
+paper/paper.tex,1050,0.049,result,"at('kg/exp_R_kg_pairs.csv', 'holm_rep', **{'metric': 'MR', 'i': 'distmult', 'j': 'complex'})",metric name Hits@10,0.0485,True
+paper/paper.tex,1050,0.17,result,"at('kg/exp_R_kg_pairs.csv', 'holm_hon', **{'metric': 'MR', 'i': 'distmult', 'j': 'complex'})",metric name Hits@10,0.1735,True
+paper/paper.tex,1050,13.6,result,tot('kg.transe.top_infeasible_no_feasible_above'),metric name Hits@10,13.62476068921506,True
+paper/paper.tex,1051,0.1,result,"(tot('kg.distmult.top_infeasible_no_feasible_above')) if round((tot('kg.distmult.top_infeasible_no_feasible_above')) * 100, 1) == round((tot('kg.rotate.top_infeasible_no_feasible_above')) * 100, 1) else float('nan')",metric name Hits@10,0.0797702616464582,True
+paper/paper.tex,1052,"1{,}212",result,tot('kg.min_feasible_wrong'),,1212.0,True
+paper/paper.tex,1053,10,math,,,,True
+paper/paper.tex,1053,13,result,tot('kg.witness_decimals'),,13.0,True
+paper/paper.tex,1054,1,math,,,,True
+paper/paper.tex,1054,0,math,,,,True
+paper/paper.tex,1054,0.018,result,tot('kg.m0'),,0.018093617679807227,True
+paper/paper.tex,1055,"60{,}387{,}444",result,csv('kg/exp_R_kg_disagree.csv').n_det_pairs.max(),,60387444.0,True
+paper/paper.tex,1057,0,result,"int(where('kg/exp_R_kg_certificates.csv', disclosure='K=2 levels').certified.sum())",,0.0,True
+paper/paper.tex,1057,3,result,"int(where('kg/exp_R_kg_certificates.csv', disclosure='K=4 levels').certified.sum())",,3.0,True
+paper/paper.tex,1057,5,result,"int(where('kg/exp_R_kg_certificates.csv', disclosure='K=8 levels').certified.sum())",,5.0,True
+paper/paper.tex,1057,11,result,"int(where('kg/exp_R_kg_certificates.csv', disclosure='K=16 levels').certified.sum())",,11.0,True
+paper/paper.tex,1058,8,result,"int(where('kg/exp_R_kg_certificates.csv', disclosure='K=2 levels + pairwise').certified.sum())",,8.0,True
+paper/paper.tex,1058,8,result,"int(where('kg/exp_R_kg_certificates.csv', disclosure='K=4 levels + pairwise').certified.sum())",,8.0,True
+paper/paper.tex,1058,8,result,"int(where('kg/exp_R_kg_certificates.csv', disclosure='K=8 levels + pairwise').certified.sum())",,8.0,True
+paper/paper.tex,1058,11,result,"int(where('kg/exp_R_kg_certificates.csv', disclosure='K=16 levels + pairwise').certified.sum())",,11.0,True
+paper/paper.tex,1060,3000,id,,dataset name Subset-3000,,True
+paper/paper.tex,1060,"3{,}000",result,"at('prophet/exp_Q_prophet_settled.csv', 'events', **{'scope': 'all events'})",dataset name Subset-3000,3000.0,True
+paper/paper.tex,1061,2025,result,tot('prophet.close_first_year'),dataset name Subset-3000,2025.0,True
+paper/paper.tex,1061,06,result,tot('prophet.close_first_month'),dataset name Subset-3000,6.0,True
+paper/paper.tex,1061,2026,result,tot('prophet.close_last_year'),dataset name Subset-3000,2026.0,True
+paper/paper.tex,1061,09,result,tot('prophet.close_last_month'),dataset name Subset-3000,9.0,True
+paper/paper.tex,1062,"35{,}670",result,"at('prophet/exp_Q_prophet_settled.csv', 'markets', **{'scope': 'all events'})",dataset name Subset-3000,35670.0,True
+paper/paper.tex,1064,854,result,"at('prophet/exp_Q_prophet_settled.csv', 'settled_before', **{'scope': 'all events'})",,854.0,True
+paper/paper.tex,1064,152,result,"at('prophet/exp_Q_prophet_settled.csv', 'events_with_settled', **{'scope': 'all events'})",,152.0,True
+paper/paper.tex,1064,924,result,"at('prophet/exp_Q_prophet_settled.csv', 'closed_before', **{'scope': 'all events'})",,924.0,True
+paper/paper.tex,1065,60,result,tot('prophet.settled_before_close'),,60.0,True
+paper/paper.tex,1066,735,result,tot('prophet.settled_empty_book'),,735.0,True
+paper/paper.tex,1066,854,result,"at('prophet/exp_Q_prophet_settled.csv', 'settled_before', **{'scope': 'all events'})",,854.0,True
+paper/paper.tex,1067,0.0168,result,"at('prophet/exp_Q_prophet_rho.csv', 'rho', **{'slice': 'all', 'rule': 'settled_before'})",,0.016802577946965044,True
+paper/paper.tex,1067,95,param,"100*(1-2*float(rx('code/prophet_certify.py', 'rho_lo=np\\.quantile\\(bs, ([\\d.]+)\\)', 1, REPO)))",,95.0,True
+paper/paper.tex,1067,0.0137,result,"at('prophet/exp_Q_prophet_rho.csv', 'rho_lo', **{'slice': 'all', 'rule': 'settled_before'})",,0.013671199501185748,True
+paper/paper.tex,1067,0.0202,result,"at('prophet/exp_Q_prophet_rho.csv', 'rho_hi', **{'slice': 'all', 'rule': 'settled_before'})",,0.020201538228663912,True
+paper/paper.tex,1067,0.0183,result,"at('prophet/exp_Q_prophet_rho.csv', 'rho', **{'slice': 'paper window', 'rule': 'settled_before'})",,0.018268380624453563,True
+paper/paper.tex,1068,0.0109,result,"at('prophet/exp_Q_prophet_rho.csv', 'rho_lo', **{'slice': 'paper window', 'rule': 'settled_before'})",,0.010854240023474179,True
+paper/paper.tex,1068,0.0271,result,"at('prophet/exp_Q_prophet_rho.csv', 'rho_hi', **{'slice': 'paper window', 'rule': 'settled_before'})",,0.02706173096454394,True
+paper/paper.tex,1068,568,result,"at('prophet/exp_Q_prophet_rho.csv', 'events', **{'slice': 'paper window', 'rule': 'settled_before'})",,568.0,True
+paper/paper.tex,1069,2025,param,"float(rx('code/prophet_certify.py', '""--cutoff"", default=""(\\d+)-(\\d+)-(\\d+)""', 1, REPO))",,2025.0,True
+paper/paper.tex,1069,10,param,"float(rx('code/prophet_certify.py', '""--cutoff"", default=""(\\d+)-(\\d+)-(\\d+)""', 2, REPO))",,10.0,True
+paper/paper.tex,1069,11,param,"float(rx('code/prophet_certify.py', '""--cutoff"", default=""(\\d+)-(\\d+)-(\\d+)""', 3, REPO))",,11.0,True
+paper/paper.tex,1069,0.074,result,"at('prophet/exp_Q_prophet_settled.csv', 'rho_event_weighted', **{'scope': 'cat:Science and Technology'})",,0.07397504456327984,True
+paper/paper.tex,1069,0.056,result,"at('prophet/exp_Q_prophet_settled.csv', 'rho_event_weighted', **{'scope': 'cat:Mentions'})",,0.05579797690223583,True
+paper/paper.tex,1069,0.043,result,"at('prophet/exp_Q_prophet_settled.csv', 'rho_event_weighted', **{'scope': 'cat:Politics'})",,0.04291928992342215,True
+paper/paper.tex,1070,0.009,result,"at('prophet/exp_Q_prophet_settled.csv', 'rho_event_weighted', **{'scope': 'cat:Sports'})",,0.009030787893719165,True
+paper/paper.tex,1070,"1{,}367",cited,,"1,367 events and 72,136 markets: yang2026prophet, section 'The Full Prophet Arena Pipeline' (arXiv 2510.17638, LaTeX source, checked 2026-12-23)",,True
+paper/paper.tex,1071,"72{,}136",cited,,"1,367 events and 72,136 markets: yang2026prophet, section 'The Full Prophet Arena Pipeline' (arXiv 2510.17638, LaTeX source, checked 2026-12-23)",,True
+paper/paper.tex,1071,0.001,param,"float(rx('code/prophet_certify.py', 'n_cert_safe \\+= d - ([\\d.]+) > rho', 1, REPO))","1,367 events and 72,136 markets: yang2026prophet, section 'The Full Prophet Arena Pipeline' (arXiv 2510.17638, LaTeX source, checked 2026-12-23)",0.001,True
+paper/paper.tex,1072,99,result,"at('prophet/exp_Q_prophet_certificates.csv', 'certified_rounding_safe', **{'slice': 'paper window', 'rho_used': 'rho'})","1,367 events and 72,136 markets: yang2026prophet, section 'The Full Prophet Arena Pipeline' (arXiv 2510.17638, LaTeX source, checked 2026-12-23)",99.0,True
+paper/paper.tex,1072,102,result,"at('prophet/exp_Q_prophet_certificates.csv', 'certified', **{'slice': 'paper window', 'rho_used': 'rho'})","1,367 events and 72,136 markets: yang2026prophet, section 'The Full Prophet Arena Pipeline' (arXiv 2510.17638, LaTeX source, checked 2026-12-23)",102.0,True
+paper/paper.tex,1073,0.0168,result,"at('prophet/exp_Q_prophet_certificates.csv', 'rho', **{'slice': 'all', 'rho_used': 'rho'})","1,367 events and 72,136 markets: yang2026prophet, section 'The Full Prophet Arena Pipeline' (arXiv 2510.17638, LaTeX source, checked 2026-12-23)",0.016802577946965044,True
+paper/paper.tex,1073,104,result,"at('prophet/exp_Q_prophet_certificates.csv', 'certified', **{'slice': 'all', 'rho_used': 'rho'})","1,367 events and 72,136 markets: yang2026prophet, section 'The Full Prophet Arena Pipeline' (arXiv 2510.17638, LaTeX source, checked 2026-12-23)",104.0,True
+paper/paper.tex,1073,16,result,"at('prophet/exp_Q_prophet_certificates.csv', 'possible_winners', **{'slice': 'all', 'rho_used': 'rho'})","1,367 events and 72,136 markets: yang2026prophet, section 'The Full Prophet Arena Pipeline' (arXiv 2510.17638, LaTeX source, checked 2026-12-23)",16.0,True
+paper/paper.tex,1074,0.181,result,"(at('prophet/exp_Q_prophet_market.csv', 'market_brier_reported', slice='paper window', liquidity_filter=False)) if round((at('prophet/exp_Q_prophet_market.csv', 'market_brier_reported', slice='paper window', liquidity_filter=False)) * 1, 3) == round((at('prophet/exp_Q_prophet_market.csv', 'market_brier_reported', slice='all', liquidity_filter=False)) * 1, 3) else float('nan')","100: the price scale of an ask, in cents",0.1812215388456783,True
+paper/paper.tex,1075,0.68,result,"at('prophet/exp_Q_prophet_market.csv', 'market_brier_on_determined', **{'slice': 'paper window', 'liquidity_filter': False})","100: the price scale of an ask, in cents",0.683700311832964,True
+paper/paper.tex,1075,0.44,result,"at('prophet/exp_Q_prophet_market.csv', 'market_brier_on_determined', **{'slice': 'all', 'liquidity_filter': False})","100: the price scale of an ask, in cents",0.435251112946004,True
+paper/paper.tex,1076,100,math,,"100: the price scale of an ask, in cents",,True
+paper/paper.tex,1076,0.172,result,"at('prophet/exp_Q_prophet_market.csv', 'market_brier_open', **{'slice': 'paper window', 'liquidity_filter': False})","100: the price scale of an ask, in cents",0.1718712507430307,True
+paper/paper.tex,1076,0.177,result,"at('prophet/exp_Q_prophet_market.csv', 'market_brier_open', **{'slice': 'all', 'liquidity_filter': False})","100: the price scale of an ask, in cents",0.17683740875259552,True
+paper/paper.tex,1076,0.011,result,"at('prophet/exp_Q_prophet_certificates.csv', 'rho', **{'slice': 'paper window', 'rho_used': 'rho_lo'})","100: the price scale of an ask, in cents",0.010854240023474179,True
+paper/paper.tex,1076,137,result,"at('prophet/exp_Q_prophet_certificates.csv', 'certified', **{'slice': 'paper window', 'rho_used': 'rho_lo'})","100: the price scale of an ask, in cents",137.0,True
+paper/paper.tex,1076,11,result,"at('prophet/exp_Q_prophet_certificates.csv', 'possible_winners', **{'slice': 'paper window', 'rho_used': 'rho_lo'})","100: the price scale of an ask, in cents",11.0,True
+paper/paper.tex,1077,0.012,result,"at('prophet/exp_Q_prophet_market.csv', 'penalty_rho_times_R', **{'slice': 'paper window', 'liquidity_filter': False})","100: the price scale of an ask, in cents",0.012490097529622178,True
+paper/paper.tex,1077,0.007,result,"at('prophet/exp_Q_prophet_market.csv', 'penalty_rho_times_R', **{'slice': 'all', 'liquidity_filter': False})","100: the price scale of an ask, in cents",0.007313340751778518,True
+paper/paper.tex,1079,1.03,param,"float(rx('code/prophet_settled_audit.py', '""--max_spread"", type=float, default=([\\d.]+)', 1, REPO))","100: the price scale of an ask, in cents",1.03,True
+paper/paper.tex,1079,"1{,}225",result,"at('prophet/exp_Q_prophet_settled.csv', 'events', **{'scope': 'default liquidity filter'})","100: the price scale of an ask, in cents",1225.0,True
+paper/paper.tex,1079,"3{,}000",result,"at('prophet/exp_Q_prophet_settled.csv', 'events', **{'scope': 'all events'})","100: the price scale of an ask, in cents",3000.0,True
+paper/paper.tex,1080,2,result,"at('prophet/exp_Q_prophet_settled.csv', 'settled_before', **{'scope': 'default liquidity filter'})","100: the price scale of an ask, in cents",2.0,True
+paper/paper.tex,1086,2000,param,"float(rx('code/synthetic_membership.py', '""--n"", type=int, default=(\\d+)', 1, REPO))",,2000.0,True
+paper/paper.tex,1087,0.2,param,"float(rx('code/synthetic_membership.py', 'y = rng\\.random\\(n\\) < ([\\d.]+)', 1, REPO))",,0.2,True
+paper/paper.tex,1087,1,math,,,,True
+paper/paper.tex,1088,0.6,param,"float(rx('code/synthetic_membership.py', 'MU = \\[([\\d.]+),', 1, REPO))",,0.6,True
+paper/paper.tex,1088,1.3,param,"float(rx('code/synthetic_membership.py', 'MU = \\[[^\\]]*?([\\d.]+)\\]', 1, REPO))",,1.3,True
+paper/paper.tex,1088,0,math,,,,True
+paper/paper.tex,1088,1,math,,,,True
+paper/paper.tex,1089,4,param,"float(rx('code/synthetic_membership.py', 'DELTA = \\[-([\\d.]+),', 1, REPO))",,4.0,True
+paper/paper.tex,1089,1,math,,,,True
+paper/paper.tex,1091,0,result,sorted(set(csv('exp_K_synthetic_membership.csv').fn))[0],,0.0,True
+paper/paper.tex,1091,0.1,result,sorted(set(csv('exp_K_synthetic_membership.csv').fn))[1],,0.1,True
+paper/paper.tex,1091,0.3,result,sorted(set(csv('exp_K_synthetic_membership.csv').fn))[2],,0.3,True
+paper/paper.tex,1091,0,result,sorted(set(csv('exp_K_synthetic_membership.csv').fp))[0],,0.0,True
+paper/paper.tex,1091,0.05,result,sorted(set(csv('exp_K_synthetic_membership.csv').fp))[1],,0.05,True
+paper/paper.tex,1091,0.2,result,sorted(set(csv('exp_K_synthetic_membership.csv').fp))[2],,0.2,True
+paper/paper.tex,1092,0,result,sorted(set(csv('exp_K_synthetic_membership.csv').eps))[0],,0.0,True
+paper/paper.tex,1092,0.01,result,sorted(set(csv('exp_K_synthetic_membership.csv').eps))[1],,0.01,True
+paper/paper.tex,1092,0.05,result,sorted(set(csv('exp_K_synthetic_membership.csv').eps))[2],,0.05,True
+paper/paper.tex,1092,0.1,result,sorted(set(csv('exp_K_synthetic_membership.csv').rho))[0],,0.1,True
+paper/paper.tex,1092,0.3,result,sorted(set(csv('exp_K_synthetic_membership.csv').rho))[1],,0.3,True
+paper/paper.tex,1092,0.5,result,sorted(set(csv('exp_K_synthetic_membership.csv').rho))[2],,0.5,True
+paper/paper.tex,1092,200,param,"float(rx('code/synthetic_membership.py', '""--reps"", type=int, default=(\\d+)', 1, REPO))",,200.0,True
+paper/paper.tex,1094,95,param,"100*(1-float(rx('code/synthetic_membership.py', 'def cp_upper\\(k, n, alpha=([\\d.]+)\\)', 1, REPO)))",,95.0,True
+paper/paper.tex,1094,200,param,"float(rx('code/synthetic_membership.py', '""--n_audit"", type=int, default=(\\d+)', 1, REPO))",,200.0,True
+paper/paper.tex,1095,95.5,result,csv('exp_K_synthetic_membership.csv').audit_bound_covers.min(),,95.5,True
+paper/paper.tex,1106,2000,param,"float(rx('code/synthetic_study.py', 'gen_binary\\(rng, (\\d+), pi, rho, delta, aligned\\)', 1, REPO))",,2000.0,True
+paper/paper.tex,1107,0.05,result,sorted(set(csv('exp_D_binary.csv').pi))[0],,0.05,True
+paper/paper.tex,1107,0.3,result,sorted(set(csv('exp_D_binary.csv').pi))[1],,0.3,True
+paper/paper.tex,1107,0.05,result,sorted(set(csv('exp_D_binary.csv').rho))[0],,0.05,True
+paper/paper.tex,1107,0.2,result,sorted(set(csv('exp_D_binary.csv').rho))[1],,0.2,True
+paper/paper.tex,1107,0.5,result,sorted(set(csv('exp_D_binary.csv').rho))[2],,0.5,True
+paper/paper.tex,1108,0.005,result,sorted(set(csv('exp_D_binary.csv').delta))[0],,0.005,True
+paper/paper.tex,1108,0.02,result,sorted(set(csv('exp_D_binary.csv').delta))[1],,0.02,True
+paper/paper.tex,1108,0.05,result,sorted(set(csv('exp_D_binary.csv').delta))[2],,0.05,True
+paper/paper.tex,1109,200,result,csv('exp_D_binary.csv').reps.max(),,200.0,True
+paper/paper.tex,1110,0,result,sorted(set(csv('exp_D_misid.csv').miss))[0],,0.0,True
+paper/paper.tex,1110,20,result,sorted(set(csv('exp_D_misid.csv').miss))[1],,20.0,True
+paper/paper.tex,1110,50,result,sorted(set(csv('exp_D_misid.csv').miss))[2],,50.0,True
+paper/paper.tex,1110,0,result,sorted(set(csv('exp_D_misid.csv').false_flag))[0],,0.0,True
+paper/paper.tex,1110,2,result,sorted(set(csv('exp_D_misid.csv').false_flag))[1],,2.0,True
+paper/paper.tex,1110,10,result,sorted(set(csv('exp_D_misid.csv').false_flag))[2],,10.0,True
+paper/paper.tex,1111,"200{,}000",param,"float(rx('code/synthetic_study.py', 'Npop = ([\\d_]+)', 1, REPO))",,200000.0,True
+paper/paper.tex,1111,0.02,result,csv('exp_D_population.csv').rho_pop.max(),,0.02,True
+paper/paper.tex,1111,"1{,}000",result,sorted(set(csv('exp_D_population.csv').n))[0],,1000.0,True
+paper/paper.tex,1111,"5{,}000",result,sorted(set(csv('exp_D_population.csv').n))[1],,5000.0,True
+paper/paper.tex,1111,"7{,}200",result,tot('d1.draws'),,7200.0,True
+paper/paper.tex,1112,"108{,}000",result,tot('d1.pairs'),,108000.0,True
+paper/paper.tex,1113,62,result,tot('d1.max_share_certified_at_min_rho'),,62.1,True
+paper/paper.tex,1113,0.05,result,csv('exp_D_binary.csv').rho.min(),,0.05,True
+paper/paper.tex,1113,0.2,result,sorted(set(csv('exp_D_binary.csv').rho))[1],,0.2,True
+paper/paper.tex,1119,0.3,result,csv('exp_D_binary.csv').pi.max(),,0.3,True
+paper/paper.tex,1120,36,result,tot('d1.cells'),,36.0,True
+paper/paper.tex,1133,0.2,result,sorted(set(csv('exp_D_multiclass.csv').p_imp))[0],"D4 rows: smallest n with the smallest separation, largest n with the largest",0.2,True
+paper/paper.tex,1133,0.60,result,"at('exp_D_multiclass.csv', 'share_certified', p_imp=sorted(set(csv('exp_D_multiclass.csv').p_imp))[0], reads_rule='all')","D4 rows: smallest n with the smallest separation, largest n with the largest",0.5973333333333334,True
+paper/paper.tex,1133,0.40,result,"at('exp_D_multiclass.csv', 'share_certified', p_imp=sorted(set(csv('exp_D_multiclass.csv').p_imp))[0], reads_rule='none')","D4 rows: smallest n with the smallest separation, largest n with the largest",0.396,True
+paper/paper.tex,1133,0.43,result,"at('exp_D_multiclass.csv', 'share_certified', p_imp=sorted(set(csv('exp_D_multiclass.csv').p_imp))[0], reads_rule='mixed')","D4 rows: smallest n with the smallest separation, largest n with the largest",0.428,True
+paper/paper.tex,1133,0,result,"at('exp_D_multiclass.csv', 'share_reordered', p_imp=sorted(set(csv('exp_D_multiclass.csv').p_imp))[0], reads_rule='all')","D4 rows: smallest n with the smallest separation, largest n with the largest",0.0,True
+paper/paper.tex,1133,0,result,"at('exp_D_multiclass.csv', 'share_reordered', p_imp=sorted(set(csv('exp_D_multiclass.csv').p_imp))[0], reads_rule='none')","D4 rows: smallest n with the smallest separation, largest n with the largest",0.0,True
+paper/paper.tex,1133,0.05,result,"at('exp_D_multiclass.csv', 'share_reordered', p_imp=sorted(set(csv('exp_D_multiclass.csv').p_imp))[0], reads_rule='mixed')","D4 rows: smallest n with the smallest separation, largest n with the largest",0.048,True
+paper/paper.tex,1133,0,result,"where('exp_D_multiclass.csv', p_imp=sorted(set(csv('exp_D_multiclass.csv').p_imp))[0]).certified_and_reordered.sum()","D4 rows: smallest n with the smallest separation, largest n with the largest",0.0,True
+paper/paper.tex,1134,0.5,result,sorted(set(csv('exp_D_multiclass.csv').p_imp))[1],"D4 rows: smallest n with the smallest separation, largest n with the largest",0.5,True
+paper/paper.tex,1134,0.27,result,"at('exp_D_multiclass.csv', 'share_certified', p_imp=sorted(set(csv('exp_D_multiclass.csv').p_imp))[1], reads_rule='all')","D4 rows: smallest n with the smallest separation, largest n with the largest",0.27466666666666667,True
+paper/paper.tex,1134,0.00,result,"at('exp_D_multiclass.csv', 'share_certified', p_imp=sorted(set(csv('exp_D_multiclass.csv').p_imp))[1], reads_rule='none')","D4 rows: smallest n with the smallest separation, largest n with the largest",0.0,True
+paper/paper.tex,1134,0.13,result,"at('exp_D_multiclass.csv', 'share_certified', p_imp=sorted(set(csv('exp_D_multiclass.csv').p_imp))[1], reads_rule='mixed')","D4 rows: smallest n with the smallest separation, largest n with the largest",0.12933333333333333,True
+paper/paper.tex,1134,0,result,"at('exp_D_multiclass.csv', 'share_reordered', p_imp=sorted(set(csv('exp_D_multiclass.csv').p_imp))[1], reads_rule='all')","D4 rows: smallest n with the smallest separation, largest n with the largest",0.0,True
+paper/paper.tex,1134,0,result,"at('exp_D_multiclass.csv', 'share_reordered', p_imp=sorted(set(csv('exp_D_multiclass.csv').p_imp))[1], reads_rule='none')","D4 rows: smallest n with the smallest separation, largest n with the largest",0.0,True
+paper/paper.tex,1134,0.20,result,"at('exp_D_multiclass.csv', 'share_reordered', p_imp=sorted(set(csv('exp_D_multiclass.csv').p_imp))[1], reads_rule='mixed')","D4 rows: smallest n with the smallest separation, largest n with the largest",0.2,True
+paper/paper.tex,1134,0,result,"where('exp_D_multiclass.csv', p_imp=sorted(set(csv('exp_D_multiclass.csv').p_imp))[1]).certified_and_reordered.sum()","D4 rows: smallest n with the smallest separation, largest n with the largest",0.0,True
+paper/paper.tex,1135,50,result,csv('exp_D_misid.csv').miss.max(),"D4 rows: smallest n with the smallest separation, largest n with the largest",50.0,True
+paper/paper.tex,1135,0.293,result,"at('exp_D_misid.csv', 'naive_share_certified', miss=csv('exp_D_misid.csv').miss.max(), false_flag=csv('exp_D_misid.csv').false_flag.min())","D4 rows: smallest n with the smallest separation, largest n with the largest",0.2926666666666667,True
+paper/paper.tex,1135,0.027,result,"at('exp_D_misid.csv', 'safe_share_certified', miss=csv('exp_D_misid.csv').miss.max(), false_flag=csv('exp_D_misid.csv').false_flag.min())","D4 rows: smallest n with the smallest separation, largest n with the largest",0.027,True
+paper/paper.tex,1135,0,result,"at('exp_D_misid.csv', 'naive_false_certificates', miss=csv('exp_D_misid.csv').miss.max(), false_flag=csv('exp_D_misid.csv').false_flag.min())","D4 rows: smallest n with the smallest separation, largest n with the largest",0.0,True
+paper/paper.tex,1135,0,result,"at('exp_D_misid.csv', 'safe_false_certificates', miss=csv('exp_D_misid.csv').miss.max(), false_flag=csv('exp_D_misid.csv').false_flag.min())","D4 rows: smallest n with the smallest separation, largest n with the largest",0.0,True
+paper/paper.tex,1136,1000,result,csv('exp_D_population.csv').n.min(),"D4 rows: smallest n with the smallest separation, largest n with the largest",1000.0,True
+paper/paper.tex,1136,0.0011,result,"at('exp_D_population.csv', 'pop_d_att', n=csv('exp_D_population.csv').n.min(), delta=csv('exp_D_population.csv').delta.min())","D4 rows: smallest n with the smallest separation, largest n with the largest",0.0010913462099125804,True
+paper/paper.tex,1136,0.43,result,"at('exp_D_population.csv', 'sample_cert_rate', n=csv('exp_D_population.csv').n.min(), delta=csv('exp_D_population.csv').delta.min())","D4 rows: smallest n with the smallest separation, largest n with the largest",0.43,True
+paper/paper.tex,1136,23,result,"at('exp_D_population.csv', 'sample_cert_wrong_for_population', n=csv('exp_D_population.csv').n.min(), delta=csv('exp_D_population.csv').delta.min())","D4 rows: smallest n with the smallest separation, largest n with the largest",23.0,True
+paper/paper.tex,1137,1000,result,csv('exp_D_population.csv').n.min(),"D4 rows: smallest n with the smallest separation, largest n with the largest",1000.0,True
+paper/paper.tex,1137,0.00,result,"at('exp_D_population.csv', 'ci_cert_rate', n=csv('exp_D_population.csv').n.min(), delta=csv('exp_D_population.csv').delta.min())","D4 rows: smallest n with the smallest separation, largest n with the largest",0.0,True
+paper/paper.tex,1137,0,result,"at('exp_D_population.csv', 'ci_cert_wrong', n=csv('exp_D_population.csv').n.min(), delta=csv('exp_D_population.csv').delta.min())","D4 rows: smallest n with the smallest separation, largest n with the largest",0.0,True
+paper/paper.tex,1138,5000,result,csv('exp_D_population.csv').n.max(),"D4 rows: smallest n with the smallest separation, largest n with the largest",5000.0,True
+paper/paper.tex,1138,0.0367,result,"at('exp_D_population.csv', 'pop_d_att', n=csv('exp_D_population.csv').n.max(), delta=csv('exp_D_population.csv').delta.max())","D4 rows: smallest n with the smallest separation, largest n with the largest",0.036730927721088436,True
+paper/paper.tex,1138,0.97,result,"at('exp_D_population.csv', 'sample_cert_rate', n=csv('exp_D_population.csv').n.max(), delta=csv('exp_D_population.csv').delta.max())","D4 rows: smallest n with the smallest separation, largest n with the largest",0.97,True
+paper/paper.tex,1138,0,result,"at('exp_D_population.csv', 'sample_cert_wrong_for_population', n=csv('exp_D_population.csv').n.max(), delta=csv('exp_D_population.csv').delta.max())","D4 rows: smallest n with the smallest separation, largest n with the largest",0.0,True
+paper/paper.tex,1139,5000,result,csv('exp_D_population.csv').n.max(),"D4 rows: smallest n with the smallest separation, largest n with the largest",5000.0,True
+paper/paper.tex,1139,0.31,result,"at('exp_D_population.csv', 'ci_cert_rate', n=csv('exp_D_population.csv').n.max(), delta=csv('exp_D_population.csv').delta.max())","D4 rows: smallest n with the smallest separation, largest n with the largest",0.31,True
+paper/paper.tex,1139,0,result,"at('exp_D_population.csv', 'ci_cert_wrong', n=csv('exp_D_population.csv').n.max(), delta=csv('exp_D_population.csv').delta.max())","D4 rows: smallest n with the smallest separation, largest n with the largest",0.0,True
+paper/theory_appendix.tex,12,1,math,,,,True
+paper/theory_appendix.tex,15,1,math,,,,True
+paper/theory_appendix.tex,16,1,math,,,,True
+paper/theory_appendix.tex,16,1,math,,,,True
+paper/theory_appendix.tex,530,1,math,,,,True
+paper/theory_appendix.tex,530,1,math,,,,True
+paper/theory_appendix.tex,218,22,param,"float(rx('code/supportaudit/certify.py', 'max_models=(\\d+)', 1, REPO))",,22.0,True
+paper/theory_appendix.tex,262,3,id,,theorem part,,True
+paper/theory_appendix.tex,269,1,math,,,,True
+paper/theory_appendix.tex,271,1,math,,,,True
+paper/theory_appendix.tex,273,0,math,,,,True
+paper/theory_appendix.tex,274,0,math,,,,True
+paper/theory_appendix.tex,274,0,math,,,,True
+paper/theory_appendix.tex,275,0,math,,,,True
+paper/theory_appendix.tex,275,0,math,,,,True
+paper/theory_appendix.tex,322,.2,id,,theorem parts; O(K^3),,True
+paper/theory_appendix.tex,323,3,id,,theorem parts; O(K^3),,True
+paper/theory_appendix.tex,323,3,math,,theorem parts; O(K^3),,True
+paper/theory_appendix.tex,330,2,id,,theorem parts,,True
+paper/theory_appendix.tex,330,4,id,,theorem parts,,True
+paper/theory_appendix.tex,331,5,id,,theorem parts,,True
+paper/theory_appendix.tex,337,1,math,,,,True
+paper/theory_appendix.tex,337,2,math,,,,True
+paper/theory_appendix.tex,337,1,math,,,,True
+paper/theory_appendix.tex,338,0,math,,,,True
+paper/theory_appendix.tex,338,1,math,,,,True
+paper/theory_appendix.tex,377,4,id,,theorem part; constants of 1-z-q+2zq,,True
+paper/theory_appendix.tex,378,1,math,,theorem part; constants of 1-z-q+2zq,,True
+paper/theory_appendix.tex,378,1,math,,theorem part; constants of 1-z-q+2zq,,True
+paper/theory_appendix.tex,380,1,math,,theorem part; constants of 1-z-q+2zq,,True
+paper/theory_appendix.tex,380,2,math,,theorem part; constants of 1-z-q+2zq,,True
+paper/theory_appendix.tex,380,1,math,,theorem part; constants of 1-z-q+2zq,,True
+paper/theory_appendix.tex,381,1,id,,theorem parts,,True
+paper/theory_appendix.tex,381,3,id,,theorem parts,,True
+paper/theory_appendix.tex,447,1,math,,,,True
+paper/theory_appendix.tex,461,1,math,,,,True
+paper/theory_appendix.tex,461,1,math,,,,True
+paper/theory_appendix.tex,461,0,math,,,,True
+paper/theory_appendix.tex,529,0,math,,,,True
+paper/paper.tex,192,1,math (environment),,,,True
+paper/paper.tex,192,0,math (environment),,,,True
+paper/paper.tex,196,1,math (environment),,,,True
+paper/paper.tex,202,1,math (environment),,,,True
+paper/paper.tex,217,1,math (environment),,,,True
+paper/paper.tex,217,1,math (environment),,,,True
+paper/paper.tex,231,1,math (environment),,,,True
+paper/paper.tex,231,1,math (environment),,,,True
+paper/paper.tex,235,1,math (environment),,,,True
+paper/paper.tex,240,1,math (environment),,,,True
+paper/paper.tex,250,2,math (environment),,,,True
+paper/paper.tex,285,1,math (environment),,,,True
+paper/paper.tex,285,1,math (environment),,,,True
+paper/paper.tex,287,2,math (environment),,,,True
+paper/paper.tex,287,1,math (environment),,,,True
+paper/paper.tex,288,1,math (environment),,,,True
+paper/paper.tex,289,2,math (environment),,,,True
+paper/paper.tex,289,1,math (environment),,,,True
+paper/paper.tex,289,1,math (environment),,,,True
+paper/paper.tex,292,1,math (environment),,,,True
+paper/paper.tex,292,1,math (environment),,,,True
+paper/paper.tex,292,1,math (environment),,,,True
+paper/paper.tex,306,1,math (environment),,,,True
+paper/paper.tex,307,1,math (environment),,,,True
+paper/paper.tex,308,3,math (environment),,,,True
+paper/paper.tex,329,1,math (environment),,,,True
+paper/paper.tex,330,1,math (environment),,,,True
+paper/paper.tex,330,1,math (environment),,,,True
+paper/paper.tex,331,1,math (environment),,,,True
+paper/paper.tex,332,1,math (environment),,,,True
+paper/paper.tex,340,1,math (environment),,,,True
+paper/paper.tex,340,2,math (environment),,,,True
+paper/paper.tex,343,2,math (environment),,,,True
+paper/paper.tex,1156,1,math (environment),,,,True
+paper/paper.tex,1156,1,math (environment),,,,True
+paper/paper.tex,1157,1,math (environment),,,,True
+paper/paper.tex,1157,1,math (environment),,,,True
+paper/theory_appendix.tex,30,1,math (environment),,,,True
+paper/theory_appendix.tex,30,0,math (environment),,,,True
+paper/theory_appendix.tex,37,1,math (environment),,,,True
+paper/theory_appendix.tex,51,1,math (environment),,,,True
+paper/theory_appendix.tex,58,1,math (environment),,,,True
+paper/theory_appendix.tex,60,1,math (environment),,,,True
+paper/theory_appendix.tex,69,1,math (environment),,,,True
+paper/theory_appendix.tex,69,1,math (environment),,,,True
+paper/theory_appendix.tex,69,1,math (environment),,,,True
+paper/theory_appendix.tex,69,1,math (environment),,,,True
+paper/theory_appendix.tex,86,10,math (environment),,,,True
+paper/theory_appendix.tex,86,5,math (environment),,,,True
+paper/theory_appendix.tex,86,1,math (environment),,,,True
+paper/theory_appendix.tex,86,0,math (environment),,,,True
+paper/theory_appendix.tex,87,11,math (environment),,,,True
+paper/theory_appendix.tex,87,2,math (environment),,,,True
+paper/theory_appendix.tex,87,7,math (environment),,,,True
+paper/theory_appendix.tex,87,6,math (environment),,,,True
+paper/theory_appendix.tex,88,1,math (environment),,,,True
+paper/theory_appendix.tex,88,12,math (environment),,,,True
+paper/theory_appendix.tex,88,0.583,math (environment),,,,True
+paper/theory_appendix.tex,88,0.75,math (environment),,,,True
+paper/theory_appendix.tex,93,0,math (environment),,,,True
+paper/theory_appendix.tex,98,0,math (environment),,,,True
+paper/theory_appendix.tex,98,0,math (environment),,,,True
+paper/theory_appendix.tex,105,0,math (environment),,,,True
+paper/theory_appendix.tex,105,0,math (environment),,,,True
+paper/theory_appendix.tex,106,1,math (environment),,,,True
+paper/theory_appendix.tex,106,1,math (environment),,,,True
+paper/theory_appendix.tex,109,1,math (environment),,,,True
+paper/theory_appendix.tex,109,0,math (environment),,,,True
+paper/theory_appendix.tex,109,0,math (environment),,,,True
+paper/theory_appendix.tex,110,0,math (environment),,,,True
+paper/theory_appendix.tex,110,1,math (environment),,,,True
+paper/theory_appendix.tex,110,1,math (environment),,,,True
+paper/theory_appendix.tex,110,1,math (environment),,,,True
+paper/theory_appendix.tex,110,1,math (environment),,,,True
+paper/theory_appendix.tex,110,0,math (environment),,,,True
+paper/theory_appendix.tex,110,1,math (environment),,,,True
+paper/theory_appendix.tex,110,1,math (environment),,,,True
+paper/theory_appendix.tex,111,0,math (environment),,,,True
+paper/theory_appendix.tex,112,1,math (environment),,,,True
+paper/theory_appendix.tex,112,1,math (environment),,,,True
+paper/theory_appendix.tex,112,1,math (environment),,,,True
+paper/theory_appendix.tex,112,1,math (environment),,,,True
+paper/theory_appendix.tex,113,1,math (environment),,,,True
+paper/theory_appendix.tex,113,0,math (environment),,,,True
+paper/theory_appendix.tex,115,1,math (environment),,,,True
+paper/theory_appendix.tex,115,0,math (environment),,,,True
+paper/theory_appendix.tex,115,0,math (environment),,,,True
+paper/theory_appendix.tex,116,1,math (environment),,,,True
+paper/theory_appendix.tex,116,0,math (environment),,,,True
+paper/theory_appendix.tex,120,1,math (environment),,,,True
+paper/theory_appendix.tex,121,1,math (environment),,,,True
+paper/theory_appendix.tex,122,1,math (environment),,,,True
+paper/theory_appendix.tex,122,1,math (environment),,,,True
+paper/theory_appendix.tex,123,0,math (environment),,,,True
+paper/theory_appendix.tex,123,0,math (environment),,,,True
+paper/theory_appendix.tex,125,1,math (environment),,,,True
+paper/theory_appendix.tex,126,1,math (environment),,,,True
+paper/theory_appendix.tex,126,1,math (environment),,,,True
+paper/theory_appendix.tex,126,1,math (environment),,,,True
+paper/theory_appendix.tex,127,0,math (environment),,,,True
+paper/theory_appendix.tex,127,0,math (environment),,,,True
+paper/theory_appendix.tex,128,1,math (environment),,,,True
+paper/theory_appendix.tex,129,1,math (environment),,,,True
+paper/theory_appendix.tex,129,1,math (environment),,,,True
+paper/theory_appendix.tex,131,1,math (environment),,,,True
+paper/theory_appendix.tex,131,1,math (environment),,,,True
+paper/theory_appendix.tex,131,1,math (environment),,,,True
+paper/theory_appendix.tex,131,0,math (environment),,,,True
+paper/theory_appendix.tex,133,1,math (environment),,,,True
+paper/theory_appendix.tex,133,0,math (environment),,,,True
+paper/theory_appendix.tex,133,0,math (environment),,,,True
+paper/theory_appendix.tex,134,1,math (environment),,,,True
+paper/theory_appendix.tex,134,0,math (environment),,,,True
+paper/theory_appendix.tex,143,1,math (environment),,,,True
+paper/theory_appendix.tex,143,1,math (environment),,,,True
+paper/theory_appendix.tex,144,12,math (environment),,,,True
+paper/theory_appendix.tex,145,2,math (environment),,,,True
+paper/theory_appendix.tex,146,2,math (environment),,,,True
+paper/theory_appendix.tex,146,0,math (environment),,,,True
+paper/theory_appendix.tex,146,2,math (environment),,,,True
+paper/theory_appendix.tex,146,2,math (environment),,,,True
+paper/theory_appendix.tex,150,1,math (environment),,,,True
+paper/theory_appendix.tex,152,0,math (environment),,,,True
+paper/theory_appendix.tex,152,2,math (environment),,,,True
+paper/theory_appendix.tex,154,0,math (environment),,,,True
+paper/theory_appendix.tex,154,2,math (environment),,,,True
+paper/theory_appendix.tex,154,0,math (environment),,,,True
+paper/theory_appendix.tex,154,2,math (environment),,,,True
+paper/theory_appendix.tex,155,0,math (environment),,,,True
+paper/theory_appendix.tex,155,1,math (environment),,,,True
+paper/theory_appendix.tex,155,1,math (environment),,,,True
+paper/theory_appendix.tex,155,1,math (environment),,,,True
+paper/theory_appendix.tex,156,1,math (environment),,,,True
+paper/theory_appendix.tex,156,0,math (environment),,,,True
+paper/theory_appendix.tex,156,1,math (environment),,,,True
+paper/theory_appendix.tex,156,0,math (environment),,,,True
+paper/theory_appendix.tex,174,1,math (environment),,,,True
+paper/theory_appendix.tex,174,1,math (environment),,,,True
+paper/theory_appendix.tex,177,1,math (environment),,,,True
+paper/theory_appendix.tex,180,1,math (environment),,,,True
+paper/theory_appendix.tex,186,1,math (environment),,,,True
+paper/theory_appendix.tex,190,1,math (environment),,,,True
+paper/theory_appendix.tex,193,2,math (environment),,,,True
+paper/theory_appendix.tex,195,1,math (environment),,,,True
+paper/theory_appendix.tex,200,3,math (environment),,,,True
+paper/theory_appendix.tex,202,2,math (environment),,,,True
+paper/theory_appendix.tex,203,1,math (environment),,,,True
+paper/theory_appendix.tex,203,1,math (environment),,,,True
+paper/theory_appendix.tex,204,1,math (environment),,,,True
+paper/theory_appendix.tex,205,4,math (environment),,,,True
+paper/theory_appendix.tex,206,1,math (environment),,,,True
+paper/theory_appendix.tex,209,5,math (environment),,,,True
+paper/theory_appendix.tex,210,0,math (environment),,,,True
+paper/theory_appendix.tex,213,1,math (environment),,,,True
+paper/theory_appendix.tex,213,1,math (environment),,,,True
+paper/theory_appendix.tex,222,2,math (environment),,,,True
+paper/theory_appendix.tex,228,.3,math (environment),,,,True
+paper/theory_appendix.tex,246,1,math (environment),,,,True
+paper/theory_appendix.tex,252,1,math (environment),,,,True
+paper/theory_appendix.tex,252,1,math (environment),,,,True
+paper/theory_appendix.tex,252,1,math (environment),,,,True
+paper/theory_appendix.tex,252,1,math (environment),,,,True
+paper/theory_appendix.tex,253,2,math (environment),,,,True
+paper/theory_appendix.tex,254,.1,math (environment),,,,True
+paper/theory_appendix.tex,255,1,math (environment),,,,True
+paper/theory_appendix.tex,255,3,math (environment),,,,True
+paper/theory_appendix.tex,256,1,math (environment),,,,True
+paper/theory_appendix.tex,256,1,math (environment),,,,True
+paper/theory_appendix.tex,258,4,math (environment),,,,True
+paper/theory_appendix.tex,259,0,math (environment),,,,True
+paper/theory_appendix.tex,284,1,math (environment),,,,True
+paper/theory_appendix.tex,285,3,math (environment),,,,True
+paper/theory_appendix.tex,287,1,math (environment),,,,True
+paper/theory_appendix.tex,288,1,math (environment),,,,True
+paper/theory_appendix.tex,288,1,math (environment),,,,True
+paper/theory_appendix.tex,289,1,math (environment),,,,True
+paper/theory_appendix.tex,297,1,math (environment),,,,True
+paper/theory_appendix.tex,298,.1,math (environment),,,,True
+paper/theory_appendix.tex,300,2,math (environment),,,,True
+paper/theory_appendix.tex,300,1,math (environment),,,,True
+paper/theory_appendix.tex,303,0,math (environment),,,,True
+paper/theory_appendix.tex,304,0,math (environment),,,,True
+paper/theory_appendix.tex,305,0,math (environment),,,,True
+paper/theory_appendix.tex,305,0,math (environment),,,,True
+paper/theory_appendix.tex,306,3,math (environment),,,,True
+paper/theory_appendix.tex,307,1,math (environment),,,,True
+paper/theory_appendix.tex,308,1,math (environment),,,,True
+paper/theory_appendix.tex,308,1,math (environment),,,,True
+paper/theory_appendix.tex,308,1,math (environment),,,,True
+paper/theory_appendix.tex,309,2,math (environment),,,,True
+paper/theory_appendix.tex,310,4,math (environment),,,,True
+paper/theory_appendix.tex,310,1,math (environment),,,,True
+paper/theory_appendix.tex,314,0,math (environment),,,,True
+paper/theory_appendix.tex,315,5,math (environment),,,,True
+paper/theory_appendix.tex,315,12,math (environment),,,,True
+paper/theory_appendix.tex,315,0,math (environment),,,,True
+paper/theory_appendix.tex,315,1,math (environment),,,,True
+paper/theory_appendix.tex,315,4,math (environment),,,,True
+paper/theory_appendix.tex,315,1,math (environment),,,,True
+paper/theory_appendix.tex,315,4,math (environment),,,,True
+paper/theory_appendix.tex,315,0.1,math (environment),,,,True
+paper/theory_appendix.tex,315,2,math (environment),,,,True
+paper/theory_appendix.tex,315,3,math (environment),,,,True
+paper/theory_appendix.tex,315,0.1,math (environment),,,,True
+paper/theory_appendix.tex,316,0.60,math (environment),,,,True
+paper/theory_appendix.tex,316,0.54,math (environment),,,,True
+paper/theory_appendix.tex,316,0.66,math (environment),,,,True
+paper/theory_appendix.tex,316,0.60,math (environment),,,,True
+paper/theory_appendix.tex,316,2,math (environment),,,,True
+paper/theory_appendix.tex,316,3,math (environment),,,,True
+paper/theory_appendix.tex,316,2,math (environment),,,,True
+paper/theory_appendix.tex,317,4,math (environment),,,,True
+paper/theory_appendix.tex,317,3,math (environment),,,,True
+paper/theory_appendix.tex,317,2,math (environment),,,,True
+paper/theory_appendix.tex,317,1,math (environment),,,,True
+paper/theory_appendix.tex,318,3,math (environment),,,,True
+paper/theory_appendix.tex,318,4,math (environment),,,,True
+paper/theory_appendix.tex,318,0.12,math (environment),,,,True
+paper/theory_appendix.tex,318,1,math (environment),,,,True
+paper/theory_appendix.tex,318,2,math (environment),,,,True
+paper/theory_appendix.tex,318,0.12,math (environment),,,,True
+paper/theory_appendix.tex,319,1,math (environment),,,,True
+paper/theory_appendix.tex,319,2,math (environment),,,,True
+paper/theory_appendix.tex,319,1,math (environment),,,,True
+paper/theory_appendix.tex,319,4,math (environment),,,,True
+paper/theory_appendix.tex,319,4,math (environment),,,,True
+paper/theory_appendix.tex,319,3,math (environment),,,,True
+paper/theory_appendix.tex,319,3,math (environment),,,,True
+paper/theory_appendix.tex,319,2,math (environment),,,,True
+paper/theory_appendix.tex,319,0.1,math (environment),,,,True
+paper/theory_appendix.tex,319,0.12,math (environment),,,,True
+paper/theory_appendix.tex,319,0.1,math (environment),,,,True
+paper/theory_appendix.tex,319,0.08,math (environment),,,,True
+paper/theory_appendix.tex,344,1,math (environment),,,,True
+paper/theory_appendix.tex,345,1,math (environment),,,,True
+paper/theory_appendix.tex,349,2,math (environment),,,,True
+paper/theory_appendix.tex,349,1,math (environment),,,,True
+paper/theory_appendix.tex,350,1,math (environment),,,,True
+paper/theory_appendix.tex,351,1,math (environment),,,,True
+paper/theory_appendix.tex,352,1,math (environment),,,,True
+paper/theory_appendix.tex,352,2,math (environment),,,,True
+paper/theory_appendix.tex,352,1,math (environment),,,,True
+paper/theory_appendix.tex,353,2,math (environment),,,,True
+paper/theory_appendix.tex,353,1,math (environment),,,,True
+paper/theory_appendix.tex,353,1,math (environment),,,,True
+paper/theory_appendix.tex,356,1,math (environment),,,,True
+paper/theory_appendix.tex,356,1,math (environment),,,,True
+paper/theory_appendix.tex,356,1,math (environment),,,,True
+paper/theory_appendix.tex,360,1,math (environment),,,,True
+paper/theory_appendix.tex,363,1,math (environment),,,,True
+paper/theory_appendix.tex,364,1,math (environment),,,,True
+paper/theory_appendix.tex,364,2,math (environment),,,,True
+paper/theory_appendix.tex,365,1,math (environment),,,,True
+paper/theory_appendix.tex,365,3,math (environment),,,,True
+paper/theory_appendix.tex,366,1,math (environment),,,,True
+paper/theory_appendix.tex,367,1,math (environment),,,,True
+paper/theory_appendix.tex,371,4,math (environment),,,,True
+paper/theory_appendix.tex,373,1,math (environment),,,,True
+paper/theory_appendix.tex,374,1,math (environment),,,,True
+paper/theory_appendix.tex,397,1,math (environment),,,,True
+paper/theory_appendix.tex,399,1,math (environment),,,,True
+paper/theory_appendix.tex,399,1,math (environment),,,,True
+paper/theory_appendix.tex,400,1,math (environment),,,,True
+paper/theory_appendix.tex,403,1,math (environment),,,,True
+paper/theory_appendix.tex,412,1,math (environment),,,,True
+paper/theory_appendix.tex,412,1,math (environment),,,,True
+paper/theory_appendix.tex,412,2,math (environment),,,,True
+paper/theory_appendix.tex,412,0,math (environment),,,,True
+paper/theory_appendix.tex,413,1,math (environment),,,,True
+paper/theory_appendix.tex,413,2,math (environment),,,,True
+paper/theory_appendix.tex,413,0,math (environment),,,,True
+paper/theory_appendix.tex,413,2,math (environment),,,,True
+paper/theory_appendix.tex,413,1,math (environment),,,,True
+paper/theory_appendix.tex,414,.3,math (environment),,,,True
+paper/theory_appendix.tex,415,3,math (environment),,,,True
+paper/theory_appendix.tex,416,4,math (environment),,,,True
+paper/theory_appendix.tex,416,2,math (environment),,,,True
+paper/theory_appendix.tex,417,5,math (environment),,,,True
+paper/theory_appendix.tex,417,6,math (environment),,,,True
+paper/theory_appendix.tex,427,.3,math (environment),,,,True
+paper/theory_appendix.tex,428,0,math (environment),,,,True
+paper/theory_appendix.tex,428,1,math (environment),,,,True
+paper/theory_appendix.tex,431,1,math (environment),,,,True
+paper/theory_appendix.tex,431,2,math (environment),,,,True
+paper/theory_appendix.tex,432,1,math (environment),,,,True
+paper/theory_appendix.tex,432,2,math (environment),,,,True
+paper/theory_appendix.tex,434,2,math (environment),,,,True
+paper/theory_appendix.tex,435,2,math (environment),,,,True
+paper/theory_appendix.tex,441,2,math (environment),,,,True
+paper/theory_appendix.tex,442,2,math (environment),,,,True
+paper/theory_appendix.tex,471,2,math (environment),,,,True
+paper/theory_appendix.tex,471,1,math (environment),,,,True
+paper/theory_appendix.tex,471,2,math (environment),,,,True
+paper/theory_appendix.tex,471,2,math (environment),,,,True
+paper/theory_appendix.tex,472,2,math (environment),,,,True
+paper/theory_appendix.tex,478,2,math (environment),,,,True
+paper/theory_appendix.tex,478,2,math (environment),,,,True
+paper/theory_appendix.tex,478,1,math (environment),,,,True
+paper/theory_appendix.tex,478,1,math (environment),,,,True
+paper/theory_appendix.tex,478,2,math (environment),,,,True
+paper/theory_appendix.tex,479,2,math (environment),,,,True
+paper/theory_appendix.tex,479,2,math (environment),,,,True
+paper/theory_appendix.tex,479,1,math (environment),,,,True
+paper/theory_appendix.tex,479,2,math (environment),,,,True
+paper/theory_appendix.tex,479,2,math (environment),,,,True
+paper/theory_appendix.tex,479,2,math (environment),,,,True
+paper/theory_appendix.tex,483,2,math (environment),,,,True
+paper/theory_appendix.tex,483,1,math (environment),,,,True
+paper/theory_appendix.tex,483,1,math (environment),,,,True
+paper/theory_appendix.tex,483,0,math (environment),,,,True
+paper/theory_appendix.tex,484,1,math (environment),,,,True
+paper/theory_appendix.tex,484,1,math (environment),,,,True
+paper/theory_appendix.tex,484,1,math (environment),,,,True
+paper/theory_appendix.tex,485,1,math (environment),,,,True
+paper/theory_appendix.tex,488,1,math (environment),,,,True
+paper/theory_appendix.tex,488,1,math (environment),,,,True
+paper/theory_appendix.tex,488,0,math (environment),,,,True
+paper/theory_appendix.tex,489,1,math (environment),,,,True
+paper/theory_appendix.tex,492,0,math (environment),,,,True
+paper/theory_appendix.tex,493,1,math (environment),,,,True
+paper/theory_appendix.tex,496,1,math (environment),,,,True
+paper/theory_appendix.tex,496,1,math (environment),,,,True
+paper/theory_appendix.tex,497,1,math (environment),,,,True
+paper/theory_appendix.tex,497,1,math (environment),,,,True
+paper/theory_appendix.tex,502,0,math (environment),,,,True
+paper/theory_appendix.tex,503,0,math (environment),,,,True
+paper/theory_appendix.tex,506,1,math (environment),,,,True
+paper/theory_appendix.tex,506,1,math (environment),,,,True
+paper/theory_appendix.tex,507,1,math (environment),,,,True
+paper/theory_appendix.tex,509,1,math (environment),,,,True
+paper/theory_appendix.tex,509,1,math (environment),,,,True
+paper/theory_appendix.tex,510,2,math (environment),,,,True
+paper/theory_appendix.tex,513,0,math (environment),,,,True
+paper/theory_appendix.tex,524,0,math (environment),,,,True
+paper/theory_appendix.tex,525,0,math (environment),,,,True
+paper/figs/fig1_overview.pdf,0,15561,figure,tot('table2.pairs'),panel C legend,15561.0,True
+paper/figs/fig1_overview.pdf,0,1751,figure,tot('table2.L0'),panel C legend,1751.0,True
+paper/figs/fig1_overview.pdf,0,1091,figure,tot('table2.reversed'),panel C legend,1091.0,True
+paper/figs/fig1_overview.pdf,0,0,figure,certified & reordered,panel C legend: none reordered,0,True

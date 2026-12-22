@@ -1,5 +1,5 @@
 ﻿#!/usr/bin/env python3
-"""Classification benchmark study (revision 4; protocol/classification.json, fixed in advance).
+"""Classification benchmark study (protocol/classification.json, fixed in advance).
 
 Question: does support-aware evaluation change which model a researcher would select?
 
@@ -213,7 +213,7 @@ def make(family, cfg, seed, groups=None):
         return make_pipeline(StandardScaler(), MLPClassifier(tuple(cfg["hidden"]), alpha=1e-3,
                                                              max_iter=200, early_stopping=True,
                                                              random_state=seed))
-    if family in ("resnet", "ft_transformer"):        # rev. 4 deep extension (CPU PyTorch)
+    if family in ("resnet", "ft_transformer"):        # deep extension (CPU PyTorch)
         import deep_tabular as dt
         if family == "resnet":
             return dt.TabResNet(seed=seed, **cfg)

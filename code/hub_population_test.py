@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Population certificates on both forecasting hubs (revision 4, Proposition 5).
+"""Population certificates on both forecasting hubs (the population proposition).
 
 p = 2 * Phi_bar((|d_rep| - rho * B) / se) with the week-block bootstrap standard error already
 stored by flusight_multiplicity.py / fsn_multiplicity.py (B_boot = 1000), kernel range B = 1,

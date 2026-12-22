@@ -1,0 +1,14 @@
+quantity,value,source
+energy_versions,33.0,git log owid-energy-data.csv
+energy_first_year,2020.0,git log
+energy_first_month,9.0,git log
+energy_last_year,2026.0,git log
+energy_last_month,4.0,git log
+vacc_series_above_1,4.0,grid_rebuild.vacc_series
+vacc_max_coverage,1.2689,grid_rebuild.vacc_series
+fsn_bins,131.0,"fsn_forecasts.parquet, Season peak percentage"
+lineage_countries,134.0,counts file locations
+metadata_records,9358039.0,lineage_vintage_audit.read_meta
+bank_calls,41188.0,bank-additional-full.csv
+bank_duration0,4.0,bank-additional-full.csv
+bank_duration0_yes,0.0,bank-additional-full.csv

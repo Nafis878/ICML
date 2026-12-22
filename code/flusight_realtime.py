@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""FluSight one-vs-rest AUC under the REAL-TIME determined set (Category II analysis, rev. 4).
+"""FluSight one-vs-rest AUC under the REAL-TIME determined set (Category II analysis).
 
 The paper's certificates are about the honest score on the final-data partition D_final
 (exact: 0 counterexamples). A forecaster at submission time could only know the real-time

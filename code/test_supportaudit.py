@@ -319,7 +319,7 @@ def test_holm_and_bh_against_hand_cases():
         assert (q[h] <= 0.05).all()
 
 
-# ================================================================ revision 4: L2, T1-T4, P5
+# ================================================================ L2, T1-T4, P5
 def _all_auc_configs(P, n_att, n_det):
     """Every (half-win count over attainable pairs, over determined pairs) realisable by
     some score vector with ties: enumerate integer scores 0..L for every unit."""
@@ -411,7 +411,7 @@ def test_T2_common_share_never_identifies_a_reversal():
 
 
 def test_T2_no_shares_ever_identify_a_reversal_but_disclosure_can():
-    # Correction of rev.3 Thm A.4(1): every L0 interval contains its own reported score, so
+    # Every L0 interval contains its own reported score, so
     # M_i > M_j implies U_i >= M_i > M_j >= L_j for ANY shares w_i, w_j.
     for _ in range(20000):
         mi, mj = sorted(R.uniform(0, 1, 2))[::-1]

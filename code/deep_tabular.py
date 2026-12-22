@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Deep tabular classifiers for the classification study (rev. 4 extension), PyTorch.
+"""Deep tabular classifiers for the classification study (extension), PyTorch.
 
 Runs on CPU, or on a CUDA GPU when one is available (Colab T4). Set ICML_DEVICE=cpu to force
 the CPU. On the CPU the arithmetic is exactly that of the original CPU-only version; on a GPU

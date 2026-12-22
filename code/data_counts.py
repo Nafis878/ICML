@@ -50,7 +50,7 @@ def main():
 
     v = vacc_series(a.vacc)
     over = v[v.f > 1]
-    put("vacc_series_above_1", over.location.nunique(), "grid_rebuild.vacc_series")
+    put("vacc_series_above_1", over.series.nunique(), "grid_rebuild.vacc_series")
     put("vacc_max_coverage", float(v.f.max()), "grid_rebuild.vacc_series")
 
     F = pd.read_parquet(os.path.join(a.fsn, "fsn_forecasts.parquet"), columns=["Target", "Bin_start_incl"])

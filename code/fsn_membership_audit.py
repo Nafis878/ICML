@@ -1,5 +1,5 @@
 ﻿#!/usr/bin/env python3
-"""Category-II membership audit for the FluSight Network hub (exploratory, rev. 4).
+"""Category-II membership audit for the FluSight Network hub (exploratory).
 
 The FSN determined rule ("the running maximum has already reached bin tau, so peak >= tau
 is certain") is applied with FINAL wILI. With the ILINet vintages that could be retrieved

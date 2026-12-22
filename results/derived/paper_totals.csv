@@ -1,0 +1,126 @@
+key,value
+FluSight.boards,8.0
+FluSight.rho_med,0.4698311880781711
+FluSight.kendall_med,0.8666666666666667
+FluSight.kendall_min,0.6623376623376623
+FluSight.win,0.0
+FluSight.reversed,55.0
+FluSight.pairs,732.0
+FluSight.leaders_med,13.0
+FluSight.L0,51.0
+FluSight.K8,328.0
+FluSight.K8_rev_id,0.0
+FluSight Network.boards,30.0
+FluSight Network.rho_med,0.6309630102040816
+FluSight Network.kendall_med,0.8257142857142856
+FluSight Network.kendall_min,0.5599999999999999
+FluSight Network.win,3.0
+FluSight Network.reversed,1004.0
+FluSight Network.pairs,10530.0
+FluSight Network.leaders_med,27.0
+FluSight Network.L0,70.0
+FluSight Network.K8,3642.0
+FluSight Network.K8_rev_id,24.0
+ICLR.boards,1.0
+ICLR.rho_med,0.27531645569620256
+ICLR.kendall_med,0.7333333333333333
+ICLR.kendall_min,0.7333333333333333
+ICLR.win,0.0
+ICLR.reversed,2.0
+ICLR.pairs,15.0
+ICLR.leaders_med,6.0
+ICLR.L0,0.0
+ICLR.K8,4.0
+ICLR.K8_rev_id,0.0
+classification.boards,25.0
+classification.rho_med,0.020101893897441547
+classification.kendall_med,1.0
+classification.kendall_min,0.9215686274509804
+classification.win,0.0
+classification.reversed,20.0
+classification.pairs,3825.0
+classification.leaders_med,15.0
+classification.L0,1467.0
+classification.K8,2860.0
+classification.K8_rev_id,0.0
+electricity.boards,9.0
+electricity.rho_med,0.1961042913665415
+electricity.kendall_med,0.9444444444444445
+electricity.kendall_min,0.8888888888888888
+electricity.win,0.0
+electricity.reversed,10.0
+electricity.pairs,324.0
+electricity.leaders_med,8.0
+electricity.L0,72.0
+electricity.K8,183.0
+electricity.K8_rev_id,0.0
+lineages.boards,2.0
+lineages.rho_med,0.0016313291158045473
+lineages.kendall_med,0.9999999999999999
+lineages.kendall_min,0.9999999999999999
+lineages.win,0.0
+lineages.reversed,0.0
+lineages.pairs,90.0
+lineages.leaders_med,1.0
+lineages.L0,87.0
+lineages.K8,90.0
+lineages.K8_rev_id,0.0
+readmission CV.boards,2.0
+readmission CV.rho_med,0.018272517116658782
+readmission CV.kendall_med,0.9999999999999999
+readmission CV.kendall_min,0.9999999999999999
+readmission CV.win,0.0
+readmission CV.reversed,0.0
+readmission CV.pairs,30.0
+readmission CV.leaders_med,5.5
+readmission CV.L0,4.0
+readmission CV.K8,18.0
+readmission CV.K8_rev_id,0.0
+vaccination.boards,9.0
+vaccination.rho_med,0.18027433050293928
+vaccination.kendall_med,1.0
+vaccination.kendall_min,1.0
+vaccination.win,0.0
+vaccination.reversed,0.0
+vaccination.pairs,324.0
+vaccination.leaders_med,8.0
+vaccination.L0,122.0
+vaccination.K8,222.0
+vaccination.K8_rev_id,0.0
+WN18RR AUC.boards,1.0
+WN18RR AUC.rho_med,0.2354006771749444
+WN18RR AUC.kendall_med,0.9999999999999999
+WN18RR AUC.kendall_min,0.9999999999999999
+WN18RR AUC.win,0.0
+WN18RR AUC.reversed,0.0
+WN18RR AUC.pairs,15.0
+WN18RR AUC.leaders_med,6.0
+WN18RR AUC.L0,0.0
+WN18RR AUC.K8,5.0
+WN18RR AUC.K8_rev_id,0.0
+Prophet Arena.rho_med,0.018268380624453563
+Prophet Arena.pairs,276.0
+Prophet Arena.leaders_med,17.0
+Prophet Arena.L0,102.0
+others.boards,14.0
+others.rho_lo,0.0016313291158045473
+others.rho_hi,0.27531645569620256
+others.kendall_min,0.7333333333333333
+others.win,0.0
+others.reversed,12.0
+others.pairs,459.0
+others.L0,163.0
+others.K8,295.0
+others.K8_rev_id,0.0
+table2.L0,1751.0
+table2.K8,7130.0
+table2.pairs,15561.0
+table2.reversed,1091.0
+pooled_ratio_K8_over_L0,4.0719588806396345
+FluSight Network.ratio_K8_over_L0,52.02857142857143
+fig2c.pairs,15561.0
+fig2c.certified,1751.0
+fig2c.not_certified,13810.0
+fig2c.reversed,1091.0
+fig2c.holm_reversed,230.0
+fig2c.certified_and_reversed,0.0

@@ -45,7 +45,16 @@ def save(fig, figdir, name):
 
 
 # --------------------------------------------------------------------------
-def panel_mechanism(ax):
+def panel_mechanism(ax, res=None):
+    """Schematic item (count 6). With res, the archive count and the threshold are read from
+    exp_A_rule_check.csv and flusight_analysis.MIN_COUNT_CHANGE instead of being typed."""
+    n_det, n_pos, fall = "46,146", "0", "10"
+    if res is not None:
+        import flusight_analysis as fa
+        rc = pd.read_csv(os.path.join(res, "exp_A_rule_check.csv"))
+        n_det = f"{int(rc.det_full.sum()):,}"
+        n_pos = f"{int(rc.det_full_counterexamples.sum())}"
+        fall = f"{fa.MIN_COUNT_CHANGE}"
     ax.set_axis_off()
     ax.set_xlim(0, 10)
     ax.set_ylim(0, 11)
@@ -76,9 +85,9 @@ def panel_mechanism(ax):
         ax.text(xb + 0.55, (y_lo + y_hi) / 2, text, va="center", fontsize=6.0,
                 color=INK, linespacing=1.15)
     bracket(ys[2], ys[0] + h, BLUE, "possible")
-    bracket(ys[4], ys[3] + h, INK2, "need a\nfall \u2265 10")
+    bracket(ys[4], ys[3] + h, INK2, f"need a\nfall \u2265 {fall}")
     ax.text(0.0, 0.0,
-            "archive: 46,146 such rows,\n0 positives in the outcome file",
+            f"archive: {n_det} such rows,\n{n_pos} positives in the outcome file",
             fontsize=6.0, color=INK2, va="bottom", linespacing=1.2)
 
 

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Ranking stability and identification across every real leaderboard (revision 4, T1-T3).
+"""Ranking stability and identification across every real leaderboard (Theorems 3.1, 3.3, 4.1).
 
 A leaderboard is a set of models scored on the same units with a common determined share.
 For each one, from the result tables already produced:
@@ -102,8 +102,9 @@ def main():
     B = pd.read_csv(os.path.join(R, "exp_B_grid_scorers.csv"))
     B = B[B.scorer != "neg_cur_freq"]   # exact negation of cur_freq: excluded from every grid count
     for (dom, f, g), d in B.groupby(["domain", "floor", "growth"]):
-        # electricity: exact, timing unaudited (II); vaccination: U=1 bound falsified (see audit)
-        lab = "grid electricity (II)" if str(dom).startswith("elec") else "grid vaccination (rule falsified)"
+        # electricity: exact; timing audited for origins 2020-22 only (Category I there);
+        # vaccination: the U=1 bound is falsified (see the feasibility audit)
+        lab = "grid electricity (I)" if str(dom).startswith("elec") else "grid vaccination (rule falsified)"
         rows.append(board_stats(lab, f"{dom} floor={f} growth={g}", dict(zip(d.scorer, d.A_rep)),
                                 dict(zip(d.scorer, d.A_att)), 1 - d.rho.iloc[0]))
     # readmission (earlier experiment)

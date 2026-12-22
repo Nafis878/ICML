@@ -7,7 +7,7 @@ fig1_overview      (a) mechanism; (b) Theorem 1 on one FluSight board: identifie
                    Network, grid, readmission, lineages, classification study)
 fig2_seasons       slope of skill vs horizon: support-aware minus hub reference,
                    every team-season, week-block 95% intervals
-figB_skillgap      ensemble skill gap by horizon (appendix, revision 4)
+figB_skillgap      ensemble skill gap by horizon (appendix)
 figA_synthetic     certification and reordering rates in the controlled study
 figC_membership    false certifications under imperfect membership (Theorem 4)
 
@@ -163,18 +163,28 @@ def cls_pairs(res):
                              sep_reordered=c.holm_rep.astype(bool) & c.reordered.astype(bool)))
 
 
+def table_pairs(res):
+    """Panel C: every pair with honest scores on the boards of the identification table, built
+    exactly as board_pairs.py builds them (vaccination excluded: its rule is falsified)."""
+    import board_pairs
+    rows = []
+    for source, board, rep, att, w, holm in board_pairs.boards(res):
+        rows.extend(board_pairs.pairs_of(source, board, rep, att, w, holm))
+    P = pd.DataFrame(rows)
+    P = P[P.group != "vaccination"].reset_index(drop=True)
+    return P.assign(sep_reordered=P.holm_before & P.reordered)[
+        ["source", "group", "board", "i", "j", "rho", "d_rep", "d_att", "certified", "reordered", "sep_reordered"]]
+
+
 def figure1(res, figdir):
-    P = real_pairs(res)
-    c = cls_pairs(res)
-    if c is not None:
-        P = pd.concat([P, c], ignore_index=True)
+    P = table_pairs(res)
     fig, axs = plt.subplots(1, 3, figsize=(7.0, 2.35),
                             gridspec_kw=dict(width_ratios=[0.8, 1, 1], wspace=0.55))
-    panel_mechanism(axs[0])
+    panel_mechanism(axs[0], res)
     panel_intervals(axs[1], res)
     panel_cert(axs[2], P)
     save(fig, figdir, "fig1_overview")
-    # skill gap (moved to the appendix in revision 4)
+    # skill gap (appendix figure)
     dec = pd.read_csv(os.path.join(res, "exp_A_skill_decomp.csv"))
     refs = pd.read_csv(os.path.join(res, "exp_A_references.csv"))
     fig, ax = plt.subplots(figsize=(3.3, 2.3))
@@ -254,7 +264,8 @@ def figure_synth(res, figdir):
 def main(res, figdir):
     os.makedirs(figdir, exist_ok=True)
     P = figure1(res, figdir)
-    P.to_csv(os.path.join(res, "exp_fig1c_pairs.csv"), index=False)
+    os.makedirs(os.path.join(res, "derived"), exist_ok=True)   # build output, not a logged result
+    P.to_csv(os.path.join(res, "derived", "exp_fig2c_pairs.csv"), index=False)
     figure2(res, figdir)
     figure_synth(res, figdir)
     figure_membership(res, figdir)
