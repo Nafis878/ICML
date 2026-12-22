@@ -187,3 +187,41 @@ contaminated by a block of units of known size but unknown content.
 Rev. 5 moves the overall estimate to the upper end of the rev. 4 range, not beyond it: the new
 benchmark is mainstream and its support is large and exact, but its released ranking does not
 change, and clarity is if anything slightly worse because the main text carries more material.
+
+## Revision 6: focus rewrite (no new data)
+
+What changed, all in presentation:
+
+- One question leads the paper: what a reader holding only the leaderboard can and cannot
+  establish about the honest ranking. Sections follow it: the problem (Sec. 2), what published
+  scores establish (Sec. 3: Thms 3.1, 3.3, Cor. 3.2), what it takes to establish more (Sec. 4:
+  disclosure, dependent remainders, robustness, population test), evidence (Sec. 5).
+- New methodology figure (Figure 1, code/fig_method.py, Science-style palette from the
+  aesthetic-science repository) maps the four audit stages to Sections 2-4; Figure 2 and the
+  appendix figures were restyled to the same palette (no data changed).
+- Main text is now about seven pages (limit eight). Moved to the appendix: the classification
+  table and its detail, the full per-benchmark identification table (now Table 7), the audit
+  algorithm, the grid/lineage/ICLR detail. The compact Table 1 lists seven rows (four groups
+  merged); the full audit (Table 3) gained WN18RR and Prophet Arena rows.
+- Hubs, WN18RR and Prophet Arena stay in the main text; classification is one short subsection
+  reported as the case where nothing changes.
+- Wording tightened where it overstated: a few bits certify far more pairs (not the rest);
+  published rank metrics establish no order (not nothing); no adoption is claimed in the impact
+  statement.
+- PDF metadata no longer carries build dates or local paths.
+
+Checks: 47 tests pass; no undefined references, overfull boxes, PENDING markers or Type 3 fonts;
+anonymity grep clean (the one github.com hit is the CDC FluSight citation).
+
+| | rev. 5 | rev. 6 |
+|---|---|---|
+| Theory (novelty x correctness) | 6-6.5 | 6-6.5 (unchanged) |
+| Empirical rigour | 7 | 7 (unchanged) |
+| Significance | 6 | 6 (unchanged) |
+| Clarity | 6 | 7 |
+| **Overall (ICML scale)** | **6.5** | **6.5** |
+
+Rev. 6 improves clarity only; theory and evidence are the same, so the overall estimate does not
+move. It remains a borderline paper whose outcome depends on reviewers' view of the theory's depth
+and on how much a mostly stable WN18RR ranking counts as impact. Rejection risks 1, 2, 3 and 5
+stand; risk 4 (page pressure) is reduced.

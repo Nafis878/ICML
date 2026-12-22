@@ -23,7 +23,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from make_figures import (AXIS, BLUE, INK, INK2, ORANGE, panel_mechanism,  # noqa: E402
                           plt, save)
 
-SEASON_COL = {"2023-24": "#84b9f3", "2024-25": "#338ced", "2025-26": "#1b64be", "2026-27": "#0e3d7e"}
+SEASON_COL = {"2023-24": "#9DC3DE", "2024-25": "#4E89AE", "2025-26": "#2B5C8F", "2026-27": "#17375A"}
 
 
 def panel_seasons(ax, dec, refs):
@@ -103,7 +103,7 @@ def panel_cert(ax, P):
     ax.set_ylim(0, 0.5)
     ax.set_xlabel(r"determined share $\rho$")
     ax.set_ylabel(r"reported AUC gap $|\Delta_{\mathrm{rep}}|$")
-    ax.set_title("(c) Which pairs can reorder", pad=4)
+    ax.set_title("C   Which pairs can reorder", pad=4)
     from matplotlib.lines import Line2D
     h = [Line2D([], [], ls="", marker="o", ms=3.5, color=BLUE),
          Line2D([], [], ls="", marker="o", ms=3.5, color="#b5b5b5"),
@@ -142,7 +142,7 @@ def panel_intervals(ax, res, season="2024-25", cls="decrease", t=0.01):
     ax.grid(axis="y", visible=False)
     ax.set_xlabel("honest AUC (attainable units)")
     ax.set_ylabel("team, by reported AUC", labelpad=1)
-    ax.set_title("(b) What the scores identify", pad=4)
+    ax.set_title("B   What the scores identify", pad=4)
     ax.text(0.36, -0.6, f"possible honest leaders\n  scores only: {pw0} of {len(O)}\n  + two counts: {pw1} of {len(O)}",
             fontsize=5.9, color=INK, va="top", linespacing=1.25)
     from matplotlib.lines import Line2D
@@ -190,7 +190,7 @@ def figure_membership(res, figdir):
         return
     d = pd.read_csv(fp)
     fig, axs = plt.subplots(1, 3, figsize=(6.6, 2.1), sharey=True)
-    col = {"naive": ORANGE, "robust": BLUE, "audited": "#0e3d7e"}
+    col = {"naive": ORANGE, "robust": BLUE, "audited": "#17375A"}
     lab = {"naive": "naive (flag taken as exact)", "robust": "robust (known miss budget)",
            "audited": "audited (Clopper\u2013Pearson bound)"}
     for ax, rho in zip(axs, sorted(d.rho.unique())):
@@ -238,7 +238,7 @@ def figure_synth(res, figdir):
     fig, axs = plt.subplots(1, 2, figsize=(6.4, 2.2), sharey=True)
     for ax, al in zip(axs, [True, False]):
         d = b[(b.aligned == al) & (b.pi == 0.3)]
-        for rho, col in zip([0.05, 0.2, 0.5], ["#84b9f3", "#338ced", "#0e3d7e"]):
+        for rho, col in zip([0.05, 0.2, 0.5], ["#9DC3DE", "#4E89AE", "#17375A"]):
             x = d[d.rho == rho].sort_values("delta")
             ax.plot(x.delta, x.share_reordered, color=col, lw=1.8, marker="o", ms=3.5, mec="white")
             ax.plot(x.delta, x.share_certified, color=col, lw=1.2, ls="--", marker="s", ms=3, mec="white")

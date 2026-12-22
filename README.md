@@ -173,6 +173,10 @@ Fourth revision: ranking identification, feasibility audit, classification study
     # E38  MovieLens release-year rule, exactness check only (no models; NOT yet run: the
     #      dataset host's TLS chain is untrusted on the author machine, use the Colab stage)
     python -I code/movielens_rule_check.py --data DATA/movielens --out results/movielens
+    # Revision 6 (rewrite, no new data): methodology figure (Figure 1) and restyled figures
+    python -I code/fig_method.py paper/figs
+    python -I code/make_figures.py results paper/figs
+    python -I code/make_figures_v2.py results paper/figs
 
 UCI archives: 296 (Diabetes 130-US), 222 (Bank Marketing), 2 (Adult), 350 (credit default),
 31 (Covertype); URLs in `run_all.ps1`. `review/feasibility_audit.md` classifies every

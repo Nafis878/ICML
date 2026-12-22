@@ -1,0 +1,531 @@
+% Full statements and proofs (revision 4). Included from paper.tex after \appendix.
+% Every statement is checked numerically in code/test_supportaudit.py (exhaustive small
+% cases and random search); the audit of the revision-3 results is in review/theorem_audit.md.
+
+\section{Proofs and Further Results}
+\label{app:theory}
+
+\paragraph{Setting and notation.} A benchmark scores $K$ models on a common finite set of
+evaluation units (A1). For a pairwise metric such as AUC there are $P$ positives and $N$
+negatives; a partition $\dset$ marks $m$ negatives (and possibly some positives) as
+determined; $N_a=N-m$ negatives are attainable and $\rho=m/N$. A kernel takes values in
+$[a,b]$, $B=b-a$. Model $i$'s reported score is $M_i=w\,H_i+(1-w)R_i$, where $H_i$ is the
+\emph{honest} score (the metric on attainable units, or on attainable pairs), $w$ the honest
+share of the weight and $R_i\in[a,b]$ the mean over the remaining units. For determined
+negatives only, $w=1-\rho$; with a share $\pi$ of positives also in $\dset$,
+$w=(1-\pi)(1-\rho)$. Every result below is labelled by its logical type: \emph{identity},
+\emph{sufficient condition}, \emph{characterisation} (necessary and sufficient),
+\emph{optimality} or \emph{impossibility}.
+
+\subsection{Three kinds of determined support}
+\label{app:taxonomy}
+
+Let $\mathcal F_\tau$ be the information available when the prediction is made and
+$\mathcal F_\infty\supseteq\mathcal F_\tau$ the information available when the outcome is
+scored (after revisions). A feasibility rule maps information to a set of possible
+outcomes; a unit is flagged when the positive outcome is not in that set.
+
+\begin{definition}[Categories]\label{def:categories}
+A flagged set $\dset$ is
+\textbf{exact} (E) if $\Pr(Y=1\mid u\in\dset)=0$ by a logical or arithmetic argument, and
+\textbf{timely} (T) if membership is $\mathcal F_\tau$-measurable.
+\emph{Category~I}: E and T.
+\emph{Category~II}: E holds for the set $\dset^\infty$ computed from $\mathcal F_\infty$, but
+the set $\dset^\tau$ computable from $\mathcal F_\tau$ differs from it (revised data); $\dset^\tau$
+may miss members of $\dset^\infty$, add others, and contain positives.
+\emph{Category~III}: $\dset$ is an empirical regularity learned from outcomes; E is a
+hypothesis, checked on held-out data, with error $\varepsilon=\Pr(Y=1\mid u\in\dset)$.
+\end{definition}
+
+\begin{proposition}[What each result needs]\label{prop:needs}
+\Cref{lem:block,lem:hm,thm:rankid,thm:reversal,thm:disclosure} are statements about the
+honest score $H(\dset)$ of whatever partition $\dset$ the counts refer to: they use (A1), the
+counts, and the published scores, and they hold in every category. Exactness is what makes
+$H(\dset)$ the score on outcomes that could occur; timeliness is what makes the
+determining information available to the forecaster. \Cref{thm:robust} transfers
+certificates from the partition the hub can compute to the partition of interest
+($\dset^\infty\to\dset^\tau$ in Category~II; flagged $\to$ true in Category~III), and
+\cref{prop:poptest} adds sampling uncertainty.
+\end{proposition}
+\begin{proof}
+The proofs below use only the decomposition $M_i=wH_i+(1-w)R_i$ for the stated partition,
+the range $[a,b]$ and the independence of different models' score vectors.
+\end{proof}
+
+\subsection{Identities}
+
+\begin{lemma}[Block identity; identity]\label{lem:block}
+Let $M=\frac{1}{|\Omega|}\sum_{\omega\in\Omega}\psi_\omega$ be a mean of kernel values over a
+finite index set $\Omega$ (pairs for pairwise metrics, rows for additive ones) and
+$\Omega=\Omega_1\sqcup\dots\sqcup\Omega_J$ a partition. Then $M=\sum_jw_jM_j$ with
+$w_j=|\Omega_j|/|\Omega|$ and $M_j$ the mean over $\Omega_j$.
+\end{lemma}
+\begin{proof}
+A mean over a disjoint union is the size-weighted mean of the means over the parts.
+\end{proof}
+This is elementary and is used only as a lemma. Splitting positives and negatives by
+membership, with $\pi$ the determined share of positives,
+\begin{equation}
+\Arep=(1-\pi)(1-\rho)A_{aa}+(1-\pi)\rho A_{ad}+\pi(1-\rho)A_{da}+\pi\rho A_{dd},
+\label{eq:general}
+\end{equation}
+first index positive, second negative. For one-vs-rest AUC each class $c$ has its own
+$\rho_c$; the Hand--Till multiclass AUC \citep{handtill2001} decomposes pair of classes by
+pair of classes.
+
+\begin{proposition}[Three behaviours]\label{prop:taxonomy}
+Let determined examples be negatives only.
+(i) Kernel means are affine in block means with count-only weights (\cref{lem:block}).
+(ii) Count ratios at a fixed threshold are exact functions of block confusion counts but
+have no count-only affine form: recall is unchanged and
+$\mathrm{Prec}_{\mathrm{rep}}=\mathrm{TP}/(\mathrm{TP}+\mathrm{FP}_{\mathrm{att}}+\mathrm{FP}_{\mathrm{det}})$.
+(iii) Average precision is not a function of $(A_{\mathrm{att}},A_{\mathrm{det}},\text{counts})$.
+\end{proposition}
+\begin{proof}
+(i) is \cref{lem:block}. (ii) Determined examples are negatives, so they enter only
+$\mathrm{FP}$. (iii) Two positives scoring $10,5$; attainable negatives $1,0$; determined
+negatives $11,2$ in one configuration and $7,6$ in the other. Both have
+$A_{\mathrm{att}}=1$, $A_{\mathrm{det}}=\tfrac12$; average precision is $0.583$ and $0.75$.
+\end{proof}
+
+\begin{proposition}[Precision at $k$; sharp one-sided bound]\label{prop:patk}
+With determined negatives only and $d_k$ determined examples in the reported top $k$,
+$0\le \mathrm{P@}k_{\mathrm{att}}-\mathrm{P@}k_{\mathrm{rep}}\le d_k/k$, both ends attained.
+\end{proposition}
+\begin{proof}
+Removing determined examples keeps the order of the rest; the attainable top $k$ is the
+$k-d_k$ attainable members of the reported top $k$ plus the next $d_k$ attainable examples,
+of which $x\in[0,d_k]$ are positive, so the difference is $x/k$; $x=0$ and $x=d_k$ are both
+realisable.
+\end{proof}
+
+\begin{proposition}[Rank metrics of link prediction]\label{prop:rankmetric}
+Each of $Q$ queries has one answer, $f_q$ feasible wrong candidates and $n_q$ determined ones
+(after filtering); the reader knows these counts but not the ranks, and ties are ignored. Let
+$s_0$ be the share of queries with $n_q=0$.
+(i) A reported rank $r$ allows exactly the honest ranks $h$ with $\max(1,r-n_q)\le h\le\min(r,1+f_q)$,
+so honest MRR and Hits@$k$ are at least their reported values.
+(ii) If $f_q\ge k$ for every $q$, the identified set of the honest Hits@$k$ given a reported
+value $\eta$ is exactly $\big[\eta,\;1-s_0+\min(s_0,\eta)\big]$.
+(iii) Let $m_0=\frac1Q\big(\sum_{n_q\ge1}\frac1{1+n_q}+\sum_{n_q=0}\frac1{1+f_q}\big)$. For every
+$m\ge m_0$ there is a rank vector with reported MRR in $[m-\varepsilon,m]$, where $Q\varepsilon$ is
+below the smallest step $\frac1{r-1}-\frac1r$ of any of its reported ranks $r>1$, whose honest MRR
+is at least $1-s_0$.
+Hence, under (A3), the published Hits@$k$ order of two models with values $\eta_i>\eta_j$ is
+identified iff $\eta_i>1-s_0+\min(s_0,\eta_j)$, and, up to the granularity in (iii), an MRR order
+only if the lower end of the higher model's honest MRR exceeds $1-s_0$.
+\end{proposition}
+\begin{proof}
+(i) Removing the $n_q$ determined candidates removes the $j$ of them that sit above the answer,
+$j\le\min(n_q,r-1)$, while at most $f_q$ feasible ones can sit above it. (ii) Query $q$ is an
+honest hit whenever it is a reported hit. A reported miss with $n_q\ge1$ can be an honest hit:
+take $r=k+1\le1+f_q+n_q$ with $\min(n_q,k)$ determined candidates above the answer. With
+$n_q=0$ honest equals reported. Spending the reported hits on queries with $n_q=0$ first gives
+the upper end; the lower end puts no determined candidate above the answer, which $f_q\ge k$
+allows for every reported miss. (iii) Start from $r_q=1+n_q$ with all determined candidates above
+the answer ($h_q=1$) when $n_q\ge1$, and from $r_q=1+f_q=h_q$ otherwise; the reported MRR is
+$m_0$. Visit the queries with $n_q=0$ and then the others, and lower each $r_q$ as far as the
+remaining deficit $Qm-\sum_q1/r_q$ allows; ranks of queries with $n_q\ge1$ only decrease from
+$1+n_q$, so their honest rank stays $1$. Each query absorbs the largest step that fits, and the
+deficit only shrinks afterwards, so the final deficit is below every remaining step. Every query
+with $n_q\ge1$ has honest reciprocal rank $1$, so the honest MRR is at least $1-s_0$. For the
+last claim, under (A3) the two models' configurations combine freely; by (ii) the higher model's
+honest Hits@$k$ can equal $\eta_i$ while the lower one's can reach $1-s_0+\min(s_0,\eta_j)$, and by
+(iii) the lower model's honest MRR can reach $1-s_0$. \texttt{certify.hits\_interval} and
+\texttt{certify.mrr\_witness} implement (ii) and (iii); the first is checked against brute force,
+the second for validity and for the bound on the deficit.
+\end{proof}
+
+\subsection{Identification of one model's honest score}
+
+\begin{lemma}[Sharp interval; optimality, known]\label{lem:hm}
+Given only $(M_i,w,[a,b])$, the identified set of $H_i$ is
+$I_i=\big[\tfrac{M_i-(1-w)b}{w},\tfrac{M_i-(1-w)a}{w}\big]\cap[a,b]$, and both endpoints are
+attained. For AUC with ties counted $\tfrac12$ and determined negatives only, write
+$M_i=k_i/(2PN)$: the identified set is exactly the lattice segment
+$\{\,h/(2PN_a):\ \max(0,k_i-2Pm)\le h\le\min(2PN_a,k_i)\,\}$, whose endpoints coincide with
+those of $I_i$.
+\end{lemma}
+\begin{proof}
+$H_i=(M_i-(1-w)R_i)/w$ is decreasing in $R_i\in[a,b]$, which gives $I_i$. For AUC, each
+negative's contribution in half-wins against the $P$ positives can be any integer in
+$[0,2P]$ by placing it below, tied with, or above chosen positives, and this is done
+independently for every negative. The attainable and determined half-win totals $h$ and
+$k_i-h$ therefore range independently over $[0,2PN_a]$ and $[0,2Pm]$, which gives the
+segment. Its ends are $\max(0,(M_i-\rho)/(1-\rho))$ and $\min(1,M_i/(1-\rho))$, the ends of
+$I_i$ with $w=1-\rho$, $[a,b]=[0,1]$. In the general case ($\pi>0$) the endpoints are
+attained by placing every determined negative above (below) every positive and every
+determined positive below (above) every negative; these placements do not change the
+attainable block.
+\end{proof}
+\Cref{lem:hm} is the contaminated-sampling bound of \citet{horowitz1995} for a mixture
+with known weight, specialised to kernel means; we claim no novelty for it. Revision~3
+stated optimality only ``up to the lattice''; the endpoints are in fact attained exactly.
+
+\subsection{Identification of rankings}
+
+Let $L_i,U_i$ be the ends of $I_i$ and write $j\succ i$ (``$j$ is above $i$ in every
+consistent configuration'') when $L_j>U_i$. This relation is an interval order
+\citep{fishburn1970}.
+
+\begin{theorem}[Ranking identification; characterisation]\label{thm:rankid}
+Under (A1) and with only $(M_i)_i$, $w$ and $[a,b]$ known:
+\begin{enumerate}\itemsep0pt
+\item The identified set of $(H_1,\dots,H_K)$ is the product $I_1\times\dots\times I_K$
+(for AUC, the product of the lattice segments of \cref{lem:hm}).
+\item A ranking $\sigma$ (best first) is consistent with the published scores, i.e.\
+$H_{\sigma(1)}\ge\dots\ge H_{\sigma(K)}$ for some point of the identified set, iff $\sigma$ is
+a linear extension of $\succ$.
+\item The honest order of $i$ and $j$ is identified iff $I_i\cap I_j=\emptyset$; the full
+ranking is identified iff the intervals are pairwise disjoint. With $w=1-\rho$ (no
+clipping) this is $|M_i-M_j|>\rho B$.
+\item Model $i$ can be the honest leader iff $U_i\ge\max_{j\ne i}L_j$. A set $S$ can be the
+honest top-$|S|$ set iff $\min_{i\in S}U_i\ge\max_{j\notin S}L_j$; the reported top-$k$ set is
+identified iff $L_i>U_j$ for all $i\in S$, $j\notin S$.
+\item The identified rank set of model $i$ is the integer interval
+$\big[\,1+\#\{j:L_j>U_i\},\ K-\#\{j:U_j<L_i\}\,\big]$; every rank in it is attained.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+1. Each model's remainder is a function of its own scores on the remaining units, which can
+be chosen independently of every other model's (models do not share score vectors), so the
+identified set is the product of the per-model sets (\cref{lem:hm}).
+2. If $\sigma$ is consistent and $L_j>U_i$, then $H_j\ge L_j>U_i\ge H_i$, so $j$ precedes $i$:
+$\sigma$ extends $\succ$. Conversely let $\sigma$ extend $\succ$ and set, from the bottom,
+$x_{\sigma(K)}=L_{\sigma(K)}$ and $x_{\sigma(k)}=\max(L_{\sigma(k)},x_{\sigma(k+1)})$. Then
+$x_{\sigma(k)}=\max_{t\ge k}L_{\sigma(t)}$; if this exceeded $U_{\sigma(k)}$ some
+$\sigma(t)$ with $t>k$ would satisfy $L_{\sigma(t)}>U_{\sigma(k)}$, i.e.\ be forced above
+$\sigma(k)$, contradicting $\sigma$. So $x\in\prod_iI_i$ and is weakly ordered by $\sigma$.
+For AUC all ends lie on the common lattice, so $x$ does too.
+3. If $I_i\cap I_j=\emptyset$ one of $i\succ j$, $j\succ i$ holds and every consistent ranking
+respects it. If they intersect, $i$ and $j$ are incomparable, and an interval order has
+linear extensions with either of two incomparable elements first; by 2 both are consistent.
+With $w=1-\rho$ the two intervals are translates of length $\rho B/(1-\rho)$ at distance
+$|M_i-M_j|/(1-\rho)$.
+4. $S$ is the top set of some linear extension iff no $j\notin S$ is forced above an
+$i\in S$, i.e.\ iff $L_j\le U_i$ for all such pairs; the leader is the case $|S|=1$. The
+reported top-$k$ set is identified iff every other set is excluded, i.e.\ iff every
+(inside, outside) pair is ordered.
+5. Let $A_i=\{j:L_j>U_i\}$ (forced above $i$), $C_i=\{j:U_j<L_i\}$ (forced below) and $F_i$
+the rest. Sort $F_i$ by decreasing $U$ and, for $t=0,\dots,|F_i|$, put $A_i$, the first $t$
+members of $F_i$, then $i$, then the others. This is a linear extension: if $k\succ j$ with $j$
+placed above $i$, then $U_k\ge L_k>U_j$ so $k$ is placed above $j$, and $k\notin C_i$ (else
+$L_k>U_j\ge L_i>U_k$). Model $i$ takes every rank from $|A_i|+1$ to $|A_i|+|F_i|+1=K-|C_i|$,
+and no rank outside this range is possible.
+\end{proof}
+The number of consistent rankings is the number of linear extensions of $\succ$; counting
+linear extensions is \#P-complete for general partial orders \citep{brightwell1991}. We count
+it exactly by dynamic programming over subsets for $K\le22$ (\texttt{certify.count\_identified\_rankings}).
+
+\begin{corollary}[Minimax risk; optimality]\label{prop:minimax}
+Every estimator of $H_i$ that sees only $(M_i,w,[a,b])$ has worst-case absolute error at least
+$|I_i|/2$, attained by the midpoint. Every rule that never states a wrong order must abstain on
+every pair whose intervals intersect; disjointness is the largest such rule.
+\end{corollary}
+\begin{proof}
+Both endpoints of $I_i$ are consistent (\cref{lem:hm}); an estimate is at least half their
+distance from one of them. If $I_i\cap I_j\ne\emptyset$ both orders are consistent
+(\cref{thm:rankid}.3).
+\end{proof}
+This is the partial-identification view \citep{manski2003,tamer2010}: when the certificate is
+silent, the published numbers do not determine the order, whatever the procedure.
+
+\subsection{Reversals}
+
+\begin{theorem}[Reversals; impossibility and characterisation]\label{thm:reversal}
+Let $a\le M_i,M_j\le b$ and $M_i>M_j$.
+\begin{enumerate}\itemsep0pt
+\item (Impossibility.) Published scores never identify a reversal, whatever the honest
+shares $w_i,w_j$: every interval contains its reported score, so $U_i\ge M_i>M_j\ge L_j$.
+\item (Possibility.) A reversal is consistent with the published scores iff $U_j>L_i$;
+with a common share and no clipping, iff $M_i-M_j<\rho B$.
+\item (Disclosure.) If $A_{\mathrm{det},i}\in[\ell_i,u_i]$ and
+$A_{\mathrm{det},j}\in[\ell_j,u_j]$ are disclosed (common $\rho$, no clipping), the reversal is
+identified iff $\rho(\ell_i-u_j)>M_i-M_j$.
+\item (Mechanism.) With a common share,
+$\Datt=(\Drep-\rho\Ddet)/(1-\rho)$, so the pair reverses iff
+$\rho\,\Ddet\,\mathrm{sign}(\Drep)>|\Drep|$; a pair whose reported gap exceeds $z$ standard
+errors can reverse only if $\rho B>z\,\widehat{\mathrm{se}}$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+1. $\frac{M-(1-w)b}{w}\le M\iff(1-w)M\le(1-w)b$, and symmetrically for the upper end; clipping
+to $[a,b]$ preserves both inequalities. 2. A consistent configuration with $H_j>H_i$ exists iff
+the product of intervals contains such a point (\cref{thm:rankid}.1), i.e.\ iff $U_j>L_i$;
+with a common share $U_j-L_i=(M_j-M_i+\rho B)/(1-\rho)$. 3. Under the disclosure
+$H_i\in[\frac{M_i-\rho u_i}{1-\rho},\frac{M_i-\rho\ell_i}{1-\rho}]$; the reversal is identified
+iff the upper end for $i$ lies below the lower end for $j$, i.e.\
+$M_i-\rho\ell_i<M_j-\rho u_j$. 4. Solve \cref{eq:blend} for $\Datt$; the signs differ iff
+$\Drep(\Drep-\rho\Ddet)<0$; and $|\Ddet|\le B$.
+\end{proof}
+Part~1 corrects revision~3, which stated that model-specific shares can certify a reversal:
+they cannot. Only disclosure beyond published scores (part~3) can.
+
+\subsection{Dependent remainders}
+\label{app:dependent}
+
+(A3) lets each remainder $R_i$ range over $[a,b]$ independently. Models that share components,
+or a benchmark that publishes how often two models disagree on the determined block, restrict
+the vector $R=(R_1,\dots,R_K)$ jointly. Let side information confine $R$ to a nonempty polytope
+$P\subseteq[a,b]^K$, keep a common honest share $w$, and write
+$H_i(R)=(M_i-(1-w)R_i)/w$. A \emph{difference-constraint} polytope is
+$P=\{R:\ell_i\le R_i\le u_i,\ R_i-R_j\le c_{ij}\}$ ($c_{ij}\in(-\infty,\infty]$); (A3) is the
+box. Its constraint graph $G_P$ has a node for each model and a reference node $0$ with
+$R_0=0$; a constraint $x_v-x_u\le c$ is an edge $u\to v$ of weight $c$, so $u_i$ labels
+$0\to i$, $-\ell_i$ labels $i\to0$ and $c_{ij}$ labels $j\to i$. Let $d(u,v)$ be the
+shortest-path distance in $G_P$.
+
+\begin{theorem}[Dependent remainders; characterisation and separation]\label{thm:dependent}
+\begin{enumerate}\itemsep0pt
+\item (Validity.) The identified set of $(H_i)_i$ is the affine image of $P$, a subset of the
+product $\prod_iI_i$. Every certificate of \cref{thm:rankid} remains correct for every
+$P\subseteq[a,b]^K$.
+\item (Pairs.) The order $i$ above $j$ is identified iff
+$M_i-M_j>(1-w)\max_{R\in P}(R_i-R_j)$. For a difference-constraint polytope the maximum is
+$d(j,i)$, so all pairs are decided in $O(K^3)$.
+\item (Rankings.) For a difference-constraint polytope, a weak ranking $\sigma$ is consistent
+iff $G_P$ with the extra edges $\sigma(k{+}1)\to\sigma(k)$ of weight
+$(M_{\sigma(k)}-M_{\sigma(k+1)})/(1-w)$, $k<K$, has no negative cycle.
+\item (Leaders.) Model $i$ can be the honest leader iff $M_j-M_i\le(1-w)\,d(i,j)$ for every
+$j\ne i$: possible leaders are still decided pair by pair.
+\item (Separation.) Unlike under (A3), consistency of a ranking is not decided by pairs. There
+are four models, a difference-constraint polytope and scores for which a linear extension of the
+identified pairwise order, each of whose pairs is individually consistent, is not consistent.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+1. $R\mapsto H(R)$ is affine and injective, and $P$ lies in the box whose image is
+$\prod_iI_i$ (\cref{thm:rankid}.1). A certificate asserts a property of every point of the
+identified set, so it survives restriction to a subset.
+2. $H_i(R)-H_j(R)=\big(M_i-M_j-(1-w)(R_i-R_j)\big)/w$ is positive on all of the compact set $P$
+iff the stated inequality holds. For difference constraints, summing the constraints along
+any path $j\to i$ of $G_P$ gives $R_i-R_j\le$ its weight, so the maximum is at most $d(j,i)$.
+Since $P\ne\emptyset$, $G_P$ has no negative cycle, all distances are finite ($0$ is joined to
+every node in both directions), and $x_v=d(j,v)-d(j,0)$ satisfies every constraint by the
+triangle inequality, has $x_0=0$, and attains $x_i-x_j=d(j,i)$.
+3. $\sigma$ is consistent iff some $R\in P$ satisfies
+$H_{\sigma(k)}(R)\ge H_{\sigma(k+1)}(R)$ for all $k$, i.e.\ the difference constraints
+$(1-w)(R_{\sigma(k)}-R_{\sigma(k+1)})\le M_{\sigma(k)}-M_{\sigma(k+1)}$. A system of difference
+constraints is feasible iff its graph has no negative cycle (the potentials of part~2).
+4. ``$i$ is a leader'' adds the edges $j\to i$ of weight $m_{ij}=(M_i-M_j)/(1-w)$ for all
+$j\ne i$. A negative closed walk contains a negative simple cycle. A simple cycle visits $i$
+once, so it uses at most one added edge, as all of them end in $i$. With none it is a cycle of
+$G_P$, which is not negative; with the edge $j\to i$ its weight is at least $m_{ij}+d(i,j)$.
+So the system is feasible iff $m_{ij}+d(i,j)\ge0$ for all $j$.
+5. Take $w=\tfrac12$, the box $[0,1]^4$, $|R_1-R_4|\le0.1$, $|R_2-R_3|\le0.1$ and
+$M=(0.60,0.54,0.66,0.60)$. By part~2 the only identified pair is model~3 above model~2. The
+ranking $4\succ3\succ2\succ1$ extends it, and each of its six pairs is consistent on its own.
+Jointly it needs $R_3-R_4\ge0.12$ and $R_1-R_2\ge0.12$, but
+$R_1-R_2=(R_1-R_4)+(R_4-R_3)+(R_3-R_2)\le0.1-0.12+0.1=0.08$.
+\end{proof}
+Under (A3) pairwise certificates are a sufficient statistic for the identified rankings
+(\cref{thm:rankid}.2); with dependent remainders they are not, and a reader must check a
+ranking as a whole, which part~3 does in $O(K^3)$. Two sources of difference constraints matter
+in practice. Models whose determined kernel terms coincide have $R_i=R_j$, so their order is
+identified whenever $M_i\neq M_j$; for a row-wise score such as Brier this holds when a shared
+post-processing step sets the probability of impossible outcomes to zero. And a benchmark can publish, for each pair, the share
+$D_{ij}$ of determined kernel terms on which two models differ, which gives
+$|R_i-R_j|\le D_{ij}B$ without revealing any prediction. \texttt{certify.diff\_constraint\_max},
+\texttt{dependent\_order\_identified} and \texttt{dependent\_possible\_winners} implement
+parts~2--4; tests compare them with linear programming on random instances and check the
+example of part~5.
+
+\subsection{How much disclosure is needed}
+
+Fix model $i$ and its reported $M_i$, determined negatives only. The values of
+$A_{\mathrm{det},i}$ consistent with $M_i$ form a lattice segment $\mathcal D_i$ of $n_i$ points
+of spacing $\delta=1/(2Pm)$ (\cref{lem:hm}); if $\rho\le M_i\le1-\rho$ it is all of
+$\{0,\delta,\dots,1\}$. A \emph{$K$-level disclosure} is any function of the model's scores and
+the labels that takes at most $K$ values (it reveals no individual prediction).
+
+\begin{theorem}[Minimal disclosure; optimality and lower bound]\label{thm:disclosure}
+\begin{enumerate}\itemsep0pt
+\item For every $K$-level disclosure there is a message whose consistent values of
+$A_{\mathrm{det},i}$ span at least $W_K=(\lceil n_i/K\rceil-1)\delta$, so the identified interval
+of $H_i$ has width at least $\rho W_K/(1-\rho)$ for that message.
+\item Quantising $A_{\mathrm{det},i}$ into $K$ blocks of at most $\lceil n_i/K\rceil$ consecutive
+lattice values attains this bound: it is minimax among $K$-level disclosures.
+\item With quantised disclosure (width $\le W_K$ for both models), every pair whose honest gap
+exceeds $2\rho W_K/(1-\rho)$ is certified. Conversely, for every $K$-level disclosure and every
+$g<\rho W_K/(1-\rho)$ on the lattice there are data with honest gap $g$ that are not certified.
+Since $W_K\approx1/K$, certifying all pairs with honest gap at least $g$ needs
+$K\gtrsim\rho/((1-\rho)g)$ levels and $K\approx2\rho/((1-\rho)g)$ suffice:
+$\log_2(\rho/((1-\rho)g))+O(1)$ bits per model.
+\item (Two threshold counts.) If the share $z_i$ of determined negatives and the share $q_i$ of
+positives scored below a fixed threshold are disclosed, then
+$z_i(1-q_i)\le A_{\mathrm{det},i}\le1-(1-z_i)q_i$, both ends attained.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+1. Every point of $\mathcal D_i$ is realised by some score vector with reported score $M_i$.
+A $K$-valued map sends these $n_i$ realisations to at most $K$ messages, so one message receives
+at least $\lceil n_i/K\rceil$ distinct values of $A_{\mathrm{det},i}$, which span at least
+$(\lceil n_i/K\rceil-1)\delta$. The width of the interval for $H_i$ follows from
+$H_i=(M_i-\rho A_{\mathrm{det},i})/(1-\rho)$. 2. Each block spans exactly
+$(\text{size}-1)\delta\le W_K$. 3. Each disclosed interval contains the true honest score and
+has width at most $\rho W_K/(1-\rho)$; two such intervals whose true points are more than the
+sum of the widths apart are disjoint. For the converse take the message of part~1 and a true
+$H_i$ at one end of its interval; choose model $j$ with $H_j$ at distance $g$ inside that
+interval (any score vector realising it on the lattice). Whatever message $j$ sends, its
+interval contains $H_j$, which lies in $i$'s interval, so the two intervals meet and the pair
+is not certified. 4. A (positive, determined negative) pair with
+the negative below the threshold and the positive at or above it is a win (share
+$z_i(1-q_i)$); with the positive below and the negative at or above, a loss (share
+$(1-z_i)q_i$); the remaining pairs are free and can all be won or all lost without changing
+$z_i,q_i$.
+\end{proof}
+Part~4 is the classical range of the area under an ROC curve that passes through one
+operating point (true-positive rate $1-q_i$, false-positive rate $1-z_i$; \citealp{fawcett2006});
+we use it because hubs already compute confusion counts at a threshold, not because it is
+efficient: its width $1-z_i-q_i+2z_iq_i$ can be close to $1$. The new content of
+\cref{thm:disclosure} is parts 1--3: certification needs only logarithmically many bits per
+model, and quantised $A_{\mathrm{det}}$ is the optimal way to spend them.
+
+\subsection{Robustness to misidentified support}
+
+\begin{theorem}[Robust identification; characterisation]\label{thm:robust}
+Let $\dset^*$ be the partition on which the honest score of interest is defined and $w^*$ its
+honest share.
+\begin{enumerate}\itemsep0pt
+\item (Nesting.) For $a\le M\le b$ and $w'\le w$, $I(M,w)\subseteq I(M,w')$.
+\item (Sharp robust certificate.) If $w^*\ge\underline w$ is known, then $H_i(\dset^*)\in
+I(M_i,\underline w)$ for all $i$, disjointness at $\underline w$ certifies the
+$\dset^*$-honest order, and no procedure knowing only $(M_i)_i$, $[a,b]$ and the guarantee
+$w^*\ge\underline w$ can certify more.
+\item (Membership errors.) For determined negatives, let the flagged set contain $\hat m$
+negatives, miss at most $r$ members of $\dset^*$ and contain any number of false flags. Then
+$\rho^*\le(\hat m+r)/N$: false flags never invalidate the certificate, and each miss costs $1/N$
+of share. If the partition of interest contains positives (a real-time set in Category~II, a
+rule error in Category~III), $w^*=(1-\pi^*)(1-\rho^*)$, and $\pi^*$ is known once outcomes are.
+\item (Probabilistic version.) If $\Pr(w^*\ge\underline W)\ge1-\delta$ for a data-dependent
+$\underline W$ (e.g.\ a Clopper--Pearson bound from an audit sample; \citealp{clopper1934}), all
+certificates at $\underline W$ are simultaneously correct with probability at least
+$1-\delta$.
+\item (Robustness radius.) With a common share, a pair certified at $\rho$ stays certified
+for every true share below $|\Drep|/B$.
+\item (Corrected scores.) The honest score computed on the flagged complement errs by at
+most $B\big(|A\setminus\widehat A|/|A|+|\widehat A\setminus A|/|\widehat A|\big)$, with $A$,
+$\widehat A$ the true and flagged attainable negatives.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+1. The lower end $(M-(1-w)b)/w$ has derivative $(b-M)/w^2\ge0$ in $w$ and the upper end
+$(M-(1-w)a)/w$ has derivative $(a-M)/w^2\le0$. 2. Soundness follows from 1; sharpness because
+$w^*=\underline w$ is consistent with the guarantee, and then \cref{thm:rankid}.3 applies.
+3. $\dset^*$ is contained in the flagged negatives that are true members plus the misses, so
+$m^*\le\hat m+r$; false flags only lower $m^*$. 4. On the event $w^*\ge\underline W$ part~2
+applies to every pair at once. 5. $|\Drep|>\rho'B$ for all $\rho'<|\Drep|/B$. 6. Compare both
+means with the mean over $A\cap\widehat A$; removing $r$ of $n$ values in $[a,b]$ moves a mean
+by at most $Br/n$.
+\end{proof}
+
+\subsection{Sampling uncertainty}
+
+\begin{proposition}[Population certificate; test]\label{prop:poptest}
+Let the evaluation units be a sample (of independent clusters, or of blocks from a stationary
+process) and let $\Delta=M_i-M_j$ and $\rho$ denote population quantities. The population
+honest order is identified iff $|\Delta|>\rho B$ (\cref{thm:rankid}.3 applied to the
+population). Suppose (a) $(\widehat\Delta-\Delta)/\widehat{\mathrm{se}}\to N(0,1)$ in law,
+uniformly over $|\Delta|\le\rho B$ (for example a cluster bootstrap with independent clusters,
+or a block bootstrap under stationarity and mixing; \citealp{kunsch1989}), and (b)
+$\bar\rho\ge\rho$, or $\Pr(\bar\rho\ge\rho)\ge1-\alpha_2$. Certify the sign of $\widehat\Delta$
+when $T=(|\widehat\Delta|-\bar\rho B)/\widehat{\mathrm{se}}>z_{1-\alpha/2}$. Then the asymptotic
+probability of a false certification (a sign stated when the population order is not
+identified, or the wrong sign) is at most $\alpha$ (plus $\alpha_2$). Holm's procedure on the
+$p$-values $2\bar\Phi(T)$ controls the family-wise rate of false certifications over all
+pairs, under any dependence \citep{holm1979}.
+\end{proposition}
+\begin{proof}
+A false certification of ``$i$ above $j$'' requires $\Delta\le\rho B$ and
+$\widehat\Delta>\bar\rho B+z\,\widehat{\mathrm{se}}\ge\Delta+z\,\widehat{\mathrm{se}}$, whose
+probability tends to at most $\alpha/2$; the other direction is symmetric and the two events
+are disjoint. On the complement of $\{\bar\rho\ge\rho\}$ add $\alpha_2$. Holm's procedure is
+valid for arbitrary dependence among valid $p$-values.
+\end{proof}
+Unlike the confidence intervals of \citet{imbens2004} and \citet{stoye2009}, this test does not
+cover a point of an estimated identified set: it asks whether zero lies in the identified set
+of the honest difference, whose half-width $\rho B/(1-\rho)$ is known (or bounded) rather than
+estimated, so their uniformity problem at small widths does not arise; with $\rho$ estimated,
+the union bound in (b) is used. Revision~3's statement (intervals combined by a union bound,
+Holm ``on intervals'') is replaced by this test.
+
+\begin{proposition}[Macro averages; sufficient condition]\label{prop:macro}
+If a reported score is a fixed-weight average $\sum_c\lambda_cM_{i,c}$ of components with
+intervals $I_{i,c}$, the honest average lies in $\sum_c\lambda_cI_{i,c}$, and disjointness of
+these sums certifies the pair. This is sound but not sharp when components share scores, as
+one-vs-rest classes of the same probability simplex do.
+\end{proposition}
+
+\subsection{Scoring on achievable support}
+
+For an item with forecast $p$ over $K$ categories, observed category $y$, feasible set
+$F\ni y$ of size $k$, impossible mass $m=1-\sum_{c\in F}p_c$, $s=1-m>0$ and $q=p_F/s$:
+
+\begin{proposition}[Achievable-support Brier; conditional properness]\label{prop:bssup}
+(i) If the outcome law $\mu$ is supported on $F$, the expected $\mathrm{BS}_{\mathrm{sup}}$ is
+minimised exactly when $q=\mu$, whatever $m$: $\mathrm{BS}_{\mathrm{sup}}$ is strictly proper
+for the conditional forecast $q$ and \emph{blind} to $m$, so it is not proper for $p$ and must
+be reported with the support error $m$. It is also blind to errors in $F$ itself: if $F$ is
+misidentified and the outcome falls outside it, $\mathrm{BS}_{\mathrm{sup}}$ is undefined
+(the rule is falsified), and if $F$ is too large it simply scores a coarser problem.
+(ii) $\mathrm{BS}_{\mathrm{rep}}-\mathrm{BS}_{\mathrm{sup}}
+=\sum_{c\notin F}p_c^2-m\big[(1+s)\|q\|^2-2q_y\big]$, so
+$|\mathrm{BS}_{\mathrm{rep}}-\mathrm{BS}_{\mathrm{sup}}|\le m(2+m)$; the difference can be
+negative.
+\end{proposition}
+\begin{proof}
+(i) $\mathrm{BS}_{\mathrm{sup}}$ is the Brier score on $F$ applied to $q$, strictly proper on
+the simplex over $F$ \citep{gneiting2007}; it does not depend on $m$. (ii) On $F$, $p_c=sq_c$
+and $\sum_F(sq_c-o_c)^2-\sum_F(q_c-o_c)^2=(s-1)\sum_Fq_c((s+1)q_c-2o_c)$; use
+$\sum_{c\notin F}p_c^2\le m^2$ and $|(1+s)\|q\|^2-2q_y|\le2$.
+\end{proof}
+
+\begin{theorem}[Skill against a support-agnostic reference; identity]\label{thm:skill}
+Assume some item has $k\ge2$, so that $R_F=1-\overline{1/k}>0$. With
+$S_{\mathrm{hub}}=1-\overline{\mathrm{BS}}_{\mathrm{rep}}/R_K$, $R_K=1-1/K$, and
+$S_{\mathrm{sup}}=1-\overline{\mathrm{BS}}_{\mathrm{sup}}/R_F$,
+\[
+S_{\mathrm{hub}}-S_{\mathrm{sup}}
+=\underbrace{\overline{\mathrm{BS}}_{\mathrm{sup}}\Big(\tfrac1{R_F}-\tfrac1{R_K}\Big)}_{\text{reference deflation}\ \ge 0}
+\;-\;\underbrace{\tfrac{1}{R_K}\,\overline{\mathrm{BS}_{\mathrm{rep}}-\mathrm{BS}_{\mathrm{sup}}}}_{\text{support error}} .
+\]
+The deflation term vanishes iff every item has full support (or
+$\overline{\mathrm{BS}}_{\mathrm{sup}}=0$) and, for fixed $\overline{\mathrm{BS}}_{\mathrm{sup}}$,
+increases with $\overline{1/k}$.
+\end{theorem}
+\begin{proof}
+The uniform forecast over $K$ categories scores $1-1/K$ on every item, and the uniform forecast
+over $F$ scored on $F$ scores $1-1/k$. Add and subtract
+$\overline{\mathrm{BS}}_{\mathrm{sup}}/R_K$; $R_F\le R_K$ since $k\le K$.
+\end{proof}
+
+\begin{theorem}[Skill against any reference; identity and bound]\label{thm:refgap}
+Let $r$ be any reference forecast with $R_{\mathrm{rep}}=\overline{\mathrm{BS}_{\mathrm{rep}}(r)}>0$,
+$R_{\mathrm{sup}}=\overline{\mathrm{BS}_{\mathrm{sup}}(r)}>0$ and impossible mass $m_r$. Then
+\[
+S_{\mathrm{rep}}-S_{\mathrm{sup}}
+=\overline{\mathrm{BS}}_{\mathrm{sup}}\Big(\tfrac1{R_{\mathrm{sup}}}-\tfrac1{R_{\mathrm{rep}}}\Big)
+-\tfrac1{R_{\mathrm{rep}}}\overline{\mathrm{BS}_{\mathrm{rep}}-\mathrm{BS}_{\mathrm{sup}}},
+\qquad
+\Big|\tfrac1{R_{\mathrm{sup}}}-\tfrac1{R_{\mathrm{rep}}}\Big|\le
+\frac{\overline{m_r(2+m_r)}}{R_{\mathrm{sup}}R_{\mathrm{rep}}}.
+\]
+The deflation term vanishes for every forecast iff $R_{\mathrm{sup}}=R_{\mathrm{rep}}$, which
+holds in particular when $m_r=0$ on every item. \Cref{thm:skill} is the uniform reference,
+$m_r=(K-k)/K$.
+\end{theorem}
+\begin{proof}
+Add and subtract $\overline{\mathrm{BS}}_{\mathrm{sup}}/R_{\mathrm{rep}}$; apply
+\cref{prop:bssup}(ii) to $r$ item by item.
+\end{proof}
+
+\begin{corollary}[Log score; identity]\label{cor:logskill}
+For the information gain over uniform, $S=\overline{\log p_y}+\log K$ and
+$S_{\mathrm{sup}}=\overline{\log q_y}+\overline{\log k}$, so
+$S-S_{\mathrm{sup}}=\overline{\log(K/k)}+\overline{\log s}$ (reference deflation $\ge0$,
+support error $\le0$), since $p_y=s\,q_y$.
+\end{corollary}
+
+\subsection{Nearly determined sets}
+\Cref{prop:eps} in \cref{sec:nearly} is the case $\pi>0$; with \cref{lem:hm} and
+$w=(1-\pi)(1-\rho)$ it gives a certificate that covers determined positives.

@@ -22,18 +22,18 @@ import numpy as np  # noqa: E402
 import pandas as pd  # noqa: E402
 from matplotlib.patches import FancyBboxPatch  # noqa: E402
 
-BLUE, ORANGE, AQUA = "#257de0", "#f47230", "#00b894"
-INK, INK2, GRID, AXIS = "#191919", "#666666", "#e7e7e7", "#c2c2c2"
+BLUE, ORANGE, AQUA = "#2B5C8F", "#C84B11", "#2E9BC7"  # Science (AAAS) steel blue, burnt orange, cyan
+INK, INK2, GRID, AXIS = "#111111", "#4B5563", "#9CA3AF", "#8A99A8"
 GREY_FILL = "#efefef"
 
 plt.rcParams.update({
-    "font.family": "DejaVu Sans", "font.size": 7.5,
+    "font.family": "Arial", "font.size": 7.5,
     "axes.edgecolor": AXIS, "axes.linewidth": 0.6, "axes.labelcolor": INK2,
     "axes.titlesize": 8, "axes.titleweight": "bold", "axes.titlecolor": INK,
     "axes.titlelocation": "left", "axes.spines.top": False,
     "axes.spines.right": False, "xtick.color": INK2, "ytick.color": INK2,
     "xtick.major.width": 0.6, "ytick.major.width": 0.6,
-    "axes.grid": True, "grid.color": GRID, "grid.linewidth": 0.5,
+    "axes.grid": True, "grid.color": GRID, "grid.linewidth": 0.5, "grid.linestyle": ":",
     "legend.frameon": False, "pdf.fonttype": 42, "savefig.dpi": 300,
 })
 
@@ -49,7 +49,7 @@ def panel_mechanism(ax):
     ax.set_axis_off()
     ax.set_xlim(0, 10)
     ax.set_ylim(0, 11)
-    ax.set_title("(a) Impossible outcomes", pad=4)
+    ax.set_title("A   Impossible outcomes", pad=4)
     ax.text(0.0, 10.35, "item with last week's count = 6", fontsize=6.4,
             color=INK, va="center")
     # five categories as a vertical scale, top = large increase
@@ -61,12 +61,12 @@ def panel_mechanism(ax):
         y = ytop - (k + 1) * h - k * gap
         ys.append(y)
         ax.add_patch(FancyBboxPatch(
-            (x0, y), w, h, boxstyle="round,pad=0,rounding_size=0.22",
-            linewidth=0.7 if bad else 0, edgecolor=INK2 if bad else "none",
+            (x0, y), w, h, boxstyle="square,pad=0",
+            linewidth=0.7 if bad else 0, edgecolor=ORANGE if bad else "none",
             facecolor="white" if bad else BLUE, hatch="/////" if bad else None))
         ax.text(x0 + w / 2, y + h / 2, c, ha="center", va="center", fontsize=6.2,
                 color=INK if bad else "white", fontweight="bold",
-                bbox=dict(boxstyle="round,pad=0.12", fc="white", ec="none")
+                bbox=dict(boxstyle="square,pad=0.12", fc="white", ec="none")
                 if bad else None)
     # right-hand brackets
     def bracket(y_lo, y_hi, color, text):
