@@ -15,6 +15,8 @@ Cannot Occur: What Leaderboard Scores Can and Cannot Establish".
 | `audit/numbers_registry.py` | the source of every number printed in the paper and its appendices |
 | `audit/number_audit_results.csv` | output of `code/audit_numbers.py`: each printed number, its source and the recomputed value |
 | `audit/rerun_manifest.csv` | a full rerun from public data compared file by file with `results/` |
+| `audit/number_audit_results_rerun.csv` | the same audit run on that rerun |
+| `audit/extract_stage_logs.py`, `audit/rerun_stage_logs.csv` | how six stage console logs of that rerun were taken from its run logs (see below) |
 | `docs/feasibility_audit.md` | the classification of every benchmark's determined support (Category I/II/III) |
 | `paper/paper.tex`, `paper/theory_appendix.tex` | the text the number audit reads |
 | `MANIFEST.sha256` | SHA-256 of every file in the archive |
@@ -50,11 +52,21 @@ any unclaimed token or mismatch.
 All data are public and are downloaded into `-Data` (about 5 GB). A free Delphi Epidata key in the
 environment variable `DELPHI_EPIDATA_KEY` only speeds up the download of the influenza vintages;
 Kalshi settlement times come from Kalshi's public API without a key. Each stage's run time and
-exit status are logged in `run_stages.txt` in the output directory. Then:
+exit status are logged in `run_stages.txt` in the output directory. Six stages print values that
+the paper quotes (`log_grid_rebuild.txt`, `log_uci_readmission.txt`, `log_nextstrain.txt`,
+`log_classification.txt`, `cls_deep/log.txt`, `kg/log.txt`); `run_all.ps1` saves their console
+output under these names. Then:
 
     python -I code/audit_numbers.py --results results_rerun
 
 checks the paper's numbers against the rerun.
+
+In the rerun recorded in `audit/`, 1,473 of the 1,475 numbers reproduce at their printed precision.
+The two that do not depend on the run: the deep extension's fitting time (2.2 hours logged,
+2.3 in the rerun) and the floating-point agreement between the original families of the main and
+the deep run (1.8e-7 logged, 2.4e-7 in the rerun). That rerun predates the saving of the six
+console logs, so their copies were cut from its run logs at fixed line ranges
+(`audit/rerun_stage_logs.csv`).
 
 ## Deviations from the protocols
 
@@ -65,6 +77,11 @@ Logged deviations from `protocol/protocol.json` (grid):
 - the scorer `neg_cur_freq` (exact negation of current frequency) is computed but excluded from
   every count;
 - RF, LightGBM and XGBoost are added.
+
+The logged classification study ran in two calls: the first stopped at Covertype (a data-design
+bug, fixed) and Covertype was run alone, its rows appended to the main result files; the end of
+`results/log_classification.txt` shows the stop. `run_all.ps1` runs all five datasets in one call;
+the rerun agrees with the logged files to within 1e-5.
 
 `protocol/protocol.json` has no public timestamp. The deep extension of the classification study
 (`protocol/classification_deep.json`) was added after the main run and is reported as an

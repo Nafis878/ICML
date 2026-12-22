@@ -75,7 +75,7 @@ def describe(a, b):
             maxd = max(maxd, float(d.max()))
     ntext = 0
     for c in other:
-        k = int((A[c].astype(str) != B[c].astype(str)).sum())
+        k = int(((A[c].astype(str) != B[c].astype(str)) & ~(A[c].isna() & B[c].isna())).sum())
         if k:
             cols.append(c)
             ntext += k

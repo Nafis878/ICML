@@ -1,0 +1,8 @@
+file,source,first_line,last_line,lines,bytes,sha256
+log_grid_rebuild.txt,run_log.txt,428,449,22,1786,5bcaa06759242f8134070a5e7beae7b7381fa91955b30781e852637153e87c06
+log_uci_readmission.txt,run_log.txt,531,582,52,5474,facac824bcf141565a000e2c377caa0f2cd3c8414677aaa97d042e0b0252075e
+log_nextstrain.txt,run_log.txt,721,745,25,1871,8b31d2039670c52d9f75c0c813d1801c71cfdb8b9d5840bced44d4d8011c8db8
+log_classification.txt,run_log.txt,1213,1723,511,23051,5ed251e108d79a849131bd2d31e26d598da029e4ec1c94af054d6c1cd5eaa350
+cls_deep/log.txt,run_log.txt,1927,1977,673,28390,bb7087155787a08f60eca7a25ba40bf8e6ccfeba097c6a8feba8b3b49900f08e
+cls_deep/log.txt,run_log_resume2.txt,1,622,673,28390,bb7087155787a08f60eca7a25ba40bf8e6ccfeba097c6a8feba8b3b49900f08e
+kg/log.txt,run_log_resume2.txt,765,860,96,10749,edb025b852b47a9396f04a9a653b1a71516b774414a21fab68333289e0d86f28

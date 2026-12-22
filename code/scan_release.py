@@ -48,8 +48,13 @@ DRAFTING = [
 ]
 
 
-# Known false positives, allowed by default: the ICML template's anonymous placeholder address.
-TEMPLATE_ALLOW = [r"Anonymous Author <anon\.email@domain\.com>"]
+# Known false positives, allowed by default (each is matched against the 50 characters around a hit):
+TEMPLATE_ALLOW = [
+    r"Anonymous Author <anon\.email@domain\.com>",                          # ICML template placeholder
+    r"\\icmlcorrespondingauthor\{Anonymous Authors\}\{anon@example\.com\}",  # anonymous author block
+    r"\\newcommand\{\\PENDING\}",       # the macro's definition; uses are caught here and by build.py
+    r"inflated reviewer scores",           # the ICLR benchmark's scores (the subject of a study), not a note
+]
 
 
 def git(*args):

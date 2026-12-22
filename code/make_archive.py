@@ -10,7 +10,9 @@ What goes in:
   generating code in the archive; plus the hand-entered inputs in INPUTS below, each with its
   reason. Result files the current pipeline does not produce are left out and listed;
 - audit/numbers_registry.py, audit/number_audit_results.csv, audit/rerun_manifest.csv: the source
-  of every number in the paper and the audit output;
+  of every number in the paper and the audit output; audit/number_audit_results_rerun.csv (the same
+  audit on the full rerun) and audit/extract_stage_logs.py with audit/rerun_stage_logs.csv (how the
+  rerun's stage console logs were taken from its run logs);
 - paper/paper.tex and paper/theory_appendix.tex (the text the number audit reads);
 - docs/feasibility_audit.md, run_all.ps1, requirements.txt and release/README.md (as README.md).
 
@@ -40,13 +42,16 @@ INPUTS = {
         "published leaderboard (yang2026prophet, Table 6), transcribed; checked against arXiv 2510.17638v2",
 }
 FIXED = ["run_all.ps1", "requirements.txt", "docs/feasibility_audit.md", "audit/numbers_registry.py",
-         "audit/number_audit_results.csv", "audit/rerun_manifest.csv", "paper/paper.tex",
+         "audit/number_audit_results.csv", "audit/rerun_manifest.csv", "audit/number_audit_results_rerun.csv",
+         "audit/extract_stage_logs.py", "audit/rerun_stage_logs.csv", "paper/paper.tex",
          "paper/theory_appendix.tex"]
 TEXT = (".py", ".ps1", ".txt", ".md", ".csv", ".json", ".tex", ".tsv", ".yaml", ".yml", ".log")
 PATH_RX = [
     (re.compile(r"(?i)[a-z]:(?:\\\\|\\|/)users(?:\\\\|\\|/)[^\\/\"'\s]+(?:\\\\|\\|/)downloads(?:\\\\|\\|/)icml"
                 r"(?:(?:\\\\|\\|/)revision)?(?:\\\\|\\|/)"), "<root>/"),
     (re.compile(r"(?i)[a-z]:(?:\\\\|\\|/)users(?:\\\\|\\|/)[^\\/\"'\s]+(?:\\\\|\\|/)"), "<home>/"),
+    # a user directory cut short (e.g. a command line wrapped in a PowerShell error record)
+    (re.compile(r"(?i)[a-z]:(?:\\\\|\\|/)users(?:\\\\|\\|/)[^\\/\"'\s]*"), "<home>"),
 ]
 LABEL_RX = re.compile(r"\s*\(revision \d+\)")
 

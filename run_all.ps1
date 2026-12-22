@@ -18,10 +18,23 @@ $C = Join-Path $PSScriptRoot "code"
 New-Item -ItemType Directory -Force $Data, $R, $FigDir | Out-Null
 $R = (Resolve-Path $R).Path; $FigDir = (Resolve-Path $FigDir).Path
 $Failures = Join-Path $R "run_failures.txt"
+$script:StageLog = $null; $script:StageLogAppend = $false
+function Use-StageLog([string]$Path, [switch]$Append) {   # the paper reads values from the next stage's console output
+  New-Item -ItemType Directory -Force (Split-Path $Path) | Out-Null
+  $script:StageLog = $Path; $script:StageLogAppend = [bool]$Append
+}
 function Invoke-Py {
   $t0 = Get-Date
-  & $Python -I @args
-  $code = $LASTEXITCODE
+  if ($script:StageLog) {   # keep a UTF-8 copy of the standard output (appended for a resumable stage)
+    $log = $script:StageLog; $enc = New-Object System.Text.UTF8Encoding $false
+    if (-not $script:StageLogAppend) { [IO.File]::WriteAllText($log, "", $enc) }
+    & $Python -I @args | ForEach-Object { $_; [IO.File]::AppendAllText($log, "$_`r`n", $enc) }
+    $code = $LASTEXITCODE
+    $script:StageLog = $null; $script:StageLogAppend = $false
+  } else {
+    & $Python -I @args
+    $code = $LASTEXITCODE
+  }
   $line = "{0}`t{1:N1} min`texit {2}`t{3}" -f (Get-Date -Format s), ((Get-Date) - $t0).TotalMinutes, $code, ($args -join " ")
   Add-Content -Path (Join-Path $R "run_stages.txt") -Value $line
   if ($code -ne 0) {
@@ -83,14 +96,17 @@ Invoke-Py (Join-Path $C "flusight_season_coverage.py") --hub $hub --cache $cache
 Invoke-Py (Join-Path $C "flusight_realtime.py") --hub $hub --cache $cache --out $R
 
 # ---------------------------------------------------------------- 3. grid, readmission, external (E14-E19)
+Use-StageLog (Join-Path $R "log_grid_rebuild.txt")
 Invoke-Py (Join-Path $C "grid_rebuild.py") --protocol (Join-Path $PSScriptRoot "protocol\protocol.json") `
   --energy (Join-Path $Data "owid-energy-data.csv") --vacc (Join-Path $Data "vaccinations.csv") --out $R
 Invoke-Py (Join-Path $C "grid_summary.py") --results $R --energy (Join-Path $Data "owid-energy-data.csv") --vacc (Join-Path $Data "vaccinations.csv")
+Use-StageLog (Join-Path $R "log_uci_readmission.txt")
 Invoke-Py (Join-Path $C "uci_readmission.py") --data (Join-Path $uci "x\diabetic_data.csv") --out $R
 Invoke-Py (Join-Path $C "synthetic_study.py") --out $R
 Invoke-Py (Join-Path $C "recheck_external.py") --results $R
 Invoke-Py (Join-Path $C "iclr_reviewer_analysis.py") --bench (Join-Path $Data "AI-Scientist\review_iclr_bench") --out (Join-Path $R "rebuild_iclr")
 Invoke-Py (Join-Path $C "iclr_counts.py") --bench (Join-Path $Data "AI-Scientist\review_iclr_bench") --out (Join-Path $R "rebuild_iclr")
+Use-StageLog (Join-Path $R "log_nextstrain.txt")
 Invoke-Py (Join-Path $C "nextstrain_lineages.py") --counts (Join-Path $Data "pango_global.tsv.gz") --out $R
 
 # ---------------------------------------------------------------- 4. second hub (E21, E22, E26)
@@ -119,6 +135,7 @@ Invoke-Py (Join-Path $C "data_counts.py") --energy-git $eg --git $git --vacc (Jo
   --counts (Join-Path $Data "pango_global.tsv.gz") --meta $meta --bank (Join-Path $uci "bank\x\bank-additional\bank-additional\bank-additional-full.csv") --out $R
 
 # ---------------------------------------------------------------- 5. membership, classification and disclosure studies (E27-E29)
+Use-StageLog (Join-Path $R "log_classification.txt")
 Invoke-Py (Join-Path $C "classification_study.py") --uci $uci --protocol (Join-Path $PSScriptRoot "protocol\classification.json") --out $R
 Invoke-Py (Join-Path $C "classification_summary.py") --results $R
 Invoke-Py (Join-Path $C "synthetic_membership.py") --out $R
@@ -129,6 +146,7 @@ Invoke-Py (Join-Path $C "hub_population_test.py") --results $R      # Propositio
 # ---------------------------------------------------------------- 5b. extensions (E35, E36)
 # deep tabular families (TabResNet, FT-Transformer; PyTorch, CPU or GPU), same splits and seeds
 $cd = Join-Path $R "cls_deep"
+Use-StageLog (Join-Path $cd "log.txt") -Append
 Invoke-Py (Join-Path $C "classification_study.py") --uci $uci --protocol (Join-Path $PSScriptRoot "protocol\classification_deep.json") --out $cd --resume
 Invoke-Py (Join-Path $C "classification_summary.py") --results $cd
 Invoke-Py (Join-Path $C "deep_compare.py") --main $R --deep $cd
@@ -154,6 +172,7 @@ $kgfiles = @{ "wnrr.tar.gz" = "https://www.uni-mannheim.de/media/Einrichtungen/d
   "wnrr-complex.pt" = "$m1/wnrr-complex.pt"; "wnrr-conve.pt" = "$m1/wnrr-conve.pt"; "wnrr-rotate.pt" = "$m2/wnrr-rotate.pt" }
 foreach ($k in $kgfiles.Keys) { $p = Join-Path $kgr $k; if (-not $SkipDownloads -and -not (Test-Path $p)) { & curl.exe -sS -L --retry 3 -o $p $kgfiles[$k] } }
 foreach ($pair in @(@("wnrr.tar.gz", "wnrr"), @("WNdb-3.0.tar.gz", "wndb"))) { $dst = Join-Path $kg $pair[1]; if (-not (Test-Path $dst)) { New-Item -ItemType Directory -Force $dst | Out-Null; tar -xzf (Join-Path $kgr $pair[0]) -C $dst } }
+Use-StageLog (Join-Path $R "kg\log.txt")
 Invoke-Py (Join-Path $C "kg_pos_study.py") --data $kg --out (Join-Path $R "kg")
 Invoke-Py (Join-Path $C "kg_wordnet_counts.py") --data $kg --out (Join-Path $R "kg")
 # MovieLens (E38, exactness check of the release-year rule only); needs ml-1m.zip / ml-20m.zip in $Data\movielens
