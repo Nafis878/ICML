@@ -91,3 +91,33 @@ appendices quote but no analysis script stores. It must reproduce:
 Same pass/fail rule as Amendment 1. The two-count certificates of FluSight at thresholds 0.001 and
 0.05 (265 and 219) and the deep-extension run time (3.0 hours) are recomputed from logged result
 files by `code/paper_derived.py`, under the same rule.
+
+## Amendment 4 (appendix values; written before the lineage recount was run)
+
+Mapping the appendix numbers to sources needed values that combine several logged files. They are
+computed by `code/paper_derived.py` (written to `results/derived/`, rebuilt on every run) under the
+pass/fail rule of Amendment 1.
+
+**Recount not yet run.** Lineage robust certificates (Appendix, Lineage growth label: "Charging every
+miss at 1/N leaves all 87 certificates in place"; Table 6). No script stores them; the number is in
+`raw_materials/experimental_log.md` (E34) only. Definition, from E34 and `nextstrain_lineages.py`:
+for each split of `exp_F_nextstrain_pairs.csv`, rho_robust = rho + (final-only flags of
+`exp_P_lineage_vintage_audit.csv`) / N, with N = examples - positives of `log_nextstrain.txt`;
+a pair is certified iff |d_rep| > rho_robust. It must give 44 of 45 (all) and 43 of 45 (2024+),
+87 in total.
+
+**Inspected in exploratory checks before this amendment** (values seen while locating sources in
+this session; the definitions below are the ones those checks used, and are not changed afterwards):
+
+| quantity | definition | printed | seen |
+|---|---|---|---|
+| FluSight two-count certificates, t = 0.001/0.01/0.05 | `ranking_stability` boards with `exp_G_ladder_models` intervals at t | 265 / 293 / 219 | 265 / 293 / 219 |
+| two-count reversals identified ("certified and reordered: 0 at every threshold") | certified pairs whose interval order is opposite to the reported order | 0 | FluSight 0/0/0; FluSight Network 0/0/**1** (t = 0.05) |
+| FSN disclosed A_det width, seven models vs others (t = 0.01) | median of 1-z-q+2zq over model-boards of `exp_H_fsn_models` | 1.0 / 0.057 | 1.0 / 0.057 |
+| deep run time | sum of the per-configuration seconds in `cls_deep/log.txt` | 3.0 h | 2.19 h (3.0 h is a wall-clock time in E35 only) |
+| grid learned scorers, A_det | per-scorer mean over the nine settings | >= 0.98 | 0.9796 to 0.9997 |
+| FluSight median-team A_det, large decrease | median over all models of `exp_A_ovr_auc`, seasons with UVAFluX | 0.95-0.99 | 0.953 / 0.988 / 0.982 |
+| hyperparameter cost per changed case | test_att of the honest-validation choice minus that of the reported-validation choice | 0.001-0.002 lower | -0.0009, -0.0016 |
+
+The three failures above (one identified reversal, the run time, and "A_det >= 0.98") are
+corrected in the text to the logged values and listed in `audit/phase0_report.md`.
