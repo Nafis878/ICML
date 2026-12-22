@@ -13,3 +13,6 @@ paper/*.fdb_latexmk
 # data never goes in the repository (downloaded by colab/run_colab.py)
 data/
 *.part
+
+# Phase 0 rerun outputs (hash manifest committed in audit/)
+results_rerun/

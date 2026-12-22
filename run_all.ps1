@@ -1,19 +1,36 @@
-# Reproduces every result of revision 4, in order. Windows PowerShell 5.1 or later.
+# Reproduces every result in the paper, in order. Windows PowerShell 5.1 or later.
 # All data are public; no account or key is needed (a free Delphi key only speeds up step 4).
 # Usage:  powershell -ExecutionPolicy Bypass -File run_all.ps1 -Data D:\icml_data
 param(
   [Parameter(Mandatory = $true)][string]$Data,          # download / cache directory (created)
   [string]$Python = "python",
-  [switch]$SkipDownloads
+  [string]$Out = "",                                     # results directory (default: results/)
+  [string]$Figs = "",                                    # figure directory (default: paper/figs/)
+  [string]$Git = "",                                     # git executable (default: git on PATH)
+  [switch]$SkipDownloads,
+  [switch]$SkipInstall,                                  # use the installed environment as is
+  [switch]$KeepGoing                                     # log a failed stage and continue
 )
 $ErrorActionPreference = "Stop"
-$R = Join-Path $PSScriptRoot "results"
+$R = if ($Out) { $Out } else { Join-Path $PSScriptRoot "results" }
+$FigDir = if ($Figs) { $Figs } else { Join-Path $PSScriptRoot "paper\figs" }
 $C = Join-Path $PSScriptRoot "code"
-New-Item -ItemType Directory -Force $Data, $R | Out-Null
-function Invoke-Py { & $Python -I @args; if ($LASTEXITCODE -ne 0) { throw "failed: $args" } }
+New-Item -ItemType Directory -Force $Data, $R, $FigDir | Out-Null
+$R = (Resolve-Path $R).Path; $FigDir = (Resolve-Path $FigDir).Path
+$Failures = Join-Path $R "run_failures.txt"
+function Invoke-Py {
+  $t0 = Get-Date
+  & $Python -I @args
+  $code = $LASTEXITCODE
+  $line = "{0}`t{1:N1} min`texit {2}`t{3}" -f (Get-Date -Format s), ((Get-Date) - $t0).TotalMinutes, $code, ($args -join " ")
+  Add-Content -Path (Join-Path $R "run_stages.txt") -Value $line
+  if ($code -ne 0) {
+    if ($KeepGoing) { Add-Content -Path $Failures -Value $line } else { throw "failed: $args" }
+  }
+}
 
 # ---------------------------------------------------------------- 0. environment and tests
-& $Python -m pip install -r (Join-Path $PSScriptRoot "requirements.txt")
+if (-not $SkipInstall) { & $Python -m pip install -r (Join-Path $PSScriptRoot "requirements.txt") }
 & $Python -I -m pytest -q (Join-Path $C "test_supportaudit.py") (Join-Path $C "test_ceilingaudit.py")
 
 # ---------------------------------------------------------------- 1. downloads
@@ -87,7 +104,7 @@ Invoke-Py (Join-Path $C "fsn_analysis.py") --data $fsn --out $rt
 Invoke-Py (Join-Path $C "fsn_multiplicity.py") --data $fsn --out $rt --vintage
 
 # ---------------------------------------------------------------- 4b. timing audits (E33, E34)
-$git = (Get-Command git -ErrorAction SilentlyContinue).Source
+$git = if ($Git) { $Git } else { (Get-Command git -ErrorAction SilentlyContinue).Source }
 $eg = Join-Path $Data "owid_energy_git"
 if (-not $SkipDownloads -and -not (Test-Path $eg)) { & $git clone --filter=blob:none --no-checkout https://github.com/owid/energy-data.git $eg }
 Invoke-Py (Join-Path $C "grid_vintage_audit.py") --repo $eg --git $git --energy (Join-Path $Data "owid-energy-data.csv") `
@@ -135,5 +152,6 @@ Invoke-Py (Join-Path $C "kg_pos_study.py") --data $kg --out (Join-Path $R "kg")
 $ml = Join-Path $Data "movielens"; if (Test-Path (Join-Path $ml "ml-20m.zip")) { Invoke-Py (Join-Path $C "movielens_rule_check.py") --data $ml --out (Join-Path $R "movielens") }
 
 # ---------------------------------------------------------------- 6. figures
-Invoke-Py (Join-Path $C "make_figures_v2.py") $R (Join-Path $PSScriptRoot "paper\figs")
+Invoke-Py (Join-Path $C "make_figures_v2.py") $R $FigDir
+Invoke-Py (Join-Path $C "fig_method.py") $FigDir
 Write-Host "done"
