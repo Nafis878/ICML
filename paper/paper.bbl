@@ -1,4 +1,4 @@
-\begin{thebibliography}{46}
+\begin{thebibliography}{57}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -15,6 +15,11 @@ Blackard, J.~A. and Dean, D.~J.
 \newblock Comparative accuracies of artificial neural networks and discriminant analysis in predicting forest cover types from cartographic variables.
 \newblock \emph{Computers and Electronics in Agriculture}, 24\penalty0 (3):\penalty0 131--151, 1999.
 \newblock \doi{10.1016/S0168-1699(99)00046-0}.
+
+\bibitem[Bordes et~al.(2013)Bordes, Usunier, Garcia-Dur{\'a}n, Weston, and Yakhnenko]{bordes2013}
+Bordes, A., Usunier, N., Garcia-Dur{\'a}n, A., Weston, J., and Yakhnenko, O.
+\newblock Translating embeddings for modeling multi-relational data.
+\newblock In \emph{Advances in Neural Information Processing Systems}, 2013.
 
 \bibitem[Bouthillier et~al.(2021)Bouthillier, Delaunay, Bronzi, Trofimov, Nichyporuk, et~al.]{bouthillier2021}
 Bouthillier, X., Delaunay, P., Bronzi, M., Trofimov, A., Nichyporuk, B., et~al.
@@ -38,6 +43,12 @@ Brightwell, G. and Winkler, P.
 \newblock Counting linear extensions.
 \newblock \emph{Order}, 8:\penalty0 225--242, 1991.
 \newblock \doi{10.1007/BF00383444}.
+
+\bibitem[Broscheit et~al.(2020)Broscheit, Ruffinelli, Kochsiek, Betz, and Gemulla]{broscheit2020}
+Broscheit, S., Ruffinelli, D., Kochsiek, A., Betz, P., and Gemulla, R.
+\newblock {LibKGE} -- a knowledge graph embedding library for reproducible research.
+\newblock In \emph{Proceedings of the 2020 Conference on Empirical Methods in Natural Language Processing: System Demonstrations}, 2020.
+\newblock \doi{10.18653/v1/2020.emnlp-demos.22}.
 
 \bibitem[Clopper \& Pearson(1934)Clopper and Pearson]{clopper1934}
 Clopper, C.~J. and Pearson, E.~S.
@@ -66,6 +77,12 @@ DeLong, E.~R., DeLong, D.~M., and Clarke-Pearson, D.~L.
 Dem{\v{s}}ar, J.
 \newblock Statistical comparisons of classifiers over multiple data sets.
 \newblock \emph{Journal of Machine Learning Research}, 2006.
+
+\bibitem[Dettmers et~al.(2018)Dettmers, Minervini, Stenetorp, and Riedel]{dettmers2018}
+Dettmers, T., Minervini, P., Stenetorp, P., and Riedel, S.
+\newblock Convolutional 2{D} knowledge graph embeddings.
+\newblock In \emph{Proceedings of the AAAI Conference on Artificial Intelligence}, 2018.
+\newblock \doi{10.1609/aaai.v32i1.11573}.
 
 \bibitem[Fawcett(2006)]{fawcett2006}
 Fawcett, T.
@@ -132,6 +149,12 @@ Horowitz, J.~L. and Manski, C.~F.
 \newblock \emph{Econometrica}, 63\penalty0 (2):\penalty0 281--302, 1995.
 \newblock \doi{10.2307/2951627}.
 
+\bibitem[Hubert et~al.(2023)Hubert, Monnin, Brun, and Monticolo]{hubert2023semk}
+Hubert, N., Monnin, P., Brun, A., and Monticolo, D.
+\newblock {Sem@K}: Is my knowledge graph embedding model semantic-aware?
+\newblock \emph{Semantic Web}, 2023.
+\newblock \doi{10.3233/SW-233508}.
+
 \bibitem[Imbens \& Manski(2004)Imbens and Manski]{imbens2004}
 Imbens, G.~W. and Manski, C.~F.
 \newblock Confidence intervals for partially identified parameters.
@@ -160,6 +183,12 @@ Kaufman, S., Rosset, S., Perlich, C., and Stitelman, O.
 Kohavi, R.
 \newblock Scaling up the accuracy of naive-{B}ayes classifiers: A decision-tree hybrid.
 \newblock In \emph{Proceedings of the Second International Conference on Knowledge Discovery and Data Mining (KDD)}, 1996.
+
+\bibitem[Krompa{\ss} et~al.(2015)Krompa{\ss}, Baier, and Tresp]{krompass2015}
+Krompa{\ss}, D., Baier, S., and Tresp, V.
+\newblock Type-constrained representation learning in knowledge graphs.
+\newblock In \emph{The Semantic Web -- ISWC 2015}, 2015.
+\newblock \doi{10.1007/978-3-319-25007-6_37}.
 
 \bibitem[K{\"u}nsch(1989)]{kunsch1989}
 K{\"u}nsch, H.~R.
@@ -191,6 +220,12 @@ Mathis, S.~M., Webber, A.~E., Le{\'o}n, T.~M., Murray, E.~L., Sun, M., et~al.
 \newblock \emph{Nature Communications}, 15:\penalty0 6289, 2024.
 \newblock \doi{10.1038/s41467-024-50601-9}.
 
+\bibitem[Miller(1995)]{miller1995}
+Miller, G.~A.
+\newblock {WordNet}: A lexical database for {E}nglish.
+\newblock \emph{Communications of the ACM}, 38\penalty0 (11):\penalty0 39--41, 1995.
+\newblock \doi{10.1145/219717.219748}.
+
 \bibitem[Moro et~al.(2014)Moro, Cortez, and Rita]{moro2014}
 Moro, S., Cortez, P., and Rita, P.
 \newblock A data-driven approach to predict the success of bank telemarketing.
@@ -202,6 +237,11 @@ Murphy, A.~H.
 \newblock Skill scores based on the mean square error and their relationships to the correlation coefficient.
 \newblock \emph{Monthly Weather Review}, 116, 1988.
 \newblock \doi{10.1175/1520-0493(1988)116<2417:SSBOTM>2.0.CO;2}.
+
+\bibitem[Nickel et~al.(2011)Nickel, Tresp, and Kriegel]{nickel2011}
+Nickel, M., Tresp, V., and Kriegel, H.-P.
+\newblock A three-way model for collective learning on multi-relational data.
+\newblock In \emph{Proceedings of the 28th International Conference on Machine Learning}, 2011.
 
 \bibitem[Northcutt et~al.(2021)Northcutt, Athalye, and Mueller]{northcutt2021}
 Northcutt, C.~G., Athalye, A., and Mueller, J.
@@ -239,6 +279,11 @@ Romano, J.~P. and Shaikh, A.~M.
 \newblock \emph{Econometrica}, 78\penalty0 (1):\penalty0 169--211, 2010.
 \newblock \doi{10.3982/ECTA6706}.
 
+\bibitem[Ruffinelli et~al.(2020)Ruffinelli, Broscheit, and Gemulla]{ruffinelli2020}
+Ruffinelli, D., Broscheit, S., and Gemulla, R.
+\newblock You {CAN} teach an old dog new tricks! on training knowledge graph embeddings.
+\newblock In \emph{International Conference on Learning Representations}, 2020.
+
 \bibitem[Stoye(2009)]{stoye2009}
 Stoye, J.
 \newblock More on confidence intervals for partially identified parameters.
@@ -251,17 +296,34 @@ Strack, B., DeShazo, J.~P., Gennings, C., Olmo, J.~L., Ventura, S., Cios, K.~J.,
 \newblock \emph{BioMed Research International}, 2014:\penalty0 781670, 2014.
 \newblock \doi{10.1155/2014/781670}.
 
+\bibitem[Sun et~al.(2019)Sun, Deng, Nie, and Tang]{sun2019rotate}
+Sun, Z., Deng, Z.-H., Nie, J.-Y., and Tang, J.
+\newblock {RotatE}: Knowledge graph embedding by relational rotation in complex space.
+\newblock In \emph{International Conference on Learning Representations}, 2019.
+\newblock \doi{10.48550/arXiv.1902.10197}.
+
 \bibitem[Tamer(2010)]{tamer2010}
 Tamer, E.
 \newblock Partial identification in econometrics.
 \newblock \emph{Annual Review of Economics}, 2:\penalty0 167--195, 2010.
 \newblock \doi{10.1146/annurev.economics.050708.143401}.
 
+\bibitem[Trouillon et~al.(2016)Trouillon, Welbl, Riedel, Gaussier, and Bouchard]{trouillon2016}
+Trouillon, T., Welbl, J., Riedel, S., Gaussier, {\'E}., and Bouchard, G.
+\newblock Complex embeddings for simple link prediction.
+\newblock In \emph{Proceedings of the 33rd International Conference on Machine Learning}, 2016.
+
 \bibitem[{US Centers for Disease Control and Prevention}(2026)]{flusight2026}
 {US Centers for Disease Control and Prevention}.
 \newblock {FluSight} forecast hub.
 \newblock \url{https://github.com/cdcepi/FluSight-forecast-hub}, 2026.
 \newblock Per-team forecasts, target data and categorical evaluation reports. Snapshot of 2026-12-18.
+
+\bibitem[Yang et~al.(2015)Yang, Yih, He, Gao, and Deng]{yang2015distmult}
+Yang, B., Yih, W.-t., He, X., Gao, J., and Deng, L.
+\newblock Embedding entities and relations for learning and inference in knowledge bases.
+\newblock In \emph{International Conference on Learning Representations}, 2015.
+\newblock \doi{10.48550/arXiv.1412.6575}.
 
 \bibitem[Yang et~al.(2026)Yang, Mahns, Li, Gu, Wu, and Xu]{yang2026prophet}
 Yang, Q., Mahns, S., Li, S., Gu, A., Wu, J., and Xu, H.

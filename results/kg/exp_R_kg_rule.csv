@@ -1,0 +1,12 @@
+relation,symbol,direction,triples,covered,allowed,train_pairs_unambiguous,n_train,viol_db_train,n_valid,viol_db_valid,viol_trainrule_valid,n_test,viol_db_test,viol_trainrule_test
+_also_see,^,fwd,1396,1396,aa vv,aa vv,1299,0,41,0,0,56,0,0
+_derivationally_related_form,+,fwd,31867,31862,an ar av na nn nv ra va vn,an av na nn nv va vn,29715,0,1078,0,0,1074,0,0
+_has_part,%p,fwd,5142,5142,nn,nn,4816,0,154,0,0,172,0,0
+_hypernym,@,fwd,37221,37221,nn vv,nn vv,34796,0,1174,0,0,1251,0,0
+_instance_hypernym,@i,fwd,3150,3150,nn,nn,2921,0,107,0,0,122,0,0
+_member_meronym,%m,fwd,7928,7928,nn,nn,7402,0,273,0,0,253,0,0
+_member_of_domain_region,-r,fwd,983,983,na nn nr nv,na nn nv,923,0,34,0,0,26,0,0
+_member_of_domain_usage,-u,fwd,675,675,na nn nr nv,na nn nr nv,629,0,22,0,0,24,0,0
+_similar_to,&,fwd,86,86,aa,,80,0,3,0,3,3,0,3
+_synset_domain_topic_of,;c,fwd,3335,3335,an nn rn vn,an nn vn,3116,0,105,0,0,114,0,0
+_verb_group,$,fwd,1220,1220,vv,vv,1138,0,43,0,0,39,0,0

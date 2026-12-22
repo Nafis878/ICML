@@ -235,6 +235,129 @@ def count_identified_rankings(scores, w, a=0.0, b=1.0, max_models=22):
     return int(f[(1 << K) - 1])
 
 
+# ------------------------------------------- dependent determined blocks (A3 relaxed)
+# Side information confines the vector of determined-block scores R to
+#   P = { R : lo_i <= R_i <= hi_i,  R_i - R_j <= C[i, j] }     (difference constraints).
+# A3 is the box (C = +inf). With a common honest share w, H_i = (M_i - (1 - w) R_i) / w.
+def diff_constraint_max(lo, hi, C=None):
+    """Dmax[i, j] = max over P of (R_i - R_j), by shortest paths (Floyd-Warshall) in the
+    constraint graph with a reference node R_0 = 0; x_v - x_u <= c is an edge u -> v of weight
+    c, and max (x_v - x_u) = dist(u -> v) (LP duality for difference constraints).
+    Raises ValueError if P is empty (negative cycle)."""
+    lo, hi = np.asarray(lo, float), np.asarray(hi, float)
+    n = len(lo)
+    G = np.full((n + 1, n + 1), np.inf)
+    np.fill_diagonal(G, 0.0)
+    G[0, 1:] = hi            # R_i - R_0 <= hi_i
+    G[1:, 0] = -lo           # R_0 - R_i <= -lo_i
+    if C is not None:
+        C = np.asarray(C, float)
+        for i in range(n):
+            for j in range(n):
+                if i != j and np.isfinite(C[i, j]):
+                    G[j + 1, i + 1] = min(G[j + 1, i + 1], C[i, j])  # R_i - R_j <= C[i, j]
+    for k in range(n + 1):
+        G = np.minimum(G, G[:, [k]] + G[[k], :])
+    if (np.diag(G) < -1e-12).any():
+        raise ValueError("side information is inconsistent (empty polytope)")
+    return G[1:, 1:].T
+
+
+def dependent_pair_certified(Mi, Mj, w, dmax_ij, dmax_ji):
+    """i above j identified iff M_i - M_j > (1 - w) max_P (R_i - R_j); symmetric for j above i.
+    Returns +1 (i above j), -1 (j above i) or 0 (not identified)."""
+    if Mi - Mj > (1 - w) * dmax_ij + 1e-15:
+        return 1
+    if Mj - Mi > (1 - w) * dmax_ji + 1e-15:
+        return -1
+    return 0
+
+
+def dependent_order_identified(M, w, lo, hi, C, order):
+    """A weak ranking `order` (indices, best first) is in the identified set iff the constraint
+    graph of P plus the order edges (1 - w)(R_a - R_b) <= M_a - M_b for consecutive a above b has
+    no negative cycle."""
+    M = np.asarray(M, float)
+    n = len(M)
+    C2 = np.full((n, n), np.inf) if C is None else np.array(C, float, copy=True)
+    for a, b in zip(order[:-1], order[1:]):
+        C2[a, b] = min(C2[a, b], (M[a] - M[b]) / (1 - w))
+    try:
+        diff_constraint_max(lo, hi, C2)
+        return True
+    except ValueError:
+        return False
+
+
+def dependent_possible_winners(M, w, lo, hi, C=None):
+    """i is a possible honest leader iff M_j - M_i <= (1 - w) max_P (R_j - R_i) for every j:
+    a negative cycle through the star of order edges into i uses one of them, so the joint
+    condition reduces to pairs."""
+    D = diff_constraint_max(lo, hi, C)
+    M = np.asarray(M, float)
+    return [i for i in range(len(M))
+            if all(M[j] - M[i] <= (1 - w) * D[j, i] + 1e-15 for j in range(len(M)) if j != i)]
+
+
+# ------------------------------------------------ rank metrics (MRR, Hits@k) in link prediction
+# Query q has n_f[q] feasible wrong candidates and n_i[q] determined (impossible) ones after
+# filtering. A reported rank r (1..1+n_f+n_i) allows every honest rank h with
+# max(1, r - n_i) <= h <= min(r, 1 + n_f): removing candidates only lowers a rank. Ties are
+# ignored. The reader knows the counts, not the ranks.
+def hits_interval(n_f, n_i, hits, k):
+    """Exact identified set of the honest number of Hits@k given the reported number `hits`.
+
+    Returns (lo, hi) or None if no rank vector has that many reported hits. Queries with
+    n_i >= 1 can be honest hits whatever their reported status; queries with n_i = 0 have
+    honest = reported; queries whose candidate list is shorter than k always hit."""
+    n_f, n_i = np.asarray(n_f, int), np.asarray(n_i, int)
+    size = 1 + n_f + n_i
+    forced = size <= k                       # always a reported hit
+    a, z = n_i >= 1, n_i == 0
+    if not (forced.sum() <= hits <= len(n_i)):
+        return None
+    # lower end: honest hits >= reported hits, and a reported miss can stay an honest miss only
+    # if 1 + n_f > k (some feasible candidates can sit above the truth)
+    can_miss_honest = 1 + n_f > k
+    lo = hits + max(0, (len(n_i) - hits) - int((can_miss_honest & ~forced).sum()))
+    # upper end: honest hits on every query with n_i >= 1, reported hits spent on n_i = 0 first
+    fz = int((forced & z).sum())
+    fa = int((forced & a).sum())
+    z_hits = fz + min(int(z.sum()) - fz, hits - fz - fa)
+    hi = int(a.sum()) + z_hits
+    return lo, hi
+
+
+def mrr_witness(n_f, n_i, target):
+    """An explicit rank vector whose reported MRR is close to `target` and whose honest MRR is
+    as large as the construction allows: every query with n_i >= 1 is honestly ranked first.
+
+    Returns (r, h, reported, honest) with integer arrays r (reported) and h (honest), or None
+    if the target is below the smallest reported MRR of such a vector."""
+    n_f, n_i = np.asarray(n_f, int), np.asarray(n_i, int)
+    Q = len(n_i)
+    a = n_i >= 1
+    r = np.where(a, 1 + n_i, 1 + n_f).astype(np.int64)  # least reported mass
+    deficit = Q * target - (1.0 / r).sum()
+    if deficit < -1e-12:
+        return None
+    # spend the deficit on n_i = 0 queries first (honest = reported), then on the others
+    for q in list(np.flatnonzero(~a)) + list(np.flatnonzero(a)):
+        if deficit <= 0:
+            break
+        cur = 1.0 / r[q]
+        want = min(1.0, cur + deficit)
+        new_r = max(1, int(round(1.0 / want)))
+        if 1.0 / new_r > cur + deficit + 1e-15:      # never overshoot by rounding up
+            new_r += 1
+        deficit -= 1.0 / new_r - cur
+        r[q] = new_r
+    h = np.where(a, 1, r)
+    assert np.all(r >= 1) and np.all(r <= 1 + n_f + n_i)
+    assert np.all(h >= np.maximum(1, r - n_i)) and np.all(h <= np.minimum(r, 1 + n_f))
+    return r, h, float((1.0 / r).mean()), float((1.0 / h).mean())
+
+
 # ---------------------------------------------------------------- T3 minimal disclosure
 def quantised_disclosure_width(n_points, K, step):
     """T3. A_det ranges over n_points consecutive lattice values of spacing `step`. Any

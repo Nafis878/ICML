@@ -1,10 +1,20 @@
-# Final internal review — fourth revision
+# Final internal review — fourth revision, updated for revision 5
 
-These are internal, simulated reviews written adversarially against the rev. 4 manuscript
+These are internal, simulated reviews written adversarially against the manuscript
 (`paper/paper.tex`). They are not real ICML reviews. Scores use the ICML 1–10 scale and are
 our honest estimate. **We do not assign a 9.** Every number cited is in
-`raw_materials/experimental_log.md` (E1–E36); the audits are in `review/theorem_audit.md`,
+`raw_materials/experimental_log.md` (E1–E38); the audits are in `review/theorem_audit.md`,
 `review/feasibility_audit.md` and `review/literature_comparison.md`.
+
+## What revision 5 changed (2026-12-22)
+
+| Risk named in rev. 4 | What was done | Status |
+|---|---|---|
+| Effects large only on forecasting hubs | **WN18RR link prediction (E37).** Rule: a candidate whose WordNet part-of-speech pair is never linked by the relation's pointer type in all 377,592 WordNet 3.0 pointers. 0 of 93,003 triples break it; Category I; ρ = 0.235. Six released LibKGE models (22 of 24 published values reproduced; 2 are one query off). Published MRR / Hits@k identify **no** pair (every published value is consistent with an honest value of 1; new Prop. A.6, brute-force tested). With predictions: the MRR order is unchanged, no MRR/MR/AUC reversal, one non-significant Hits@10 reversal, 4 Holm-significance changes; 37–42% of every MRR gap to TransE disappears (TransE MRR 0.228 → 0.323, Hits@1 0.053 → 0.189, mostly through the query's own entity ranked as top wrong candidate). | Done. **A mainstream benchmark with large exact support, but the ranking of the released models survives.** Type constraints in KG evaluation are prior work (Krompaß 2015; Hubert 2023), cited. |
+| Theory elementary; (A3) unquantified | **Thm 4.4 / A.11, dependent remainders.** Side information as a polytope: product certificates stay valid; pair identification is an LP, a shortest path under difference constraints; ranking consistency is a negative-cycle check; leaders stay pairwise, rankings do not (4-model separation). Practical instance: pairwise disagreement disclosure D_ij; on WN18RR it certifies 8/15 AUC pairs vs 5 for three bits per model and 11 for four. 5 tests against LP / brute force. | Done. A real structural result (pairwise certificates are sufficient *only* under A3), still elementary in technique. |
+| Density | Abstract shortened (one number per finding); FluSight skill section removed from the main text (details stay in the appendix); controlled study compressed to one paragraph; classification paragraphs compressed. Main text still ends on page 8. | Partly done: the main text is still dense. |
+| Tests | `code/test_supportaudit.py` and the rest: 47 pass (dependent-remainder and rank-metric tests added). | Done. |
+| Second mainstream benchmark | MovieLens rule check written (E38) but **not run**: the dataset host's TLS chain is untrusted on this machine and the check was not bypassed. A Colab stage exists. | Open. Nothing about MovieLens is in the paper. |
 
 ## What revision 4 changed, against the master prompt
 
@@ -52,8 +62,10 @@ contaminated by a block of units of known size but unknown content.
   Thm 3 is a pigeonhole argument.
 - Thm 3 is proved for AUC with determined negatives only; the general-kernel version is stated
   only implicitly.
-- (A3), that remainders are unrelated across models, fails for ensembles that share members.
-  The paper notes this but does not quantify it.
+- ~~(A3) violations are not analysed~~ (rev. 5: Thm 4.4 characterises identification under
+  polyhedral side information and shows pairwise certificates stop being sufficient for
+  rankings). The technique is LP duality and shortest paths, so the "elementary" objection
+  weakens but does not disappear.
 - Prop 5 is asymptotic. Its uniformity over |Δ| ≤ ρB is assumed, not shown for the week-block
   bootstrap.
 - Joint disclosures across models (rather than per model) are not analysed; they could be cheaper.
@@ -92,9 +104,12 @@ contaminated by a block of units of known size but unknown content.
   exists, not how often it occurs.
 
 **Requested.**
-- A benchmark family outside forecasting with large ρ (e.g. structured prediction with
-  infeasible labels, or LLM multiple-choice with impossible options).
+- ~~A benchmark family outside forecasting with large ρ~~ (rev. 5: WN18RR, ρ = 0.235, Category I).
+  It shows that published rank metrics there identify nothing, but with the released models the
+  ranking survives; the change is in gaps (TransE) and significance (4 comparisons). A reviewer
+  can fairly say the headline consequence is "nothing reorders".
 - ~~A full FSN vintage audit~~ (done in rev. 4, E32).
+- New in rev. 5: WN18RR uses six 2020 checkpoints; current KG models are not tested.
 
 **Score: 6 (weak accept).** **Confidence: 4.**
 
@@ -108,7 +123,9 @@ contaminated by a block of units of known size but unknown content.
 
 **Weaknesses.**
 - The practical significance is concentrated in categorical forecasting hubs. For mainstream ML
-  classification the paper's own evidence says the issue rarely changes decisions.
+  classification the paper's own evidence says the issue rarely changes decisions. Rev. 5 adds
+  a mainstream benchmark (WN18RR) where a quarter of candidates are impossible and published MRR
+  identifies no order, which helps; but its released ranking does not change.
 - A reader may see the contribution as an application of partial identification to a narrow
   setting.
 
@@ -123,11 +140,13 @@ contaminated by a block of units of known size but unknown content.
   not likely to be strong; it would depend on the reviewer pool's weight on rigour versus breadth.
 - **Not a 9.** A 9 would need at least two of the following:
   - (a) a non-forecasting ML benchmark family where determined support is large and changes
-    conclusions;
+    conclusions. Rev. 5: WN18RR has the large support, and it changes what the published numbers
+    can establish (nothing) and the size of gaps, but not the ranking. **Partly met.**
   - (b) a deeper theoretical result, e.g. optimal joint disclosure, or identification under
-    dependent remainders (A3 relaxed);
+    dependent remainders (A3 relaxed). Rev. 5: dependent remainders done (Thm 4.4); optimal joint
+    disclosure not done. **Partly met.**
   - (c) adoption of the disclosure by a hub. (The complete Category II audit of the second hub,
-    listed here before, is now done: E32.)
+    listed here before, is now done: E32.) **Not met.**
 
 ## Rejection risks
 
@@ -135,7 +154,11 @@ contaminated by a block of units of known size but unknown content.
 2. "Effects are small outside forecasting." (Reviewer 2/3 type)
 3. Real-time revisions matter on the second hub: 61 real-time flags are wrong and the
    significant-reversal count falls from 230 to 173. Reported, but a reviewer may weigh it.
-4. Page pressure: the main text compresses five theorems; proofs are in the appendix.
+4. Page pressure: the main text now compresses six theorem-level results and five experiment
+   sections in eight pages; proofs are in the appendix.
+5. (rev. 5) "Type constraints in KG evaluation are known" (Krompaß 2015, Hubert 2023). The paper
+   cites them; its additions are the exactness audit against the source database and the
+   identification statements, which a reviewer may still judge incremental.
 
 ## Unresolved gaps (honest list)
 
@@ -146,14 +169,21 @@ contaminated by a block of units of known size but unknown content.
 - Neural coverage is limited: two small deep tabular families (E35, CPU) and one LLM leaderboard
   from published scores only (E36; no per-event LLM predictions are public, so no honest scores
   or reversals can be computed there). No image benchmark; no budget for APIs.
-- (A3) violations (shared ensemble members) are not quantified.
+- (A3) violations: characterised (Thm 4.4), but measured only through one disclosure (pairwise
+  disagreement on WN18RR); no benchmark publishes such rates today.
+- MovieLens (E38) not run (TLS trust failure on this machine; not bypassed).
+- WN18RR: released 2020 models only; one knowledge graph.
 
 ## Internal scores
 
-| | rev. 3 | rev. 4 |
-|---|---|---|
-| Theory (novelty × correctness) | 5 | 6 |
-| Empirical rigour | 6 | 7 |
-| Significance | 5 | 5–6 |
-| Clarity | 6 | 6–7 |
-| **Overall (ICML scale)** | **6** | **6–6.5** |
+| | rev. 3 | rev. 4 | rev. 5 |
+|---|---|---|---|
+| Theory (novelty × correctness) | 5 | 6 | 6–6.5 |
+| Empirical rigour | 6 | 7 | 7 |
+| Significance | 5 | 5–6 | 6 |
+| Clarity | 6 | 6–7 | 6 |
+| **Overall (ICML scale)** | **6** | **6–6.5** | **6.5** |
+
+Rev. 5 moves the overall estimate to the upper end of the rev. 4 range, not beyond it: the new
+benchmark is mainstream and its support is large and exact, but its released ranking does not
+change, and clarity is if anything slightly worse because the main text carries more material.

@@ -118,6 +118,22 @@ $pr = Join-Path $R "prophet"
 Invoke-Py (Join-Path $C "prophet_settled_audit.py") --csv $pcsv --cache (Join-Path $Data "kalshi_cache") --out $pr
 Invoke-Py (Join-Path $C "prophet_certify.py") --units (Join-Path $pr "exp_Q_prophet_units.csv") --table (Join-Path $pr "prophet_table6_published.csv") --out $pr
 
+# ---------------------------------------------------------------- 5c. knowledge graph (E37)
+# WN18RR + WordNet 3.0 database + the six released LibKGE checkpoints (Ruffinelli et al. 2020), ~1 GB.
+# Checkpoints are read by a restricted loader (code/kg_legacy_load.py); no pickle code runs.
+$kg = Join-Path $Data "kg"; $kgr = Join-Path $kg "raw"; New-Item -ItemType Directory -Force $kgr | Out-Null
+$m1 = "https://web.informatik.uni-mannheim.de/pi1/iclr2020-models"; $m2 = "https://web.informatik.uni-mannheim.de/pi1/libkge-models"
+$kgfiles = @{ "wnrr.tar.gz" = "https://www.uni-mannheim.de/media/Einrichtungen/dws/pi1/kge_datasets/wnrr.tar.gz";
+  "WNdb-3.0.tar.gz" = "https://wordnetcode.princeton.edu/3.0/WNdb-3.0.tar.gz";
+  "wnrr-rescal.pt" = "$m1/wnrr-rescal.pt"; "wnrr-transe.pt" = "$m1/wnrr-transe.pt"; "wnrr-distmult.pt" = "$m1/wnrr-distmult.pt";
+  "wnrr-complex.pt" = "$m1/wnrr-complex.pt"; "wnrr-conve.pt" = "$m1/wnrr-conve.pt"; "wnrr-rotate.pt" = "$m2/wnrr-rotate.pt" }
+foreach ($k in $kgfiles.Keys) { $p = Join-Path $kgr $k; if (-not $SkipDownloads -and -not (Test-Path $p)) { & curl.exe -sS -L --retry 3 -o $p $kgfiles[$k] } }
+foreach ($pair in @(@("wnrr.tar.gz", "wnrr"), @("WNdb-3.0.tar.gz", "wndb"))) { $dst = Join-Path $kg $pair[1]; if (-not (Test-Path $dst)) { New-Item -ItemType Directory -Force $dst | Out-Null; tar -xzf (Join-Path $kgr $pair[0]) -C $dst } }
+Invoke-Py (Join-Path $C "kg_pos_study.py") --data $kg --out (Join-Path $R "kg")
+# MovieLens (E38, exactness check of the release-year rule only); needs ml-1m.zip / ml-20m.zip in $Data\movielens
+# (GroupLens' TLS chain does not verify on some Windows trust stores: use colab/run_colab.py movielens)
+$ml = Join-Path $Data "movielens"; if (Test-Path (Join-Path $ml "ml-20m.zip")) { Invoke-Py (Join-Path $C "movielens_rule_check.py") --data $ml --out (Join-Path $R "movielens") }
+
 # ---------------------------------------------------------------- 6. figures
 Invoke-Py (Join-Path $C "make_figures_v2.py") $R (Join-Path $PSScriptRoot "paper\figs")
 Write-Host "done"

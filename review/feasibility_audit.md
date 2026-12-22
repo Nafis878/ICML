@@ -272,3 +272,39 @@ five seeds; ε95 is the Clopper–Pearson upper bound.
 
 No learned rule is presented as exact. Statements about learned rules carry the probabilistic
 guarantee of Theorem 4(iv) at the ε95 bound.
+
+## WN18RR link prediction (knowledge graph; E37)
+
+- **Label.** For a query (h, r, ?) or (?, r, t), a candidate entity is the answer iff the triple
+  is in WN18RR (filtered setting: other known answers are removed, as in LibKGE).
+- **Rule.** Each of the 11 relations is one WordNet 3.0 pointer type: the forward pointer that
+  realises its triples (`^ + %p @ @i %m -r -u & ;c $`). The allowed (head POS, tail POS) pairs
+  are read from *every* pointer of that type in the WordNet 3.0 database (`WNdb-3.0`), not from
+  WN18RR. A candidate is determined (cannot be the answer) iff no POS of the anchor and no POS of
+  the candidate form an allowed pair.
+- **Entity POS.** WN18RR ids are bare synset offsets. 40,711 offsets start a synset in exactly one
+  POS file. 232 start one in two files, and some WN18RR ids merge two synsets (e.g. 01626600 is
+  a noun hypernym target in some triples and the verb "cobble_up" in others). The rule treats
+  such an id conservatively as every POS its offset could be.
+- **Validation.**
+  - 0 of 93,003 triples (train, valid, test) break the rule.
+  - Pointer coverage is 100% for 10 relations and 31,862/31,867 for derivationally related
+    form, which allows nearly every POS pair.
+  - No test answer is ever a determined candidate; the script stops if one is.
+  - A rule learned from the training triples alone (Category III check) differs only for
+    `_similar_to`, whose training triples all involve merged ids.
+- **Timing.** The schema (WordNet 3.0, 2006) predates the benchmark and every model.
+  **Category I.**
+- **Share.** ρ = 0.235 of all (query, candidate) pairs, pooled over the 6,268 test queries.
+- **Guarantee.** Exact. Every statement about determined candidates holds with certainty.
+- **Limitations.**
+  - POS is the only rule used. A "the anchor is never the answer" rule would *not* be exact:
+    WordNet 3.0 has 19 self-pointers among 377,592 (all derivationally related form), and WN18RR
+    holds 9 self-loop triples.
+  - Six released models only (LibKGE, 2020), not the current state of the art. Their published
+    values are reproduced for 22 of 24 (MRR, Hits@1/3/10); DistMult and RotatE Hits@1 are one
+    query of 6,268 above a rounding boundary.
+- **What the published numbers identify.** MRR and Hits@k are not kernel means. 97.2% of test
+  queries have at least one determined candidate, so every published MRR or Hits@k is
+  consistent with an honest value of 1 (paper Prop. A.6): published rank metrics order none of
+  the 15 pairs. Pooled AUC (mean rank) certifies none at ρ = 0.235.

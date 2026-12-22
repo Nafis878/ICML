@@ -1,0 +1,151 @@
+disclosure,i,j,d_rep,certified,certified_and_wrong,rho
+published scores (box),rescal,transe,-0.08083752315417048,False,False,0.23540067717494445
+published scores (box),rescal,distmult,-0.02273545410552813,False,False,0.23540067717494445
+published scores (box),rescal,complex,-0.0294811774009216,False,False,0.23540067717494445
+published scores (box),rescal,conve,-0.015168532033194126,False,False,0.23540067717494445
+published scores (box),rescal,rotate,-0.06515987614102436,False,False,0.23540067717494445
+published scores (box),transe,distmult,0.058102069048642346,False,False,0.23540067717494445
+published scores (box),transe,complex,0.05135634575324888,False,False,0.23540067717494445
+published scores (box),transe,conve,0.06566899112097635,False,False,0.23540067717494445
+published scores (box),transe,rotate,0.015677647013146112,False,False,0.23540067717494445
+published scores (box),distmult,complex,-0.006745723295393469,False,False,0.23540067717494445
+published scores (box),distmult,conve,0.007566922072334004,False,False,0.23540067717494445
+published scores (box),distmult,rotate,-0.042424422035496234,False,False,0.23540067717494445
+published scores (box),complex,conve,0.014312645367727472,False,False,0.23540067717494445
+published scores (box),complex,rotate,-0.035678698740102766,False,False,0.23540067717494445
+published scores (box),conve,rotate,-0.04999134410783024,False,False,0.23540067717494445
+pairwise disagreement,rescal,transe,-0.08083752315417048,True,False,0.23540067717494445
+pairwise disagreement,rescal,distmult,-0.02273545410552813,False,False,0.23540067717494445
+pairwise disagreement,rescal,complex,-0.0294811774009216,False,False,0.23540067717494445
+pairwise disagreement,rescal,conve,-0.015168532033194126,False,False,0.23540067717494445
+pairwise disagreement,rescal,rotate,-0.06515987614102436,True,False,0.23540067717494445
+pairwise disagreement,transe,distmult,0.058102069048642346,True,False,0.23540067717494445
+pairwise disagreement,transe,complex,0.05135634575324888,True,False,0.23540067717494445
+pairwise disagreement,transe,conve,0.06566899112097635,True,False,0.23540067717494445
+pairwise disagreement,transe,rotate,0.015677647013146112,False,False,0.23540067717494445
+pairwise disagreement,distmult,complex,-0.006745723295393469,False,False,0.23540067717494445
+pairwise disagreement,distmult,conve,0.007566922072334004,False,False,0.23540067717494445
+pairwise disagreement,distmult,rotate,-0.042424422035496234,True,False,0.23540067717494445
+pairwise disagreement,complex,conve,0.014312645367727472,False,False,0.23540067717494445
+pairwise disagreement,complex,rotate,-0.035678698740102766,True,False,0.23540067717494445
+pairwise disagreement,conve,rotate,-0.04999134410783024,True,False,0.23540067717494445
+K=2 levels,rescal,transe,-0.08083752315417048,False,False,0.23540067717494445
+K=2 levels,rescal,distmult,-0.02273545410552813,False,False,0.23540067717494445
+K=2 levels,rescal,complex,-0.0294811774009216,False,False,0.23540067717494445
+K=2 levels,rescal,conve,-0.015168532033194126,False,False,0.23540067717494445
+K=2 levels,rescal,rotate,-0.06515987614102436,False,False,0.23540067717494445
+K=2 levels,transe,distmult,0.058102069048642346,False,False,0.23540067717494445
+K=2 levels,transe,complex,0.05135634575324888,False,False,0.23540067717494445
+K=2 levels,transe,conve,0.06566899112097635,False,False,0.23540067717494445
+K=2 levels,transe,rotate,0.015677647013146112,False,False,0.23540067717494445
+K=2 levels,distmult,complex,-0.006745723295393469,False,False,0.23540067717494445
+K=2 levels,distmult,conve,0.007566922072334004,False,False,0.23540067717494445
+K=2 levels,distmult,rotate,-0.042424422035496234,False,False,0.23540067717494445
+K=2 levels,complex,conve,0.014312645367727472,False,False,0.23540067717494445
+K=2 levels,complex,rotate,-0.035678698740102766,False,False,0.23540067717494445
+K=2 levels,conve,rotate,-0.04999134410783024,False,False,0.23540067717494445
+K=2 levels + pairwise,rescal,transe,-0.08083752315417048,True,False,0.23540067717494445
+K=2 levels + pairwise,rescal,distmult,-0.02273545410552813,False,False,0.23540067717494445
+K=2 levels + pairwise,rescal,complex,-0.0294811774009216,False,False,0.23540067717494445
+K=2 levels + pairwise,rescal,conve,-0.015168532033194126,False,False,0.23540067717494445
+K=2 levels + pairwise,rescal,rotate,-0.06515987614102436,True,False,0.23540067717494445
+K=2 levels + pairwise,transe,distmult,0.058102069048642346,True,False,0.23540067717494445
+K=2 levels + pairwise,transe,complex,0.05135634575324888,True,False,0.23540067717494445
+K=2 levels + pairwise,transe,conve,0.06566899112097635,True,False,0.23540067717494445
+K=2 levels + pairwise,transe,rotate,0.015677647013146112,False,False,0.23540067717494445
+K=2 levels + pairwise,distmult,complex,-0.006745723295393469,False,False,0.23540067717494445
+K=2 levels + pairwise,distmult,conve,0.007566922072334004,False,False,0.23540067717494445
+K=2 levels + pairwise,distmult,rotate,-0.042424422035496234,True,False,0.23540067717494445
+K=2 levels + pairwise,complex,conve,0.014312645367727472,False,False,0.23540067717494445
+K=2 levels + pairwise,complex,rotate,-0.035678698740102766,True,False,0.23540067717494445
+K=2 levels + pairwise,conve,rotate,-0.04999134410783024,True,False,0.23540067717494445
+K=4 levels,rescal,transe,-0.08083752315417048,True,False,0.23540067717494445
+K=4 levels,rescal,distmult,-0.02273545410552813,False,False,0.23540067717494445
+K=4 levels,rescal,complex,-0.0294811774009216,False,False,0.23540067717494445
+K=4 levels,rescal,conve,-0.015168532033194126,False,False,0.23540067717494445
+K=4 levels,rescal,rotate,-0.06515987614102436,True,False,0.23540067717494445
+K=4 levels,transe,distmult,0.058102069048642346,False,False,0.23540067717494445
+K=4 levels,transe,complex,0.05135634575324888,False,False,0.23540067717494445
+K=4 levels,transe,conve,0.06566899112097635,True,False,0.23540067717494445
+K=4 levels,transe,rotate,0.015677647013146112,False,False,0.23540067717494445
+K=4 levels,distmult,complex,-0.006745723295393469,False,False,0.23540067717494445
+K=4 levels,distmult,conve,0.007566922072334004,False,False,0.23540067717494445
+K=4 levels,distmult,rotate,-0.042424422035496234,False,False,0.23540067717494445
+K=4 levels,complex,conve,0.014312645367727472,False,False,0.23540067717494445
+K=4 levels,complex,rotate,-0.035678698740102766,False,False,0.23540067717494445
+K=4 levels,conve,rotate,-0.04999134410783024,False,False,0.23540067717494445
+K=4 levels + pairwise,rescal,transe,-0.08083752315417048,True,False,0.23540067717494445
+K=4 levels + pairwise,rescal,distmult,-0.02273545410552813,False,False,0.23540067717494445
+K=4 levels + pairwise,rescal,complex,-0.0294811774009216,False,False,0.23540067717494445
+K=4 levels + pairwise,rescal,conve,-0.015168532033194126,False,False,0.23540067717494445
+K=4 levels + pairwise,rescal,rotate,-0.06515987614102436,True,False,0.23540067717494445
+K=4 levels + pairwise,transe,distmult,0.058102069048642346,True,False,0.23540067717494445
+K=4 levels + pairwise,transe,complex,0.05135634575324888,True,False,0.23540067717494445
+K=4 levels + pairwise,transe,conve,0.06566899112097635,True,False,0.23540067717494445
+K=4 levels + pairwise,transe,rotate,0.015677647013146112,False,False,0.23540067717494445
+K=4 levels + pairwise,distmult,complex,-0.006745723295393469,False,False,0.23540067717494445
+K=4 levels + pairwise,distmult,conve,0.007566922072334004,False,False,0.23540067717494445
+K=4 levels + pairwise,distmult,rotate,-0.042424422035496234,True,False,0.23540067717494445
+K=4 levels + pairwise,complex,conve,0.014312645367727472,False,False,0.23540067717494445
+K=4 levels + pairwise,complex,rotate,-0.035678698740102766,True,False,0.23540067717494445
+K=4 levels + pairwise,conve,rotate,-0.04999134410783024,True,False,0.23540067717494445
+K=8 levels,rescal,transe,-0.08083752315417048,True,False,0.23540067717494445
+K=8 levels,rescal,distmult,-0.02273545410552813,False,False,0.23540067717494445
+K=8 levels,rescal,complex,-0.0294811774009216,False,False,0.23540067717494445
+K=8 levels,rescal,conve,-0.015168532033194126,False,False,0.23540067717494445
+K=8 levels,rescal,rotate,-0.06515987614102436,True,False,0.23540067717494445
+K=8 levels,transe,distmult,0.058102069048642346,False,False,0.23540067717494445
+K=8 levels,transe,complex,0.05135634575324888,True,False,0.23540067717494445
+K=8 levels,transe,conve,0.06566899112097635,True,False,0.23540067717494445
+K=8 levels,transe,rotate,0.015677647013146112,False,False,0.23540067717494445
+K=8 levels,distmult,complex,-0.006745723295393469,False,False,0.23540067717494445
+K=8 levels,distmult,conve,0.007566922072334004,False,False,0.23540067717494445
+K=8 levels,distmult,rotate,-0.042424422035496234,False,False,0.23540067717494445
+K=8 levels,complex,conve,0.014312645367727472,False,False,0.23540067717494445
+K=8 levels,complex,rotate,-0.035678698740102766,True,False,0.23540067717494445
+K=8 levels,conve,rotate,-0.04999134410783024,False,False,0.23540067717494445
+K=8 levels + pairwise,rescal,transe,-0.08083752315417048,True,False,0.23540067717494445
+K=8 levels + pairwise,rescal,distmult,-0.02273545410552813,False,False,0.23540067717494445
+K=8 levels + pairwise,rescal,complex,-0.0294811774009216,False,False,0.23540067717494445
+K=8 levels + pairwise,rescal,conve,-0.015168532033194126,False,False,0.23540067717494445
+K=8 levels + pairwise,rescal,rotate,-0.06515987614102436,True,False,0.23540067717494445
+K=8 levels + pairwise,transe,distmult,0.058102069048642346,True,False,0.23540067717494445
+K=8 levels + pairwise,transe,complex,0.05135634575324888,True,False,0.23540067717494445
+K=8 levels + pairwise,transe,conve,0.06566899112097635,True,False,0.23540067717494445
+K=8 levels + pairwise,transe,rotate,0.015677647013146112,False,False,0.23540067717494445
+K=8 levels + pairwise,distmult,complex,-0.006745723295393469,False,False,0.23540067717494445
+K=8 levels + pairwise,distmult,conve,0.007566922072334004,False,False,0.23540067717494445
+K=8 levels + pairwise,distmult,rotate,-0.042424422035496234,True,False,0.23540067717494445
+K=8 levels + pairwise,complex,conve,0.014312645367727472,False,False,0.23540067717494445
+K=8 levels + pairwise,complex,rotate,-0.035678698740102766,True,False,0.23540067717494445
+K=8 levels + pairwise,conve,rotate,-0.04999134410783024,True,False,0.23540067717494445
+K=16 levels,rescal,transe,-0.08083752315417048,True,False,0.23540067717494445
+K=16 levels,rescal,distmult,-0.02273545410552813,True,False,0.23540067717494445
+K=16 levels,rescal,complex,-0.0294811774009216,True,False,0.23540067717494445
+K=16 levels,rescal,conve,-0.015168532033194126,True,False,0.23540067717494445
+K=16 levels,rescal,rotate,-0.06515987614102436,True,False,0.23540067717494445
+K=16 levels,transe,distmult,0.058102069048642346,True,False,0.23540067717494445
+K=16 levels,transe,complex,0.05135634575324888,True,False,0.23540067717494445
+K=16 levels,transe,conve,0.06566899112097635,True,False,0.23540067717494445
+K=16 levels,transe,rotate,0.015677647013146112,False,False,0.23540067717494445
+K=16 levels,distmult,complex,-0.006745723295393469,False,False,0.23540067717494445
+K=16 levels,distmult,conve,0.007566922072334004,False,False,0.23540067717494445
+K=16 levels,distmult,rotate,-0.042424422035496234,True,False,0.23540067717494445
+K=16 levels,complex,conve,0.014312645367727472,False,False,0.23540067717494445
+K=16 levels,complex,rotate,-0.035678698740102766,True,False,0.23540067717494445
+K=16 levels,conve,rotate,-0.04999134410783024,True,False,0.23540067717494445
+K=16 levels + pairwise,rescal,transe,-0.08083752315417048,True,False,0.23540067717494445
+K=16 levels + pairwise,rescal,distmult,-0.02273545410552813,True,False,0.23540067717494445
+K=16 levels + pairwise,rescal,complex,-0.0294811774009216,True,False,0.23540067717494445
+K=16 levels + pairwise,rescal,conve,-0.015168532033194126,True,False,0.23540067717494445
+K=16 levels + pairwise,rescal,rotate,-0.06515987614102436,True,False,0.23540067717494445
+K=16 levels + pairwise,transe,distmult,0.058102069048642346,True,False,0.23540067717494445
+K=16 levels + pairwise,transe,complex,0.05135634575324888,True,False,0.23540067717494445
+K=16 levels + pairwise,transe,conve,0.06566899112097635,True,False,0.23540067717494445
+K=16 levels + pairwise,transe,rotate,0.015677647013146112,False,False,0.23540067717494445
+K=16 levels + pairwise,distmult,complex,-0.006745723295393469,False,False,0.23540067717494445
+K=16 levels + pairwise,distmult,conve,0.007566922072334004,False,False,0.23540067717494445
+K=16 levels + pairwise,distmult,rotate,-0.042424422035496234,True,False,0.23540067717494445
+K=16 levels + pairwise,complex,conve,0.014312645367727472,False,False,0.23540067717494445
+K=16 levels + pairwise,complex,rotate,-0.035678698740102766,True,False,0.23540067717494445
+K=16 levels + pairwise,conve,rotate,-0.04999134410783024,True,False,0.23540067717494445

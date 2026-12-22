@@ -18,6 +18,8 @@ Stages, in run_all.ps1 order:
   classification  E29, six sklearn/GBM families, resumable (CPU, slow on Colab's 2 cores)
   deep            E35, eight families incl. TabResNet and FT-Transformer, resumable (GPU)
   prophet         E36, Prophet Arena settled-market audit and certificates (network)
+  kg              E37, WN18RR with POS-impossible candidates, six released models (~1 GB, CPU)
+  movielens       E38, exactness check of the release-year rule (no models)
   summaries       ranking stability, disclosure bits, population tests (CPU)
   figures         paper figures into RESULTS/figs
   all             every stage above, in order
@@ -39,7 +41,7 @@ ROOT = os.path.dirname(HERE)
 CODE = os.path.join(ROOT, "code")
 PROTO = os.path.join(ROOT, "protocol")
 STAGES = ["tests", "download", "flusight", "grid", "fsn", "timing", "classification", "deep",
-          "prophet", "summaries", "figures"]
+          "prophet", "kg", "movielens", "summaries", "figures"]
 
 UCI = {
     "x": "https://archive.ics.uci.edu/static/public/296/diabetes+130-us+hospitals+for+years+1999-2008.zip",
@@ -244,6 +246,41 @@ def stage_prophet(c):
        "--cache", c.d("kalshi_cache"), "--out", out)
     py("prophet_certify.py", "--units", os.path.join(out, "exp_Q_prophet_units.csv"),
        "--table", os.path.join(out, "prophet_table6_published.csv"), "--out", out)
+
+
+KG_BASE = "https://web.informatik.uni-mannheim.de/pi1/"
+KG_FILES = {
+    "wnrr.tar.gz": "https://www.uni-mannheim.de/media/Einrichtungen/dws/pi1/kge_datasets/wnrr.tar.gz",
+    "WNdb-3.0.tar.gz": "https://wordnetcode.princeton.edu/3.0/WNdb-3.0.tar.gz",
+    "wnrr-rescal.pt": KG_BASE + "iclr2020-models/wnrr-rescal.pt",
+    "wnrr-transe.pt": KG_BASE + "iclr2020-models/wnrr-transe.pt",
+    "wnrr-distmult.pt": KG_BASE + "iclr2020-models/wnrr-distmult.pt",
+    "wnrr-complex.pt": KG_BASE + "iclr2020-models/wnrr-complex.pt",
+    "wnrr-conve.pt": KG_BASE + "iclr2020-models/wnrr-conve.pt",
+    "wnrr-rotate.pt": KG_BASE + "libkge-models/wnrr-rotate.pt",
+}
+
+
+def stage_kg(c):
+    """E37: WN18RR with WordNet POS-determined candidates (released LibKGE checkpoints, ~1 GB)."""
+    import tarfile
+    kg = c.d("kg")
+    for name, url in KG_FILES.items():
+        fetch(url, os.path.join(kg, "raw", name))
+    for arc, dest in (("wnrr.tar.gz", "wnrr"), ("WNdb-3.0.tar.gz", "wndb")):
+        if not os.path.exists(os.path.join(kg, dest)):
+            with tarfile.open(os.path.join(kg, "raw", arc)) as t:
+                t.extractall(os.path.join(kg, dest), filter="data")
+    py("kg_pos_study.py", "--data", kg, "--out", os.path.join(c.R, "kg"))
+
+
+def stage_movielens(c):
+    """E38 exactness check only (release year vs rating time). GroupLens' certificate chain may
+    not verify on old Windows trust stores; Colab's is current."""
+    ml = c.d("movielens")
+    for z in ("ml-1m.zip", "ml-20m.zip"):
+        fetch(f"https://files.grouplens.org/datasets/movielens/{z}", os.path.join(ml, z))
+    py("movielens_rule_check.py", "--data", ml, "--out", os.path.join(c.R, "movielens"))
 
 
 def stage_summaries(c):

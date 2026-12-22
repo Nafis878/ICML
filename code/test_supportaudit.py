@@ -499,3 +499,207 @@ def test_P5_population_test_size_at_the_boundary():
         p = certify.population_test(x.mean(), x.std(ddof=1) / np.sqrt(n), rho, B)
         rej += p <= alpha
     assert rej / reps <= alpha / 2 + 3 * np.sqrt(alpha / 2 * (1 - alpha / 2) / reps)
+
+
+# ------------------------------------------- Theorem 4.4: dependent determined blocks
+def _lp_max_diff(lo, hi, C, i, j):
+    """max (R_i - R_j) over the difference-constraint polytope, by linear programming."""
+    from scipy.optimize import linprog
+    n = len(lo)
+    A, b = [], []
+    for a in range(n):
+        for c in range(n):
+            if a != c and np.isfinite(C[a, c]):
+                row = np.zeros(n)
+                row[a], row[c] = 1, -1
+                A.append(row)
+                b.append(C[a, c])
+    obj = np.zeros(n)
+    obj[i], obj[j] = -1, 1
+    res = linprog(obj, A_ub=np.array(A) if A else None, b_ub=np.array(b) if b else None,
+                  bounds=list(zip(lo, hi)), method="highs")
+    return None if res.status == 2 else -res.fun
+
+
+def _lp_feasible(lo, hi, C):
+    from scipy.optimize import linprog
+    n = len(lo)
+    A, b = [], []
+    for a in range(n):
+        for c in range(n):
+            if a != c and np.isfinite(C[a, c]):
+                row = np.zeros(n)
+                row[a], row[c] = 1, -1
+                A.append(row)
+                b.append(C[a, c])
+    res = linprog(np.zeros(n), A_ub=np.array(A) if A else None, b_ub=np.array(b) if b else None,
+                  bounds=list(zip(lo, hi)), method="highs")
+    return res.status == 0
+
+
+def _random_side_info(n, density=0.5):
+    lo = R.uniform(0, 0.3, n)
+    hi = lo + R.uniform(0.2, 0.7, n)
+    C = np.full((n, n), np.inf)
+    for a in range(n):
+        for c in range(n):
+            if a != c and R.random() < density:
+                C[a, c] = R.uniform(0.0, 0.4)
+    return lo, hi, C
+
+
+def test_T44_shortest_paths_equal_lp():
+    checked = 0
+    for _ in range(150):
+        n = int(R.integers(2, 6))
+        lo, hi, C = _random_side_info(n)
+        if not _lp_feasible(lo, hi, C):
+            try:
+                certify.diff_constraint_max(lo, hi, C)
+                raise AssertionError("negative cycle missed")
+            except ValueError:
+                continue
+        D = certify.diff_constraint_max(lo, hi, C)
+        for i in range(n):
+            for j in range(n):
+                if i != j:
+                    assert abs(D[i, j] - _lp_max_diff(lo, hi, C, i, j)) < 1e-7
+                    checked += 1
+    assert checked > 200
+
+
+def test_T44_box_reduces_to_theorem_4_1():
+    # with A3 (box only) the dependent machinery returns the interval-order results
+    for _ in range(100):
+        n = int(R.integers(2, 6))
+        M = R.uniform(0.4, 0.9, n)
+        w = R.uniform(0.5, 0.95)
+        lo, hi = np.zeros(n), np.ones(n)
+        D = certify.diff_constraint_max(lo, hi, None)
+        names = {k: M[k] for k in range(n)}
+        _, L, U = certify._bounds(names, w)
+        for i in range(n):
+            for j in range(n):
+                if i != j:
+                    dep = certify.dependent_pair_certified(M[i], M[j], w, D[i, j], D[j, i]) == 1
+                    assert dep == (L[i] > U[j])
+        for order in itertools.permutations(range(n)):
+            assert certify.dependent_order_identified(M, w, lo, hi, None, list(order)) == \
+                certify.order_realisable(L, U, list(order))
+        assert sorted(certify.dependent_possible_winners(M, w, lo, hi)) == \
+            sorted(certify.possible_winners(names, w))
+
+
+def test_T44_orders_and_winners_match_brute_force_lp():
+    for _ in range(60):
+        n = 4
+        lo, hi, C = _random_side_info(n, density=0.4)
+        if not _lp_feasible(lo, hi, C):
+            continue
+        M = R.uniform(0.4, 0.9, n)
+        w = R.uniform(0.4, 0.9)
+        for order in itertools.permutations(range(n)):
+            C2 = C.copy()
+            for a, b in zip(order[:-1], order[1:]):
+                C2[a, b] = min(C2[a, b], (M[a] - M[b]) / (1 - w))
+            assert certify.dependent_order_identified(M, w, lo, hi, C, list(order)) == \
+                _lp_feasible(lo, hi, C2)
+        winners = certify.dependent_possible_winners(M, w, lo, hi, C)
+        for i in range(n):
+            C2 = C.copy()
+            for j in range(n):
+                if j != i:
+                    C2[i, j] = min(C2[i, j], (M[i] - M[j]) / (1 - w))
+            assert (i in winners) == _lp_feasible(lo, hi, C2)
+
+
+def test_T44_pairwise_certificates_are_not_sufficient():
+    # four models, rho = 1 - w = 0.5, box [0, 1], |R1 - R4| <= 0.1 and |R2 - R3| <= 0.1
+    w = 0.5
+    M = np.array([0.60, 0.54, 0.66, 0.60])
+    lo, hi = np.zeros(4), np.ones(4)
+    C = np.full((4, 4), np.inf)
+    for a, b in ((0, 3), (1, 2)):
+        C[a, b] = C[b, a] = 0.1
+    D = certify.diff_constraint_max(lo, hi, C)
+    cert = {(i, j): certify.dependent_pair_certified(M[i], M[j], w, D[i, j], D[j, i])
+            for i, j in itertools.combinations(range(4), 2)}
+    # the only identified pair: model 3 (index 2) above model 2 (index 1)
+    assert [k for k, v in cert.items() if v != 0] == [(1, 2)] and cert[(1, 2)] == -1
+    order = [3, 2, 1, 0]  # 4 > 3 > 2 > 1: a linear extension of the identified pairwise order
+    for a, b in itertools.combinations(order, 2):  # every pair in it is individually possible
+        assert certify.dependent_order_identified(M, w, lo, hi, C, [a, b])
+    assert not certify.dependent_order_identified(M, w, lo, hi, C, order)
+    C2 = C.copy()
+    for a, b in zip(order[:-1], order[1:]):
+        C2[a, b] = min(C2[a, b], (M[a] - M[b]) / (1 - w))
+    assert not _lp_feasible(lo, hi, C2)
+
+
+def test_T44_product_certificates_stay_valid_under_dependence():
+    # any honest vector generated by dependent block scores lies in the A3 intervals
+    for _ in range(300):
+        n = int(R.integers(2, 7))
+        w = R.uniform(0.3, 0.95)
+        base = R.uniform(0, 1)
+        Rdet = np.clip(base + R.normal(0, 0.05, n), 0, 1)  # strongly dependent block scores
+        H = R.uniform(0, 1, n)
+        M = w * H + (1 - w) * Rdet
+        lo, hi = certify.interval(M, w)
+        assert np.all(lo - 1e-12 <= H) and np.all(H <= hi + 1e-12)
+
+
+# ------------------------------------------------ rank metrics in link prediction (E37)
+def _rank_configs(n_f, n_i):
+    """All (reported rank, honest rank) pairs per query, ignoring ties."""
+    out = []
+    for f, i in zip(n_f, n_i):
+        opts = []
+        for r in range(1, 2 + f + i):
+            for j in range(max(0, r - 1 - f), min(i, r - 1) + 1):  # impossible ones above truth
+                opts.append((r, r - j))
+        out.append(sorted(set(opts)))
+    return out
+
+
+def test_hits_interval_matches_brute_force():
+    for _ in range(150):
+        Q = int(R.integers(1, 4))
+        n_f = R.integers(0, 4, Q)
+        n_i = R.integers(0, 3, Q)
+        k = int(R.integers(1, 4))
+        best = {}
+        for combo in itertools.product(*_rank_configs(n_f, n_i)):
+            rep = sum(r <= k for r, _ in combo)
+            hon = sum(h <= k for _, h in combo)
+            lo, hi = best.get(rep, (Q + 1, -1))
+            best[rep] = (min(lo, hon), max(hi, hon))
+        for hits in range(Q + 1):
+            got = certify.hits_interval(n_f, n_i, hits, k)
+            if hits not in best:
+                assert got is None
+            else:
+                assert got == best[hits], (n_f, n_i, k, hits, got, best[hits])
+
+
+def test_mrr_witness_is_a_valid_configuration():
+    for _ in range(200):
+        Q = int(R.integers(1, 40))
+        n_f = R.integers(0, 3000, Q)
+        n_i = np.where(R.uniform(size=Q) < 0.8, R.integers(1, 3000, Q), 0)
+        target = R.uniform(0, 1)
+        wit = certify.mrr_witness(n_f, n_i, target)
+        floor = (np.where(n_i >= 1, 1.0 / (1 + n_i), 1.0 / (1 + n_f))).mean()
+        if target < floor - 1e-12:
+            assert wit is None
+            continue
+        r, h, rep, hon = wit
+        assert np.all(r >= 1) and np.all(r <= 1 + n_f + n_i)
+        assert np.all(h >= np.maximum(1, r - n_i)) and np.all(h <= np.minimum(r, 1 + n_f))
+        # reported MRR never overshoots, and the shortfall is smaller than any query's next step
+        assert rep <= target + 1e-12
+        left = Q * (target - rep)
+        steps = [1.0 / (x - 1) - 1.0 / x for x in r if x > 1]
+        assert left < min(steps) + 1e-9 if steps else left < 1e-9
+        assert hon >= (n_i >= 1).mean() - 1e-12  # every query with an impossible candidate is first
+        assert hon >= rep - 1e-12

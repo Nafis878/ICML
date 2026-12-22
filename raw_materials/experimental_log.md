@@ -664,3 +664,52 @@ internal 10% stratified holdout of the training split; CPU PyTorch 2.16, 8 threa
   FT-T 0.186-0.271 (median 0.203), ResNet 0.171-0.222 (median 0.191); all eight families 0.153-0.271;
   every honest gain significant.
 - Verdict: the deep families change nothing in E29's conclusions; they are flattered like the others.
+
+## E37 WN18RR link prediction: candidates impossible by WordNet part of speech
+(code/kg_pos_study.py, code/kg_legacy_load.py, supportaudit/certify.py; results/kg/; 2026-12-22)
+Data: LibKGE copy of WN18RR (40,943 entities, 11 relations, 86,835 / 3,034 / 3,134 triples);
+Princeton WNdb-3.0 (377,592 pointers). Models: the six released LibKGE checkpoints (RESCAL, TransE,
+DistMult, ComplEx, ConvE, RotatE), read with a restricted loader (allow-listed unpickler for the
+legacy format, weights_only torch.load for the zip format); no arbitrary code executed.
+- Rule: per relation, the pointer symbol realising most triples (100% for ten relations; 31,862 of
+  31,867 for derivationally related form, `+`), and the (head POS, tail POS) pairs of EVERY pointer
+  with that symbol in the database. Satellite adjectives = adjectives. 232 offsets start a synset in
+  two POS files; those entities get every POS (conservative). Violations: 0 of 93,003 triples in all
+  splits. Category I (fixed by the source database; no outcome used).
+- Train-only rule (learned from unambiguous training entities) as a contrast: 0 violations except
+  similar_to, where it flags all 3 test triples (no unambiguous training pair) -> the database, not
+  the training split, fixes the rule.
+- rho (pooled over 6,268 test queries x candidates, filtered): 0.2354 (60,387,444 determined pairs);
+  per relation 0.08 (derivational) to 0.97 (similar_to); per-query median 0.215; 2.79% of queries have
+  no determined candidate; every query has >= 1,212 feasible wrong candidates.
+- Reproduction vs LibKGE README (3 decimals): 22 of 24 values equal; DistMult H@1 0.41353 (pub
+  0.413) and RotatE H@1 0.43953 (pub 0.439): one query of 6,268 above the rounding boundary each.
+  (Earlier note "all exact" was wrong; corrected here.)
+- Reported -> honest (POS-feasible candidates only): MRR rescal .4666->.4686, transe .2278->.3230,
+  distmult .4518->.4536, complex .4749->.4765, conve .4416->.4466, rotate .4781->.4796. TransE H@1
+  .0531->.1894. MR falls 27-30% for every model. Pooled AUC rep/hon/det e.g. transe .9550/.9578/.9458,
+  rescal .8741/.8835/.8437.
+- TransE: highest-scored wrong candidate is the anchor itself in 72.2% of queries; anchor-first and
+  POS-impossible in 15.8%; those queries carry 86.6% of its MRR gain. In 13.6% of TransE queries the
+  answer is beaten only by impossible candidates (others 0.06-0.43%).
+- Pairs (15 per metric; paired bootstrap over test triples B=2000, seed 20270122; Holm per metric):
+  reversals MRR 0, MR 0, AUC 0, H@10 1 (TransE-DistMult; Holm rep 0.08, hon 0.23). Holm significance
+  changed: 4 (H@10 RESCAL-TransE gained; H@10 TransE-ComplEx lost; MR and AUC DistMult-ComplEx lost,
+  0.0485 -> 0.1735). MRR order unchanged: RotatE > ComplEx > RESCAL > DistMult > ConvE > TransE.
+  Share of the reported MRR gap removed: 37.4-42.2% for every TransE pair; <= 31% otherwise.
+- Published rank metrics (Prop. A.6, certify.hits_interval / mrr_witness; exp_R_kg_rankmetric_*.csv):
+  honest Hits@k identified set = [published, 1] for every model and k; MRR witness matches each
+  reported MRR to 1e-13 with honest MRR 1 (m0 = 0.018). Published MRR / H@1 / H@3 / H@10 order 0 of 15
+  pairs.
+- Pooled AUC certificates (rho 0.2354): published scores 0/15 (all 6 possible leaders); pairwise
+  disagreement D_ij (0.099-0.192; Theorem 4.4 difference constraints) 8/15; K = 2/4/8/16 levels per
+  model 0/3/5/11; levels + D_ij 8/8/8/11. No certificate wrong.
+- Verdict: a mainstream benchmark with large Category I support. Published rank metrics identify no
+  order; with predictions the ranking of the released models survives, but significance changes on 4
+  comparisons and ~40% of every gap to TransE is earned on impossible candidates.
+
+## E38 MovieLens rule check (code/movielens_rule_check.py; NOT RUN)
+- Download from files.grouplens.org failed on this machine: TLS chain issued by "InCommon
+  Intermediate CA - OVG2C" is not in the Windows root store (SEC_E_UNTRUSTED_ROOT). Certificate
+  checking was NOT bypassed. A Colab stage exists (colab/run_colab.py movielens). No MovieLens
+  number appears in the paper; nothing is claimed until it is run.

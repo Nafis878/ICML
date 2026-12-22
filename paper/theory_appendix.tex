@@ -99,6 +99,43 @@ of which $x\in[0,d_k]$ are positive, so the difference is $x/k$; $x=0$ and $x=d_
 realisable.
 \end{proof}
 
+\begin{proposition}[Rank metrics of link prediction]\label{prop:rankmetric}
+Each of $Q$ queries has one answer, $f_q$ feasible wrong candidates and $n_q$ determined ones
+(after filtering); the reader knows these counts but not the ranks, and ties are ignored. Let
+$s_0$ be the share of queries with $n_q=0$.
+(i) A reported rank $r$ allows exactly the honest ranks $h$ with $\max(1,r-n_q)\le h\le\min(r,1+f_q)$,
+so honest MRR and Hits@$k$ are at least their reported values.
+(ii) If $f_q\ge k$ for every $q$, the identified set of the honest Hits@$k$ given a reported
+value $\eta$ is exactly $\big[\eta,\;1-s_0+\min(s_0,\eta)\big]$.
+(iii) Let $m_0=\frac1Q\big(\sum_{n_q\ge1}\frac1{1+n_q}+\sum_{n_q=0}\frac1{1+f_q}\big)$. For every
+$m\ge m_0$ there is a rank vector with reported MRR in $[m-\varepsilon,m]$, where $Q\varepsilon$ is
+below the smallest step $\frac1{r-1}-\frac1r$ of any of its reported ranks $r>1$, whose honest MRR
+is at least $1-s_0$.
+Hence, under (A3), the published Hits@$k$ order of two models with values $\eta_i>\eta_j$ is
+identified iff $\eta_i>1-s_0+\min(s_0,\eta_j)$, and, up to the granularity in (iii), an MRR order
+only if the lower end of the higher model's honest MRR exceeds $1-s_0$.
+\end{proposition}
+\begin{proof}
+(i) Removing the $n_q$ determined candidates removes the $j$ of them that sit above the answer,
+$j\le\min(n_q,r-1)$, while at most $f_q$ feasible ones can sit above it. (ii) Query $q$ is an
+honest hit whenever it is a reported hit. A reported miss with $n_q\ge1$ can be an honest hit:
+take $r=k+1\le1+f_q+n_q$ with $\min(n_q,k)$ determined candidates above the answer. With
+$n_q=0$ honest equals reported. Spending the reported hits on queries with $n_q=0$ first gives
+the upper end; the lower end puts no determined candidate above the answer, which $f_q\ge k$
+allows for every reported miss. (iii) Start from $r_q=1+n_q$ with all determined candidates above
+the answer ($h_q=1$) when $n_q\ge1$, and from $r_q=1+f_q=h_q$ otherwise; the reported MRR is
+$m_0$. Visit the queries with $n_q=0$ and then the others, and lower each $r_q$ as far as the
+remaining deficit $Qm-\sum_q1/r_q$ allows; ranks of queries with $n_q\ge1$ only decrease from
+$1+n_q$, so their honest rank stays $1$. Each query absorbs the largest step that fits, and the
+deficit only shrinks afterwards, so the final deficit is below every remaining step. Every query
+with $n_q\ge1$ has honest reciprocal rank $1$, so the honest MRR is at least $1-s_0$. For the
+last claim, under (A3) the two models' configurations combine freely; by (ii) the higher model's
+honest Hits@$k$ can equal $\eta_i$ while the lower one's can reach $1-s_0+\min(s_0,\eta_j)$, and by
+(iii) the lower model's honest MRR can reach $1-s_0$. \texttt{certify.hits\_interval} and
+\texttt{certify.mrr\_witness} implement (ii) and (iii); the first is checked against brute force,
+the second for validity and for the bound on the deficit.
+\end{proof}
+
 \subsection{Identification of one model's honest score}
 
 \begin{lemma}[Sharp interval; optimality, known]\label{lem:hm}
@@ -223,6 +260,75 @@ $\Drep(\Drep-\rho\Ddet)<0$; and $|\Ddet|\le B$.
 \end{proof}
 Part~1 corrects revision~3, which stated that model-specific shares can certify a reversal:
 they cannot. Only disclosure beyond published scores (part~3) can.
+
+\subsection{Dependent remainders}
+\label{app:dependent}
+
+(A3) lets each remainder $R_i$ range over $[a,b]$ independently. Models that share components,
+or a benchmark that publishes how often two models disagree on the determined block, restrict
+the vector $R=(R_1,\dots,R_K)$ jointly. Let side information confine $R$ to a nonempty polytope
+$P\subseteq[a,b]^K$, keep a common honest share $w$, and write
+$H_i(R)=(M_i-(1-w)R_i)/w$. A \emph{difference-constraint} polytope is
+$P=\{R:\ell_i\le R_i\le u_i,\ R_i-R_j\le c_{ij}\}$ ($c_{ij}\in(-\infty,\infty]$); (A3) is the
+box. Its constraint graph $G_P$ has a node for each model and a reference node $0$ with
+$R_0=0$; a constraint $x_v-x_u\le c$ is an edge $u\to v$ of weight $c$, so $u_i$ labels
+$0\to i$, $-\ell_i$ labels $i\to0$ and $c_{ij}$ labels $j\to i$. Let $d(u,v)$ be the
+shortest-path distance in $G_P$.
+
+\begin{theorem}[Dependent remainders; characterisation and separation]\label{thm:dependent}
+\begin{enumerate}\itemsep0pt
+\item (Validity.) The identified set of $(H_i)_i$ is the affine image of $P$, a subset of the
+product $\prod_iI_i$. Every certificate of \cref{thm:rankid} remains correct for every
+$P\subseteq[a,b]^K$.
+\item (Pairs.) The order $i$ above $j$ is identified iff
+$M_i-M_j>(1-w)\max_{R\in P}(R_i-R_j)$. For a difference-constraint polytope the maximum is
+$d(j,i)$, so all pairs are decided in $O(K^3)$.
+\item (Rankings.) For a difference-constraint polytope, a weak ranking $\sigma$ is consistent
+iff $G_P$ with the extra edges $\sigma(k{+}1)\to\sigma(k)$ of weight
+$(M_{\sigma(k)}-M_{\sigma(k+1)})/(1-w)$, $k<K$, has no negative cycle.
+\item (Leaders.) Model $i$ can be the honest leader iff $M_j-M_i\le(1-w)\,d(i,j)$ for every
+$j\ne i$: possible leaders are still decided pair by pair.
+\item (Separation.) Unlike under (A3), consistency of a ranking is not decided by pairs. There
+are four models, a difference-constraint polytope and scores for which a linear extension of the
+identified pairwise order, each of whose pairs is individually consistent, is not consistent.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+1. $R\mapsto H(R)$ is affine and injective, and $P$ lies in the box whose image is
+$\prod_iI_i$ (\cref{thm:rankid}.1). A certificate asserts a property of every point of the
+identified set, so it survives restriction to a subset.
+2. $H_i(R)-H_j(R)=\big(M_i-M_j-(1-w)(R_i-R_j)\big)/w$ is positive on all of the compact set $P$
+iff the stated inequality holds. For difference constraints, summing the constraints along
+any path $j\to i$ of $G_P$ gives $R_i-R_j\le$ its weight, so the maximum is at most $d(j,i)$.
+Since $P\ne\emptyset$, $G_P$ has no negative cycle, all distances are finite ($0$ is joined to
+every node in both directions), and $x_v=d(j,v)-d(j,0)$ satisfies every constraint by the
+triangle inequality, has $x_0=0$, and attains $x_i-x_j=d(j,i)$.
+3. $\sigma$ is consistent iff some $R\in P$ satisfies
+$H_{\sigma(k)}(R)\ge H_{\sigma(k+1)}(R)$ for all $k$, i.e.\ the difference constraints
+$(1-w)(R_{\sigma(k)}-R_{\sigma(k+1)})\le M_{\sigma(k)}-M_{\sigma(k+1)}$. A system of difference
+constraints is feasible iff its graph has no negative cycle (the potentials of part~2).
+4. ``$i$ is a leader'' adds the edges $j\to i$ of weight $m_{ij}=(M_i-M_j)/(1-w)$ for all
+$j\ne i$. A negative closed walk contains a negative simple cycle. A simple cycle visits $i$
+once, so it uses at most one added edge, as all of them end in $i$. With none it is a cycle of
+$G_P$, which is not negative; with the edge $j\to i$ its weight is at least $m_{ij}+d(i,j)$.
+So the system is feasible iff $m_{ij}+d(i,j)\ge0$ for all $j$.
+5. Take $w=\tfrac12$, the box $[0,1]^4$, $|R_1-R_4|\le0.1$, $|R_2-R_3|\le0.1$ and
+$M=(0.60,0.54,0.66,0.60)$. By part~2 the only identified pair is model~3 above model~2. The
+ranking $4\succ3\succ2\succ1$ extends it, and each of its six pairs is consistent on its own.
+Jointly it needs $R_3-R_4\ge0.12$ and $R_1-R_2\ge0.12$, but
+$R_1-R_2=(R_1-R_4)+(R_4-R_3)+(R_3-R_2)\le0.1-0.12+0.1=0.08$.
+\end{proof}
+Under (A3) pairwise certificates are a sufficient statistic for the identified rankings
+(\cref{thm:rankid}.2); with dependent remainders they are not, and a reader must check a
+ranking as a whole, which part~3 does in $O(K^3)$. Two sources of difference constraints matter
+in practice. Models whose determined kernel terms coincide have $R_i=R_j$, so their order is
+identified whenever $M_i\neq M_j$; for a row-wise score such as Brier this holds when a shared
+post-processing step sets the probability of impossible outcomes to zero. And a benchmark can publish, for each pair, the share
+$D_{ij}$ of determined kernel terms on which two models differ, which gives
+$|R_i-R_j|\le D_{ij}B$ without revealing any prediction. \texttt{certify.diff\_constraint\_max},
+\texttt{dependent\_order\_identified} and \texttt{dependent\_possible\_winners} implement
+parts~2--4; tests compare them with linear programming on random instances and check the
+example of part~5.
 
 \subsection{How much disclosure is needed}
 

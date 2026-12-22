@@ -1,0 +1,64 @@
+﻿entities 40943 relations 11 POS assignment {'unique': 40711, 'by_name': 230, 'by_pointers': 2, 'ambiguous': 0, 'missing': 0, 'name_mismatch': 0, 'multi_pos_offsets': 232}
+                        relation symbol direction  triples  covered                     allowed train_pairs_unambiguous  n_train  viol_db_train  n_valid  viol_db_valid  viol_trainrule_valid  n_test  viol_db_test  viol_trainrule_test
+0                      _also_see      ^       fwd     1396     1396                       aa vv                   aa vv     1299              0       41              0                     0      56             0                    0
+1   _derivationally_related_form      +       fwd    31867    31862  an ar av na nn nv ra va vn    an av na nn nv va vn    29715              0     1078              0                     0    1074             0                    0
+2                      _has_part     %p       fwd     5142     5142                          nn                      nn     4816              0      154              0                     0     172             0                    0
+3                      _hypernym      @       fwd    37221    37221                       nn vv                   nn vv    34796              0     1174              0                     0    1251             0                    0
+4             _instance_hypernym     @i       fwd     3150     3150                          nn                      nn     2921              0      107              0                     0     122             0                    0
+5                _member_meronym     %m       fwd     7928     7928                          nn                      nn     7402              0      273              0                     0     253             0                    0
+6       _member_of_domain_region     -r       fwd      983      983                 na nn nr nv                na nn nv      923              0       34              0                     0      26             0                    0
+7        _member_of_domain_usage     -u       fwd      675      675                 na nn nr nv             na nn nr nv      629              0       22              0                     0      24             0                    0
+8                    _similar_to      &       fwd       86       86                          aa                               80              0        3              0                     3       3             0                    3
+9        _synset_domain_topic_of     ;c       fwd     3335     3335                 an nn rn vn                an nn vn     3116              0      105              0                     0     114             0                    0
+10                   _verb_group      $       fwd     1220     1220                          vv                      vv     1138              0       43              0                     0      39             0                    0
+loaded rescal (0s): E (40943, 128) R (22, 16384)
+loaded transe (0s): E (40943, 512) R (22, 512)
+loaded distmult (0s): E (40943, 512) R (22, 512)
+loaded complex (0s): E (40943, 128) R (11, 128)
+loaded conve (0s): E (40943, 513) R (22, 513)
+loaded rotate (0s): E (40943, 256) R (22, 128)
+  queries 128/6268
+  queries 768/6268
+  queries 1408/6268
+  queries 2048/6268
+  queries 2688/6268
+  queries 3328/6268
+  queries 3968/6268
+  queries 4608/6268
+  queries 5248/6268
+  queries 5888/6268
+scored 37608 query rows
+   MRR_rep  H1_rep  H3_rep  H10_rep     MR_rep  MRR_hon  H1_hon  H3_hon  H10_hon     MR_hon  AUC_rep  AUC_hon  AUC_det     rho  top_is_anchor  top_is_infeasible_anchor  anchor_above_truth     model  pub_MRR  pub_H1  pub_H3  pub_H10  err_err_on_infeasible
+0   0.4666  0.4387  0.4797   0.5172  5152.3655   0.4686  0.4395  0.4828   0.5206  3646.3054   0.8741   0.8835   0.8437  0.2354         0.0311                    0.0027              0.2731    rescal    0.467   0.439   0.480    0.517                 0.2924
+1   0.2278  0.0531  0.3682   0.5203  1843.9199   0.3230  0.1894  0.4199   0.5423  1321.6444   0.9550   0.9578   0.9458  0.2354         0.7216                    0.1581              0.8783    transe    0.228   0.053   0.368    0.520                 0.2834
+2   0.4518  0.4135  0.4660   0.5305  4221.8626   0.4536  0.4143  0.4684   0.5340  2940.8028   0.8969   0.9061   0.8670  0.2354         0.0645                    0.0174              0.3162  distmult    0.452   0.413   0.466    0.530                 0.3035
+3   0.4749  0.4381  0.4898   0.5474  3945.7805   0.4765  0.4387  0.4912   0.5509  2797.7671   0.9036   0.9106   0.8808  0.2354         0.1141                    0.0016              0.3981   complex    0.475   0.438   0.490    0.547                 0.2910
+4   0.4416  0.4108  0.4510   0.5045  4531.5542   0.4466  0.4151  0.4582   0.5073  3325.9418   0.8893   0.8937   0.8749  0.2354         0.0236                    0.0051              0.2857     conve    0.442   0.411   0.451    0.504                 0.2661
+5   0.4781  0.4395  0.4941   0.5526  2485.5603   0.4796  0.4402  0.4965   0.5557  1786.1444   0.9393   0.9430   0.9274  0.2354         0.0525                    0.0026              0.2717    rotate    0.478   0.439   0.494    0.553                 0.2815
+        pairs  reversed  rev_rep_sig  rev_both_sig
+metric                                            
+AUC        15         0            0             0
+H10        15         1            0             0
+MR         15         0            0             0
+MRR        15         0            0             0
+MRR: reported ['rotate', 'complex', 'rescal', 'distmult', 'conve', 'transe']
+     honest   ['rotate', 'complex', 'rescal', 'distmult', 'conve', 'transe']
+H10: reported ['rotate', 'complex', 'distmult', 'transe', 'rescal', 'conve']
+     honest   ['rotate', 'complex', 'transe', 'distmult', 'rescal', 'conve']
+MR: reported ['transe', 'rotate', 'complex', 'distmult', 'conve', 'rescal']
+    honest   ['transe', 'rotate', 'complex', 'distmult', 'conve', 'rescal']
+AUC: reported ['transe', 'rotate', 'complex', 'distmult', 'conve', 'rescal']
+     honest   ['transe', 'rotate', 'complex', 'distmult', 'conve', 'rescal']
+pooled rho = 0.2354
+                        certified  wrong
+disclosure                              
+published scores (box)          0      0
+pairwise disagreement           8      0
+K=2 levels                      0      0
+K=2 levels + pairwise           8      0
+K=4 levels                      3      0
+K=4 levels + pairwise           8      0
+K=8 levels                      5      0
+K=8 levels + pairwise           8      0
+K=16 levels                    11      0
+K=16 levels + pairwise         11      0

@@ -65,26 +65,22 @@
 \printAffiliationsAndNotice{}
 
 \begin{abstract}
-Benchmarks often score models on outcomes that the label definition makes impossible, such as a
-fall in hospital admissions larger than the current count or a readmission after death. A
-published score then mixes the honest score on attainable units with a term no reader sees. We
-ask what published scores identify about the honest \emph{ranking}. The answer is exact: the
-consistent rankings are the linear extensions of an interval order, which gives closed-form
-conditions for pairwise order, possible leaders, top-$k$ sets and rank ranges. Published scores
-can certify an order but never identify a reversal. Coarsening one block score to $K$ levels is
-minimax among $K$-level disclosures, so logarithmically many bits per model suffice. The
-certificates survive misidentified support, where false flags are harmless and misses cost a known
-amount, and sampling error. We classify the support of every benchmark as exact,
-revision-dependent or empirical, and audit two forecasting hubs against their own data vintages: in
-real time their rules are wrong on $29$ of $24{,}984$ and $61$ of $6{,}677$ flagged units. On the
-second hub, $230$ orderings that are significant after Holm correction reverse ($173$ with
-real-time support), $99.6\%$ of them involving the models the theory singles out, and three bits per model certify $52$ times more pairs than the published scores. In a
-classification study on five datasets with $18$ models and five seeds, determined support never
-changed which model would be selected, but it shifted significance and earned $15$--$25\%$ of an
-apparent feature gain. On an LLM forecasting leaderboard scored as its paper describes, markets carrying
-$1.8\%$ of the score's weight had settled before the first forecast was made; published Brier
-scores then order only $102$ of $276$ pairs, and no LLM is ordered above the market. No pair certified
-from published scores ever reversed.
+Benchmarks often score models on outcomes that cannot occur: a fall in hospital admissions
+larger than the current count, a readmission after death, a link the source database never
+contains. A published score then mixes the honest score with a term no reader sees. We
+characterise what published scores identify about the honest \emph{ranking}. The consistent
+rankings are the linear extensions of an interval order; published scores can certify an order
+but never a reversal; and a few bits per model are a minimax disclosure. When models' scores on
+impossible outcomes are related, identification becomes a shortest-path problem in which
+leaders can still be checked pair by pair but rankings cannot. The certificates survive
+misidentified support and sampling error. We classify the support of every benchmark we study
+as exact, revision-dependent or empirical. On WN18RR link prediction, $23.5\%$ of the scored
+candidates are impossible by WordNet's own structure: published MRR orders no pair of six released
+models, and the order survives with predictions, but $37$--$42\%$ of every gap to TransE
+disappears. On a
+forecasting hub, $230$ Holm-significant orderings reverse, and three bits per model certify $52$
+times more pairs than the published scores. In tabular classification, determined support is
+rare and never changed model selection. No certified pair ever reversed.
 \end{abstract}
 
 %=====================================================================
@@ -101,7 +97,8 @@ $175{,}495$ scored category rows are such impossible outcomes; none is ever obse
 are scored all the same.
 
 The construction is general. Whenever a label is a threshold on a bounded quantity, a count
-or a share, or is precluded by an event (a patient who dies is not readmitted), some units
+or a share, is precluded by an event (a patient who dies is not readmitted), or is a link that
+the source database cannot contain (in WordNet a hypernym of a noun is never a verb), some units
 have a label fixed by information other than the model's input. We call them
 \emph{determined}. They are not leakage, label noise or covariate shift. A reported score
 $M_i$ then mixes the \emph{honest} score $H_i$ on attainable units with a remainder $R_i$
@@ -119,11 +116,12 @@ itself uncertain.
 
 \textbf{Contributions.}
 \begin{itemize}\itemsep1pt
-\item \textbf{Identification of rankings} (\cref{thm:rankidmain}). The identified set of
-  honest rankings is the set of linear extensions of an interval order. Pairwise order, full
-  ranking, possible leaders, top-$k$ sets and rank ranges have closed-form necessary and
-  sufficient conditions. Silence is an information limit, not conservatism
-  (\cref{cor:minimaxmain}).
+\item \textbf{Identification of rankings} (\cref{thm:rankidmain,thm:dependentmain}). The
+  identified set of honest rankings is the set of linear extensions of an interval order, with
+  closed-form conditions for pairwise order, possible leaders, top-$k$ sets and rank ranges.
+  Silence is an information limit, not conservatism (\cref{cor:minimaxmain}). When remainders
+  are related, pair and ranking identification are shortest-path and negative-cycle problems,
+  and pairwise certificates no longer suffice for rankings.
 \item \textbf{Reversals and disclosure} (\cref{thm:reversalmain,thm:disclosuremain}).
   Published scores can certify an order but \emph{never} identify a reversal. A $K$-level
   disclosure per model is minimax when it quantises one block score, and certifying every pair
@@ -134,12 +132,11 @@ itself uncertain.
   probabilistic guarantees; a population test with Holm's correction controls family-wise
   error.
 \item \textbf{Evidence} (\cref{sec:exp}). We audit the support of every benchmark, including
-  real-time audits of both forecasting hubs from their own data vintages. We run a classification study on
-  five public datasets with six model families, $18$ configurations and five seeds (and two deep
-  families added afterwards), and we
-  test the theory on two forecasting hubs, an LLM forecasting leaderboard, three further
-  benchmarks and adversarial simulations. We report where nothing changes as prominently as
-  where something does.
+  real-time audits of both forecasting hubs from their own data vintages, and test the theory on
+  the hubs, WN18RR link prediction with six released models, an LLM forecasting leaderboard, a
+  pre-registered classification study (five datasets, $18$ configurations, five seeds, two deep
+  families added later), three further benchmarks and adversarial simulations. We report where
+  nothing changes as prominently as where something does.
 \end{itemize}
 
 \begin{figure*}[t]
@@ -181,8 +178,10 @@ uncertainty that persists with infinite data; \cref{prop:popmain} combines the t
 \citep{brier1950,gneiting2007} underlies hub evaluation \citep{reich2019,bracher2021}.
 \emph{Leaderboard reliability.} Leakage \citep{kaufman2012,kapoor2023}, label errors
 \citep{northcutt2021}, reuse \citep{recht2019}, variance \citep{agarwal2021} and
-spectrum effects \citep{ransohoff1978,janes2009} need predictions or re-runs. Our results need
-only published scores and counts.
+spectrum effects \citep{ransohoff1978,janes2009} need predictions or re-runs. In link
+prediction, type constraints \citep{krompass2015} and semantic-validity metrics
+\citep{hubert2023semk} examine type-violating candidates using a model's predictions. Our results
+need only published scores and counts.
 
 %=====================================================================
 \section{Setting}
@@ -215,10 +214,11 @@ M_i=w\,H_i+(1-w)\,R_i,\qquad R_i\in[a,b],
 with $H_i$ the metric on attainable units and $w$ a function of counts only: $w=1-\rho$ for
 determined negatives, and $w=(1-\pi)(1-\rho)$ if a share $\pi$ of positives is also flagged
 (\cref{lem:block}). The identity is elementary. Average precision admits no such form;
-precision at $k$ obeys a sharp one-sided bound (\cref{prop:taxonomy,prop:patk}). Through
+precision at $k$ obeys a sharp one-sided bound, and the rank metrics of link prediction are
+bounded only from below (\cref{prop:taxonomy,prop:patk,prop:rankmetric}). Through
 \cref{sec:robust} we assume (A2) a kernel range $[a,b]$, $B=b-a$, and (A3) that a reader knows
 only $(M_i)_i$, $w$ and $[a,b]$. Each model's scores on determined units are its own, so
-remainders are unrestricted and unrelated across models.
+remainders are unrestricted and unrelated across models; \cref{thm:dependentmain} drops this.
 
 \begin{lemma}[One model; \citealp{horowitz1995}; \cref{lem:hm}]
 \label{lem:hmmain}
@@ -277,6 +277,28 @@ very differently.
 
 Part (i) corrects an earlier claim of ours that model-specific shares could certify a
 reversal. Only information beyond the scores can.
+
+\textbf{When remainders are related.} (A3) fails when models share components or when a
+benchmark publishes how often two models disagree on the determined block. Let side information
+confine $R=(R_1,\dots,R_K)$ to a polytope $P\subseteq[a,b]^K$. For \emph{difference
+constraints} ($\ell_i\le R_i\le u_i$, $R_i-R_j\le c_{ij}$) let $d(j,i)$ be the shortest-path
+distance from $j$ to $i$ in the graph with edge $j\to i$ of weight $c_{ij}$, $0\to i$ of weight
+$u_i$ and $i\to0$ of weight $-\ell_i$.
+
+\begin{theorem}[Dependent remainders; \cref{thm:dependent}]
+\label{thm:dependentmain}
+(i) Every certificate of \cref{thm:rankidmain} remains valid for every $P$.
+(ii) The order $i$ above $j$ is identified iff $M_i-M_j>(1-w)\max_{R\in P}(R_i-R_j)$, which is
+$(1-w)\,d(j,i)$ under difference constraints. A ranking is consistent iff the graph plus its
+order edges has no negative cycle; both checks take $O(K^3)$.
+(iii) Possible leaders are still decided pair by pair, but rankings are not. Four models
+suffice for a linear extension of the identified pairwise order whose pairs are each
+consistent but which is not.
+\end{theorem}
+
+So (A3) is exactly what makes pairwise certificates sufficient. Without it, a reader must check
+a ranking as a whole. Under (A3) the pair rule of \cref{thm:rankidmain}(iii) is the case
+$d(j,i)=B$.
 
 %=====================================================================
 \section{Disclosure, Robustness and Sampling}
@@ -360,7 +382,7 @@ labelled exploratory.
 \caption{Determined support in every benchmark (\cref{app:audit}). Cat.: \cref{def:catmain};
 $^\ddagger$timing auditable only for origins 2020--22; $^*$exact relative to the benchmark's
 features, but the feature is post-call. Validation: positives among flagged units (Prophet Arena:
-settled results that match the recorded outcome).}
+settled results that match the recorded outcome; WN18RR: dataset triples that break the rule).}
 \label{tab:audit}
 \vskip 0.03in
 \centering\scriptsize\setlength{\tabcolsep}{3.5pt}
@@ -377,6 +399,7 @@ Electricity (OWID) & share grows by factor $g$ & share $\ge1/g$ & I$^\ddagger$ &
 Vaccination (OWID) & coverage grows by $g$ & coverage $\ge1/g$ & -- & .01--.42 & \textbf{falsified}: coverage $>1$ in 4 series (unevaluated origins)\\
 Lineages (Nextstrain) & share grows tenfold & share $>0.1$ & II & .002 & 0/100; 0/97 in real time (33/43{,}189 memberships change)\\
 Prophet Arena (LLMs) & Kalshi market resolves Yes & market settled before the snapshot & I & .018 & result $=$ recorded outcome on $854/854$ ($433$ Yes); sample only\\
+WN18RR (KG) & candidate is the answer & POS pair never linked by the relation's WordNet pointer & I & .235 & $0/93{,}003$ triples; rule read from all WordNet~3.0 pointers\\
 ICLR reviews & accepted & maximum rating $\le5$ & III & .275 & 0/87, in sample\\
 \bottomrule
 \end{tabular}
@@ -400,14 +423,10 @@ patient-cluster for readmission, stratified otherwise) with Holm and Benjamini--
 corrections over the $153$ pairs of a board.
 
 \textbf{Determined support is rare, and we report where it is absent.} Only readmission has a
-material documented rule ($\rho\approx0.018$); Bank's documented rule flags $0$--$3$ test
-units per seed. The learned search found a rule on three datasets: call duration
-$\le36$--$62$\,s for Bank (a post-call feature), age $\le18$ for Adult, and an extreme
-elevation for Covertype. On the held-out test sets these rules had $2$ counterexamples in
-$3{,}001$ flagged units (Bank), $0$ in $1{,}460$ (Adult) and $0$ in $506$ (Covertype), so
-$\varepsilon\le0.032$ at $95\%$ in every seed.
-On Credit default no admissible rule exists in any seed; there the honest and reported metrics
-coincide and nothing below applies.
+material documented rule ($\rho\approx0.018$). The learned search found rules on three datasets
+(call duration $\le36$--$62$\,s, age $\le18$, an extreme elevation) with $2$ counterexamples in
+$4{,}967$ held-out flagged units ($\varepsilon\le0.032$ at $95\%$ in every seed). On Credit
+default no admissible rule exists, and nothing below applies.
 
 \begin{table*}[t]
 \caption{Classification study: five seeds per row, $18$ configurations ($153$ pairs) per seed.
@@ -454,14 +473,11 @@ $15\%$ and $25\%$ of that gain (median $20\%$) is earned on expired encounters, 
 readmission is possible. The honest gain remains significant in all $30$ cases. A feature that
 reads the determining information is credited for answering a question that was never asked.
 
-\textbf{Deep models} (added after the pre-registered run; \cref{app:cls}). We added TabResNet
-and FT-Transformer \citep{gorishniy2021}, three configurations each, on the same splits and
-seeds; the six original families reproduce to within $2\times10^{-7}$ AUC. With $24$
-configurations ($276$ pairs per board) still no winner, validation selection or best family
-changes, and no deep configuration wins a board (the best ranks a median $7$th--$11$th of $24$ on
-the honest metric). Deep models are flattered like the others ($\Adet\ge0.97$ and bias $0.006$ on
-readmission) and earn $17$--$27\%$ of the disposition gain on expired encounters. Of $6{,}900$
-pairs, $44$ reverse ($24$ involving a deep model), none significant and none certified.
+\textbf{Deep models} (added after the pre-registered run; \cref{app:cls}). TabResNet and
+FT-Transformer \citep{gorishniy2021} change none of this. With $24$ configurations no winner,
+selection or best family changes, and no deep model wins a board. They are flattered like the
+others and earn $17$--$27\%$ of the disposition gain on expired encounters. Of $6{,}900$ pairs,
+$44$ reverse, none significantly.
 
 \subsection{Forecasting hubs: Category II, measured}
 \label{sec:hubs}
@@ -501,6 +517,46 @@ certified pair reorders. Yet the counts identify \emph{no} reversal on any real 
 Identification needs $\rho(\ell_i-u_j)>M_i-M_j$, and the threshold counts are too coarse
 where reversals occur (their width $1-z-q+2zq$ is near one for the very models that cause
 them). \Cref{thm:disclosuremain} predicts that a few more bits would be needed.
+
+\subsection{Link prediction: a quarter of the candidates cannot be the answer}
+\label{sec:kg}
+
+WN18RR \citep{dettmers2018} ranks knowledge-graph embeddings by filtered MRR and Hits@$k$: each
+test triple's answer is ranked against all $40{,}943$ entities, in both directions. Every
+relation is one WordNet pointer type and every entity a synset with a part of speech
+\citep{miller1995}. Reading all $377{,}592$ pointers of WordNet~3.0 gives the part-of-speech pairs
+each relation ever links (a hypernym joins two nouns or two verbs; a derivational link never joins
+two verbs). A candidate outside them cannot be the answer. None of the $93{,}003$ triples breaks
+the rule, which is fixed by the source database before any model is scored: Category~I, with
+$\rho=0.235$ of all (query, candidate) pairs. Type constraints in link prediction are not new
+\citep{krompass2015,hubert2023semk}; the exactness check and what follows for the ranking are.
+We score the six released LibKGE models \citep{ruffinelli2020,broscheit2020}: RESCAL, TransE,
+DistMult, ComplEx, ConvE and RotatE
+\citep{nickel2011,bordes2013,yang2015distmult,trouillon2016,dettmers2018,sun2019rotate}. We
+reproduce $22$ of their $24$ published MRR and Hits@$k$ values to three decimals; the other two
+are one query in $6{,}268$ off (\cref{app:external}).
+
+\textbf{Published rank metrics identify nothing.} MRR and Hits@$k$ are not kernel means. Removing
+candidates only lowers a rank, so a published value is a lower bound, and since only $2.8\%$ of
+test queries have no impossible candidate, every published MRR is consistent with an honest MRR
+of $1$ (\cref{prop:rankmetric}). Published MRR and Hits@$k$ order none of the $15$ pairs. Pooled
+AUC (equivalently mean rank) is a kernel mean, and at $\rho=0.235$ it certifies none either.
+
+\textbf{The order survives; the gaps do not.} With the predictions, removing impossible candidates
+leaves the MRR order unchanged, and no pair reverses on MRR, mean rank or AUC; one Hits@10 pair
+does, not significantly. Four comparisons change Holm significance (paired bootstrap over test
+triples, $B=2000$). The weakest model is the exception: TransE's MRR rises from $0.228$ to
+$0.323$ and its Hits@1 from $0.053$ to $0.189$, so $37$--$42\%$ of every MRR gap to TransE
+disappears once impossible candidates are removed. The effect sits at the top of the ranking:
+TransE's highest-scored wrong candidate is the query's own entity in $72\%$ of its queries, and in
+$16\%$ that entity is impossible, for instance a verb asked for its derivationally related form.
+Those queries carry $87\%$ of TransE's gain.
+
+\textbf{Related remainders.} A benchmark could publish, for each pair, the share $D_{ij}$ of
+determined (query, candidate) pairs that the two models order differently ($0.10$--$0.19$). It
+reveals no prediction and bounds $|R_i-R_j|\le D_{ij}$, a difference constraint of
+\cref{thm:dependentmain}. These $15$ numbers certify $8$ of the $15$ AUC pairs, more than three
+bits per model ($5$) and fewer than four ($11$); no certificate is wrong.
 
 \subsection{An LLM forecasting leaderboard}
 \label{sec:prophet}
@@ -552,6 +608,7 @@ Electricity (I, 9) & .20 & .94 (.89) & 0 & 10/324 & 8 & 72 & 183 (0)\\
 Vaccination ($\times$, 9) & .18 & 1.0 (1.0) & 0 & 0/324 & 8 & 122 & 222 (0)\\
 Lineages (II, 2) & .002 & 1.0 (1.0) & 0 & 0/90 & 1 & 87 & 90 (0)\\
 ICLR (III, 1) & .28 & .73 & 0 & 2/15 & 6 & 0 & 4 (0)\\
+WN18RR, AUC (I, 1) & .235 & 1.0 & 0 & 0/15 & 6 & 0 & 5 (0)\\
 Prophet A.\ (I, 1) & .018 & -- & -- & --/276 & 17 & 102 & --\\
 \bottomrule
 \end{tabular}
@@ -559,8 +616,8 @@ Prophet A.\ (I, 1) & .018 & -- & -- & --/276 & 17 & 102 & --\\
 \end{table}
 
 \Cref{tab:stab} applies \cref{thm:rankidmain,thm:disclosuremain} to every leaderboard in the
-paper. \textbf{Where $\rho$ is large, published scores identify almost nothing.} On both hubs and
-ICLR nearly every model remains a possible honest leader, and on $6$ of the $12$ boards with
+paper. \textbf{Where $\rho$ is large, published scores identify almost nothing.} On both hubs,
+ICLR and WN18RR nearly every model remains a possible honest leader, and on $6$ of the $12$ boards with
 $\rho>0.25$ (and $K\le22$, where we count exactly) every one of the $K!$ rankings is consistent
 with the published scores. Where $\rho$ is small
 relative to the gaps (lineages, readmission, the grid, classification), published scores certify
@@ -575,33 +632,16 @@ hub and on no other board. Population certificates (\cref{prop:popmain}) are str
 $10{,}530$ second-hub pairs and $9$ of $732$ \textsc{FluSight} pairs survive Holm's correction,
 again with no reversal among them.
 
-\subsection{When the support is wrong: a controlled study}
+\subsection{When the support is wrong}
 \label{sec:synth}
 
-We simulate the adversarial case of \cref{thm:robustmain}: eight models whose determined
-blocks are ranked alternately perfectly and perversely. We vary $\rho\in\{0.1,0.3,0.5\}$, the
-share of determined units the rule misses ($0,0.1,0.3$), false flags ($0$--$0.2$) and flagged
-positives ($0$--$0.05$), with $200$ replicates per cell (\cref{app:synth}). The naive
-certificate, which treats the flag as exact, never errs without misses, whatever the false
-flags or flagged positives. With $10\%$ misses up to $22\%$ of pairs are falsely certified,
-and $35\%$ at $30\%$ misses. The robust certificate never errs. The audited one, using a
-Clopper--Pearson bound from $200$ audited units, errs on at most $0.09\%$ of pairs and in at
-most $1\%$ of replicates, within its $5\%$ guarantee. An earlier controlled study over
-$108{,}000$ pairs (\cref{app:synth}) gives the same picture. It also shows that the
-\emph{sample} certificate is not a population claim: it was wrong in $23$ of $43$
-certifications when the population gap was tiny, while \cref{prop:popmain} never was.
-
-\subsection{Skill on a hub, in brief}
-\label{sec:skill}
-
-Determined outcomes also bias \emph{skill}. Skill against a reference that ignores the known
-support is inflated by an exact, reference-specific term (\cref{thm:skill,thm:refgap}). We
-reproduce \textsc{FluSight}'s published Brier, ranked probability and skill scores at the
-report's precision for all $28$ models. Against a support-aware reference, skill declines with
-horizon faster than published for $55$ of $56$ team-seasons ($50$ with week-block intervals
-excluding zero). The decomposition attributes the gap to reference deflation, which the theory
-predicts vanishes for a reference without impossible mass. Against climatology the gap has
-median $-0.001$ (\cref{app:flusight}).
+In an adversarial simulation of \cref{thm:robustmain} (\cref{app:synth}; eight models whose
+determined blocks are ranked alternately perfectly and perversely), the naive certificate never
+errs when the rule only adds false flags, but falsely certifies up to $22\%$ of pairs when it
+misses $10\%$ of determined units. The robust certificate never errs, and the audited one stays
+within its $5\%$ guarantee. A certificate computed on a sample is not a population claim: it was
+wrong in $23$ of $43$ certifications when the population gap was tiny, while
+\cref{prop:popmain} never was.
 
 %=====================================================================
 \section{Discussion and Limitations}
@@ -610,15 +650,23 @@ median $-0.001$ (\cref{app:flusight}).
 \textbf{What changes and what does not.} Where determined support is large, as on forecasting
 hubs that score probabilities over categories, published scores identify little, and reversals
 are real. They are concentrated in the models that ignore the determining information, as
-\cref{thm:reversalmain}(iv) predicts. In standard tabular classification, determined support is
+\cref{thm:reversalmain}(iv) predicts. On WN18RR, a mainstream benchmark, a quarter of the
+candidates are impossible. Its published rank metrics identify no order, and the released
+models keep their order once those candidates are removed, but about $40\%$ of the weakest
+model's published deficit comes from them. In standard tabular classification, determined support is
 rare and small. It never changed which model or configuration would be selected, but it shifts
 reported scores, the significance of comparisons and the size of apparent improvements. We do
-not claim it overturns classification leaderboards.
+not claim it overturns classification leaderboards. Determined outcomes also bias skill scores
+against references that ignore them; on \textsc{FluSight} the bias is exact and we reproduce the
+hub's published skill scores (\cref{app:flusight}).
 
 \textbf{What a benchmark should publish.} Report $\rho$ and the category of the support beside
 every score. Never read a reversal from published scores (\cref{thm:reversalmain}i). Publish a
 few bits of each model's determined-block score: \cref{thm:disclosuremain} says this is the
-efficient disclosure, and three bits certified more than threshold counts on both hubs. Audit
+efficient disclosure, and three bits certified more than threshold counts on both hubs. Where
+models are compared in pairs, pairwise disagreement rates on the determined block are a cheap
+complement (\cref{thm:dependentmain}). In link prediction, report a rank metric over feasible
+candidates beside the published one. Audit
 Category~II and III rules against vintages or held-out outcomes, and certify with the robust
 share (\cref{thm:robustmain}).
 
@@ -631,8 +679,11 @@ $\rho$ comes from the public sample, not from the leaderboard's events, and the 
 a filter its paper does not describe. Category~III
 rules come from outcomes, so their guarantees are probabilistic. The classification study is
 tabular, and its deep models are small and trained on a CPU; we have no image benchmark, and
-the one LLM benchmark is covered from published scores only. The certificates assume models do not share score vectors (A3), which ensembles of
-the same members can violate.
+the one LLM benchmark is covered from published scores only. On WN18RR we score six released
+models from 2020, not the current state of the art, and one knowledge graph; the rule is
+conservative for $232$ entities whose identifiers are ambiguous. When models share components, (A3)
+fails: the certificates stay valid but are no longer sharp, and \cref{thm:dependentmain} can
+exploit the dependence only if it is known or disclosed.
 
 \section{Conclusion}
 \label{sec:conclusion}
@@ -646,7 +697,8 @@ All data are public: the \textsc{FluSight} hub \citep{flusight2026} (forecasts, 
 vintages, reports), the FluSight Network component forecasts \citep{reich2019pnas}, five UCI
 datasets \citep{strack2014,moro2014,kohavi1996,yeh2009,blackard1999}, OWID energy and
 vaccination data, Nextstrain open lineage counts, the ICLR review benchmark
-\citep{lu2024aiscientist}, the Prophet Arena sample of $3{,}000$ events (MIT licence) and
+\citep{lu2024aiscientist}, WN18RR \citep{dettmers2018} with the WordNet~3.0 database
+\citep{miller1995} and the released LibKGE checkpoints \citep{broscheit2020}, the Prophet Arena sample of $3{,}000$ events (MIT licence) and
 Kalshi's public market records. Code (a numpy package with tests for every statement), protocols,
 exact package versions, a script that reruns everything in order, and all result tables are
 provided as an anonymised archive.
@@ -944,6 +996,40 @@ $97$ real-time flags is a counterexample (bound $0.030$). Charging every miss at
 accepted ($\rho=87/316$). Six released configurations lose $0.026$--$0.041$ AUC on correction,
 and two of fifteen pairs reorder, neither separated before correction. All six remain possible
 leaders.
+
+\paragraph{WN18RR (\cref{sec:kg}).} Data: the LibKGE copy of WN18RR ($40{,}943$ entities, $11$
+relations, $86{,}835/3{,}034/3{,}134$ triples) and the Princeton WordNet~3.0 database files.
+\emph{Rule.} For each relation we take the pointer symbol that realises most of its triples (all
+of them for ten relations; $31{,}862$ of $31{,}867$ for derivationally related form, whose other
+five still have an allowed pair) and read the (source, target) part-of-speech pairs of every
+pointer with that symbol in the database. Satellite adjectives count as adjectives. An entity is a synset
+offset. $232$ offsets start a synset in two part-of-speech files and the dataset does not say which
+is meant, so such an entity is given every part of speech its offset carries; this can only shrink
+the flagged set. A candidate is flagged if no pair of its possible parts of speech with the anchor's
+is allowed. No triple in any split is flagged. A rule learned instead from the training triples
+alone flags all $3$ test triples of ``similar to'', whose training entities are all ambiguous:
+the database, not the training split, fixes the rule. The share of impossible candidates ranges
+from $0.08$ (``derivationally related form'') to $0.97$ (``similar to'') by relation.
+\emph{Models and evaluation.} LibKGE's released checkpoints, read with a loader that rebuilds
+only tensors and the configuration (no arbitrary code). Filtered ranking against train, valid and
+test answers, both directions, LibKGE's tie rule (rank $=1+\#$greater $+\lfloor t/2\rfloor$ with $t$
+ties counting the answer),
+reciprocal-relation scoring where the model was trained with it. Of the $24$ published values,
+$22$ are reproduced to three decimals; DistMult and RotatE Hits@1 are $0.41353$ and $0.43953$
+($0.413$, $0.439$ published), one query in $6{,}268$ above a rounding boundary.
+\emph{Results.} Honest Hits@10 rises by $0.003$--$0.022$, mean rank falls by $27$--$30\%$ for
+every model. The Hits@10 order of TransE and DistMult reverses ($0.520<0.530$ reported,
+$0.542>0.534$ honest), with Holm $p=0.08$ and $0.23$. Changes in Holm significance: Hits@10
+RESCAL--TransE (gained), TransE--ComplEx (lost); mean rank and AUC DistMult--ComplEx (lost,
+$0.049\to0.17$). In $13.6\%$ of TransE's queries the top candidate is impossible while every
+feasible candidate ranks below the answer ($0.1\%$ for DistMult and RotatE). \emph{Bounds.}
+Every query has at least $1{,}212$ feasible wrong candidates, so \cref{prop:rankmetric}(ii)
+applies; the witness of (iii) matches each model's reported MRR to $10^{-13}$ and has honest
+MRR $1$ ($m_0=0.018$).
+\emph{Disagreement disclosure.} $D_{ij}$ is the mean of $|k_i-k_j|$ over the $60{,}387{,}444$
+determined (query, candidate) pairs, with $k$ the AUC kernel, so $|R_i-R_j|\le D_{ij}$. With
+two, four, eight and sixteen levels per model, $0$, $3$, $5$ and $11$ pairs are certified; adding
+the $D_{ij}$ gives $8$, $8$, $8$ and $11$.
 
 \paragraph{Prophet Arena (\cref{sec:prophet}).} Sample: Prophet-Arena-Subset-3000, $3{,}000$
 resolved Kalshi events closing 2025-06 to 2026-09, each captured at its first pre-close

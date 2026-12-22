@@ -163,6 +163,16 @@ Fourth revision: ranking identification, feasibility audit, classification study
     curl -L -o subset_data_3000.csv https://huggingface.co/datasets/prophetarena/Prophet-Arena-Subset-3000/resolve/main/subset_data_3000.csv
     python -I code/prophet_settled_audit.py --csv subset_data_3000.csv --cache kalshi_cache --out results/prophet
     python -I code/prophet_certify.py --units results/prophet/exp_Q_prophet_units.csv --table results/prophet/prophet_table6_published.csv --out results/prophet
+    # E37  WN18RR link prediction with WordNet POS-impossible candidates; six released LibKGE
+    #      checkpoints (Ruffinelli et al. 2020), read by a restricted loader (no pickle code runs).
+    #      DATA/kg needs raw/{wnrr.tar.gz, WNdb-3.0.tar.gz, wnrr-*.pt} extracted to wnrr/ and wndb/
+    #      (run_all.ps1 section 5c or `colab/run_colab.py kg` downloads them)
+    python -I code/kg_pos_study.py --data DATA/kg --out results/kg
+    #      (--stage score | analyse | bounds; `bounds` recomputes only the published MRR/Hits@k
+    #       identified sets, Prop. A.6, from exp_R_kg_queries.csv.gz)
+    # E38  MovieLens release-year rule, exactness check only (no models; NOT yet run: the
+    #      dataset host's TLS chain is untrusted on the author machine, use the Colab stage)
+    python -I code/movielens_rule_check.py --data DATA/movielens --out results/movielens
 
 UCI archives: 296 (Diabetes 130-US), 222 (Bank Marketing), 2 (Adult), 350 (credit default),
 31 (Covertype); URLs in `run_all.ps1`. `review/feasibility_audit.md` classifies every
