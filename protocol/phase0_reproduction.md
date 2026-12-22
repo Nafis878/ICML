@@ -47,3 +47,21 @@ powershell -ExecutionPolicy Bypass -File run_all.ps1 -Data <DATA> -Python <PYTHO
 - Outputs go to `results_rerun/` (not committed; its file hashes are committed as
   `audit/rerun_manifest.csv`). `results/` and `paper/figs/` are not written.
 - Not run: MovieLens (E38), whose data are not available on this machine. It is not in the paper.
+
+## Amendment 1 (written before the recount scripts were run)
+
+Three numbers in the paper were computed outside a logged script. Two recount scripts reproduce
+them from the same data and write new result files; nothing existing is overwritten.
+
+| script | output | printed value it must reproduce |
+|---|---|---|
+| `code/kg_wordnet_counts.py` | `results/kg/exp_R_wordnet_counts.csv` | 377,592 pointers in WordNet 3.0 |
+| `code/flusight_vintage_unknown.py` | `results/exp_I_flusight_vintage_unknown.csv` | 21,935 of the 22,036 final-only rows (lenient, both rules) have an unknown real-time baseline |
+
+- Pass: the recount equals the printed value. Fail: it differs; the paper is then corrected to
+  the recount and the difference is listed in `audit/phase0_report.md`.
+- A third number, the maximum difference for "raw Brier skill against FluSight-equal_cat"
+  (Appendix: Skill on FluSight), has no logged source: the published skill table is never parsed.
+  It is removed from the text rather than recomputed, and listed as untraced in the report.
+- The registry is the Python file `audit/numbers_registry.py` (not a CSV), so that each source
+  expression is code that `code/audit_numbers.py` evaluates.
