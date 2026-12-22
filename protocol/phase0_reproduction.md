@@ -73,3 +73,21 @@ them from the same data and write new result files; nothing existing is overwrit
 | `code/iclr_counts.py` | `results/rebuild_iclr/exp_aiscientist_counts.csv` | 500 submissions; 87 with maximum rating at most 5, none accepted; 316 negatives ($\rho=87/316$) |
 
 Same pass/fail rule as Amendment 1.
+
+## Amendment 3 (written before the data counts were run)
+
+`code/data_counts.py` writes `results/exp_S_data_counts.csv` with counts of the public data that the
+appendices quote but no analysis script stores. It must reproduce:
+
+| quantity | printed |
+|---|---|
+| versions of owid-energy-data.csv in its git history | 33 (2020-09 to 2026-04) |
+| vaccination series with coverage above 1; an example value | 4 series; 1.196 |
+| bins of the FluSight Network season-peak target | 131 |
+| locations of the Nextstrain counts file | 134 countries |
+| open-metadata sequences with submission dates | 9.4 million |
+| Bank Marketing calls with duration 0; of them subscribed | 4; 0 |
+
+Same pass/fail rule as Amendment 1. The two-count certificates of FluSight at thresholds 0.001 and
+0.05 (265 and 219) and the deep-extension run time (3.0 hours) are recomputed from logged result
+files by `code/paper_derived.py`, under the same rule.
