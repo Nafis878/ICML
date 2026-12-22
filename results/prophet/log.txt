@@ -1,0 +1,32 @@
+﻿250 events
+500 events
+750 events
+1000 events
+1250 events
+1500 events
+1750 events
+2000 events
+2250 events
+2500 events
+2750 events
+3000 events
+                     scope  events  markets  matched  result_disagree  settled_before  closed_before  settled_yes  settled_no  events_with_settled  rho_unweighted  rho_event_weighted  rho_closed_event_weighted
+                all events    3000    35670    35670                0             854            924          433         421                  152        0.023942            0.016803                   0.018228
+  default liquidity filter    1225     8579     8579                0               2              2            0           2                    2        0.000233            0.000028                   0.000028
+   cat:Climate and Weather      49      340      340                0               7              7            2           5                    4        0.020588            0.019072                   0.019072
+           cat:Commodities      34      783      783                0               1              1            1           0                    1        0.001277            0.001471                   0.001471
+             cat:Companies      70      620      620                0               1              1            1           0                    1        0.001613            0.000649                   0.000649
+                cat:Crypto     124     4988     4988                0              27             29           25           2                   13        0.005413            0.031580                   0.034806
+             cat:Economics      87      883      883                0               0              0            0           0                    0        0.000000            0.000000                   0.000000
+             cat:Education       1        5        5                0               0              0            0           0                    0        0.000000            0.000000                   0.000000
+             cat:Elections     143     1038     1038                0               5              5            2           3                    4        0.004817            0.006527                   0.006527
+         cat:Entertainment     375     4961     4961                0              74             58           32          42                   17        0.014916            0.011497                   0.008241
+            cat:Financials      98     1449     1449                0               9              9            7           2                    4        0.006211            0.017444                   0.017444
+                cat:Health       4       16       16                0               0              0            0           0                    0        0.000000            0.000000                   0.000000
+              cat:Mentions     205     4188     4188                0             304            429          271          33                   30        0.072588            0.055798                   0.090316
+              cat:Politics     242     2179     2179                0              89             92           26          63                   26        0.040844            0.042919                   0.044469
+cat:Science and Technology      34      297      297                0              12             12            6           6                    6        0.040404            0.073975                   0.073975
+                cat:Social      16      101      101                0               5              5            5           0                    1        0.049505            0.028409                   0.028409
+                cat:Sports    1500    13690    13690                0             319            275           54         265                   44        0.023302            0.009031                   0.007461
+        cat:Transportation       2        5        5                0               0              0            0           0                    0        0.000000            0.000000                   0.000000
+                 cat:World      16      127      127                0               1              1            1           0                    1        0.007874            0.010417                   0.010417

@@ -1,0 +1,671 @@
+﻿== readmission: n 101,766, positives 11,357
+  readmission s0 logistic_regression#0 0s
+  readmission s0 logistic_regression#1 0s
+  readmission s0 logistic_regression#2 0s
+  readmission s0 random_forest#0 3s
+  readmission s0 random_forest#1 3s
+  readmission s0 random_forest#2 3s
+  readmission s0 hist_gradient_boosting#0 2s
+  readmission s0 hist_gradient_boosting#1 1s
+  readmission s0 hist_gradient_boosting#2 0s
+  readmission s0 lightgbm#0 0s
+  readmission s0 lightgbm#1 1s
+  readmission s0 lightgbm#2 1s
+  readmission s0 xgboost#0 1s
+  readmission s0 xgboost#1 1s
+  readmission s0 xgboost#2 1s
+  readmission s0 mlp#0 2s
+  readmission s0 mlp#1 7s
+  readmission s0 mlp#2 10s
+  readmission s0 resnet#0 7s
+  readmission s0 resnet#1 8s
+  readmission s0 resnet#2 34s
+  readmission s0 ft_transformer#0 81s
+  readmission s0 ft_transformer#1 232s
+  readmission s0 ft_transformer#2 183s
+{'dataset': 'readmission', 'seed': 0, 'rule': 'documented', 'rho_eff': np.float64(0.020101893897441547), 'winner_changed': False, 'kendall': np.float64(0.9420289855072465), 'reordered': 8, 'reordered_sig_rep_holm': 0, 'certified_l0': 10, 'certified_l1': 11, 'cert_l0_and_reordered': 0}
+  readmission s1 logistic_regression#0 0s
+  readmission s1 logistic_regression#1 0s
+  readmission s1 logistic_regression#2 0s
+  readmission s1 random_forest#0 3s
+  readmission s1 random_forest#1 3s
+  readmission s1 random_forest#2 3s
+  readmission s1 hist_gradient_boosting#0 2s
+  readmission s1 hist_gradient_boosting#1 1s
+  readmission s1 hist_gradient_boosting#2 0s
+  readmission s1 lightgbm#0 0s
+  readmission s1 lightgbm#1 1s
+  readmission s1 lightgbm#2 1s
+  readmission s1 xgboost#0 1s
+  readmission s1 xgboost#1 1s
+  readmission s1 xgboost#2 1s
+  readmission s1 mlp#0 3s
+  readmission s1 mlp#1 4s
+  readmission s1 mlp#2 11s
+  readmission s1 resnet#0 6s
+  readmission s1 resnet#1 10s
+  readmission s1 resnet#2 41s
+  readmission s1 ft_transformer#0 80s
+  readmission s1 ft_transformer#1 140s
+  readmission s1 ft_transformer#2 194s
+{'dataset': 'readmission', 'seed': 1, 'rule': 'documented', 'rho_eff': np.float64(0.018087998668368188), 'winner_changed': False, 'kendall': np.float64(0.9492753623188406), 'reordered': 7, 'reordered_sig_rep_holm': 0, 'certified_l0': 32, 'certified_l1': 33, 'cert_l0_and_reordered': 0}
+  readmission s2 logistic_regression#0 0s
+  readmission s2 logistic_regression#1 0s
+  readmission s2 logistic_regression#2 0s
+  readmission s2 random_forest#0 3s
+  readmission s2 random_forest#1 3s
+  readmission s2 random_forest#2 3s
+  readmission s2 hist_gradient_boosting#0 1s
+  readmission s2 hist_gradient_boosting#1 1s
+  readmission s2 hist_gradient_boosting#2 0s
+  readmission s2 lightgbm#0 0s
+  readmission s2 lightgbm#1 1s
+  readmission s2 lightgbm#2 1s
+  readmission s2 xgboost#0 1s
+  readmission s2 xgboost#1 1s
+  readmission s2 xgboost#2 1s
+  readmission s2 mlp#0 2s
+  readmission s2 mlp#1 5s
+  readmission s2 mlp#2 12s
+  readmission s2 resnet#0 3s
+  readmission s2 resnet#1 7s
+  readmission s2 resnet#2 21s
+  readmission s2 ft_transformer#0 78s
+  readmission s2 ft_transformer#1 177s
+  readmission s2 ft_transformer#2 224s
+{'dataset': 'readmission', 'seed': 2, 'rule': 'documented', 'rho_eff': np.float64(0.018203950644608002), 'winner_changed': False, 'kendall': np.float64(0.9855072463768115), 'reordered': 2, 'reordered_sig_rep_holm': 0, 'certified_l0': 58, 'certified_l1': 61, 'cert_l0_and_reordered': 0}
+  readmission s3 logistic_regression#0 0s
+  readmission s3 logistic_regression#1 0s
+  readmission s3 logistic_regression#2 0s
+  readmission s3 random_forest#0 3s
+  readmission s3 random_forest#1 3s
+  readmission s3 random_forest#2 3s
+  readmission s3 hist_gradient_boosting#0 1s
+  readmission s3 hist_gradient_boosting#1 1s
+  readmission s3 hist_gradient_boosting#2 0s
+  readmission s3 lightgbm#0 0s
+  readmission s3 lightgbm#1 1s
+  readmission s3 lightgbm#2 1s
+  readmission s3 xgboost#0 1s
+  readmission s3 xgboost#1 1s
+  readmission s3 xgboost#2 1s
+  readmission s3 mlp#0 3s
+  readmission s3 mlp#1 4s
+  readmission s3 mlp#2 10s
+  readmission s3 resnet#0 4s
+  readmission s3 resnet#1 7s
+  readmission s3 resnet#2 31s
+  readmission s3 ft_transformer#0 79s
+  readmission s3 ft_transformer#1 223s
+  readmission s3 ft_transformer#2 218s
+{'dataset': 'readmission', 'seed': 3, 'rule': 'documented', 'rho_eff': np.float64(0.01666297608503098), 'winner_changed': False, 'kendall': np.float64(0.9565217391304348), 'reordered': 6, 'reordered_sig_rep_holm': 0, 'certified_l0': 33, 'certified_l1': 33, 'cert_l0_and_reordered': 0}
+  readmission s4 logistic_regression#0 0s
+  readmission s4 logistic_regression#1 0s
+  readmission s4 logistic_regression#2 0s
+  readmission s4 random_forest#0 3s
+  readmission s4 random_forest#1 3s
+  readmission s4 random_forest#2 3s
+  readmission s4 hist_gradient_boosting#0 1s
+  readmission s4 hist_gradient_boosting#1 1s
+  readmission s4 hist_gradient_boosting#2 0s
+  readmission s4 lightgbm#0 1s
+  readmission s4 lightgbm#1 1s
+  readmission s4 lightgbm#2 1s
+  readmission s4 xgboost#0 1s
+  readmission s4 xgboost#1 1s
+  readmission s4 xgboost#2 1s
+  readmission s4 mlp#0 3s
+  readmission s4 mlp#1 4s
+  readmission s4 mlp#2 10s
+  readmission s4 resnet#0 3s
+  readmission s4 resnet#1 11s
+  readmission s4 resnet#2 31s
+  readmission s4 ft_transformer#0 79s
+  readmission s4 ft_transformer#1 230s
+  readmission s4 ft_transformer#2 240s
+{'dataset': 'readmission', 'seed': 4, 'rule': 'documented', 'rho_eff': np.float64(0.018136850783182168), 'winner_changed': False, 'kendall': np.float64(0.9782608695652174), 'reordered': 3, 'reordered_sig_rep_holm': 0, 'certified_l0': 27, 'certified_l1': 30, 'cert_l0_and_reordered': 0}
+  improvement s0 logistic_regression: rep +0.0345 att +0.0259
+  improvement s0 random_forest: rep +0.0327 att +0.0249
+  improvement s0 hist_gradient_boosting: rep +0.0358 att +0.0276
+  improvement s0 lightgbm: rep +0.0354 att +0.0275
+  improvement s0 xgboost: rep +0.0391 att +0.0311
+  improvement s0 mlp: rep +0.0444 att +0.0356
+  improvement s0 resnet: rep +0.0472 att +0.0382
+  improvement s0 ft_transformer: rep +0.0415 att +0.0331
+  improvement s1 logistic_regression: rep +0.0398 att +0.0322
+  improvement s1 random_forest: rep +0.0372 att +0.0308
+  improvement s1 hist_gradient_boosting: rep +0.0386 att +0.0316
+  improvement s1 lightgbm: rep +0.0414 att +0.0346
+  improvement s1 xgboost: rep +0.0447 att +0.0378
+  improvement s1 mlp: rep +0.0317 att +0.0237
+  improvement s1 resnet: rep +0.0444 att +0.0368
+  improvement s1 ft_transformer: rep +0.0369 att +0.0300
+  improvement s2 logistic_regression: rep +0.0333 att +0.0258
+  improvement s2 random_forest: rep +0.0367 att +0.0300
+  improvement s2 hist_gradient_boosting: rep +0.0386 att +0.0322
+  improvement s2 lightgbm: rep +0.0424 att +0.0359
+  improvement s2 xgboost: rep +0.0392 att +0.0329
+  improvement s2 mlp: rep +0.0401 att +0.0322
+  improvement s2 resnet: rep +0.0345 att +0.0268
+  improvement s2 ft_transformer: rep +0.0350 att +0.0285
+  improvement s3 logistic_regression: rep +0.0301 att +0.0228
+  improvement s3 random_forest: rep +0.0285 att +0.0225
+  improvement s3 hist_gradient_boosting: rep +0.0288 att +0.0223
+  improvement s3 lightgbm: rep +0.0334 att +0.0270
+  improvement s3 xgboost: rep +0.0339 att +0.0276
+  improvement s3 mlp: rep +0.0359 att +0.0294
+  improvement s3 resnet: rep +0.0346 att +0.0280
+  improvement s3 ft_transformer: rep +0.0272 att +0.0206
+  improvement s4 logistic_regression: rep +0.0326 att +0.0249
+  improvement s4 random_forest: rep +0.0293 att +0.0228
+  improvement s4 hist_gradient_boosting: rep +0.0315 att +0.0245
+  improvement s4 lightgbm: rep +0.0310 att +0.0242
+  improvement s4 xgboost: rep +0.0362 att +0.0295
+  improvement s4 mlp: rep +0.0402 att +0.0324
+  improvement s4 resnet: rep +0.0355 att +0.0281
+  improvement s4 ft_transformer: rep +0.0266 att +0.0194
+== bank: n 41,188, positives 4,640
+  bank s0 logistic_regression#0 0s
+  bank s0 logistic_regression#1 0s
+  bank s0 logistic_regression#2 0s
+  bank s0 random_forest#0 1s
+  bank s0 random_forest#1 1s
+  bank s0 random_forest#2 1s
+  bank s0 hist_gradient_boosting#0 0s
+  bank s0 hist_gradient_boosting#1 0s
+  bank s0 hist_gradient_boosting#2 0s
+  bank s0 lightgbm#0 0s
+  bank s0 lightgbm#1 0s
+  bank s0 lightgbm#2 1s
+  bank s0 xgboost#0 0s
+  bank s0 xgboost#1 0s
+  bank s0 xgboost#2 1s
+  bank s0 mlp#0 1s
+  bank s0 mlp#1 2s
+  bank s0 mlp#2 4s
+  bank s0 resnet#0 3s
+  bank s0 resnet#1 5s
+  bank s0 resnet#2 14s
+  bank s0 ft_transformer#0 26s
+  bank s0 ft_transformer#1 73s
+  bank s0 ft_transformer#2 103s
+{'dataset': 'bank', 'seed': 0, 'rule': 'documented', 'rho_eff': np.float64(0.0), 'winner_changed': False, 'kendall': np.float64(1.0), 'reordered': 0, 'reordered_sig_rep_holm': 0, 'certified_l0': 276, 'certified_l1': 276, 'cert_l0_and_reordered': 0}
+{'dataset': 'bank', 'seed': 0, 'rule': 'empirical', 'rho_eff': np.float64(0.05937072503419971), 'winner_changed': False, 'kendall': np.float64(0.9927536231884059), 'reordered': 1, 'reordered_sig_rep_holm': 0, 'certified_l0': 0, 'certified_l1': 0, 'cert_l0_and_reordered': 0}
+  bank s1 logistic_regression#0 0s
+  bank s1 logistic_regression#1 0s
+  bank s1 logistic_regression#2 0s
+  bank s1 random_forest#0 1s
+  bank s1 random_forest#1 1s
+  bank s1 random_forest#2 1s
+  bank s1 hist_gradient_boosting#0 1s
+  bank s1 hist_gradient_boosting#1 0s
+  bank s1 hist_gradient_boosting#2 0s
+  bank s1 lightgbm#0 0s
+  bank s1 lightgbm#1 0s
+  bank s1 lightgbm#2 1s
+  bank s1 xgboost#0 0s
+  bank s1 xgboost#1 0s
+  bank s1 xgboost#2 0s
+  bank s1 mlp#0 1s
+  bank s1 mlp#1 2s
+  bank s1 mlp#2 4s
+  bank s1 resnet#0 3s
+  bank s1 resnet#1 7s
+  bank s1 resnet#2 21s
+  bank s1 ft_transformer#0 26s
+  bank s1 ft_transformer#1 76s
+  bank s1 ft_transformer#2 89s
+{'dataset': 'bank', 'seed': 1, 'rule': 'documented', 'rho_eff': np.float64(0.0002735978112174964), 'winner_changed': False, 'kendall': np.float64(1.0), 'reordered': 0, 'reordered_sig_rep_holm': 0, 'certified_l0': 270, 'certified_l1': 271, 'cert_l0_and_reordered': 0}
+{'dataset': 'bank', 'seed': 1, 'rule': 'empirical', 'rho_eff': np.float64(0.05663474692202464), 'winner_changed': False, 'kendall': np.float64(0.9927536231884059), 'reordered': 1, 'reordered_sig_rep_holm': 0, 'certified_l0': 0, 'certified_l1': 0, 'cert_l0_and_reordered': 0}
+  bank s2 logistic_regression#0 0s
+  bank s2 logistic_regression#1 0s
+  bank s2 logistic_regression#2 0s
+  bank s2 random_forest#0 1s
+  bank s2 random_forest#1 1s
+  bank s2 random_forest#2 1s
+  bank s2 hist_gradient_boosting#0 0s
+  bank s2 hist_gradient_boosting#1 0s
+  bank s2 hist_gradient_boosting#2 0s
+  bank s2 lightgbm#0 0s
+  bank s2 lightgbm#1 0s
+  bank s2 lightgbm#2 1s
+  bank s2 xgboost#0 0s
+  bank s2 xgboost#1 0s
+  bank s2 xgboost#2 0s
+  bank s2 mlp#0 1s
+  bank s2 mlp#1 2s
+  bank s2 mlp#2 4s
+  bank s2 resnet#0 3s
+  bank s2 resnet#1 6s
+  bank s2 resnet#2 15s
+  bank s2 ft_transformer#0 25s
+  bank s2 ft_transformer#1 75s
+  bank s2 ft_transformer#2 122s
+{'dataset': 'bank', 'seed': 2, 'rule': 'documented', 'rho_eff': np.float64(0.0), 'winner_changed': False, 'kendall': np.float64(1.0), 'reordered': 0, 'reordered_sig_rep_holm': 0, 'certified_l0': 276, 'certified_l1': 276, 'cert_l0_and_reordered': 0}
+{'dataset': 'bank', 'seed': 2, 'rule': 'empirical', 'rho_eff': np.float64(0.12447388438133877), 'winner_changed': False, 'kendall': np.float64(0.9565217391304348), 'reordered': 6, 'reordered_sig_rep_holm': 0, 'certified_l0': 0, 'certified_l1': 0, 'cert_l0_and_reordered': 0}
+  bank s3 logistic_regression#0 0s
+  bank s3 logistic_regression#1 0s
+  bank s3 logistic_regression#2 0s
+  bank s3 random_forest#0 1s
+  bank s3 random_forest#1 1s
+  bank s3 random_forest#2 1s
+  bank s3 hist_gradient_boosting#0 1s
+  bank s3 hist_gradient_boosting#1 0s
+  bank s3 hist_gradient_boosting#2 0s
+  bank s3 lightgbm#0 0s
+  bank s3 lightgbm#1 0s
+  bank s3 lightgbm#2 1s
+  bank s3 xgboost#0 0s
+  bank s3 xgboost#1 0s
+  bank s3 xgboost#2 1s
+  bank s3 mlp#0 1s
+  bank s3 mlp#1 2s
+  bank s3 mlp#2 4s
+  bank s3 resnet#0 3s
+  bank s3 resnet#1 8s
+  bank s3 resnet#2 22s
+  bank s3 ft_transformer#0 26s
+  bank s3 ft_transformer#1 48s
+  bank s3 ft_transformer#2 83s
+{'dataset': 'bank', 'seed': 3, 'rule': 'documented', 'rho_eff': np.float64(0.0), 'winner_changed': False, 'kendall': np.float64(1.0), 'reordered': 0, 'reordered_sig_rep_holm': 0, 'certified_l0': 276, 'certified_l1': 276, 'cert_l0_and_reordered': 0}
+{'dataset': 'bank', 'seed': 3, 'rule': 'empirical', 'rho_eff': np.float64(0.1153182343506769), 'winner_changed': False, 'kendall': np.float64(0.9565217391304348), 'reordered': 6, 'reordered_sig_rep_holm': 0, 'certified_l0': 0, 'certified_l1': 0, 'cert_l0_and_reordered': 0}
+  bank s4 logistic_regression#0 0s
+  bank s4 logistic_regression#1 0s
+  bank s4 logistic_regression#2 0s
+  bank s4 random_forest#0 1s
+  bank s4 random_forest#1 1s
+  bank s4 random_forest#2 1s
+  bank s4 hist_gradient_boosting#0 0s
+  bank s4 hist_gradient_boosting#1 0s
+  bank s4 hist_gradient_boosting#2 0s
+  bank s4 lightgbm#0 0s
+  bank s4 lightgbm#1 0s
+  bank s4 lightgbm#2 1s
+  bank s4 xgboost#0 0s
+  bank s4 xgboost#1 0s
+  bank s4 xgboost#2 0s
+  bank s4 mlp#0 1s
+  bank s4 mlp#1 2s
+  bank s4 mlp#2 5s
+  bank s4 resnet#0 3s
+  bank s4 resnet#1 5s
+  bank s4 resnet#2 8s
+  bank s4 ft_transformer#0 26s
+  bank s4 ft_transformer#1 76s
+  bank s4 ft_transformer#2 103s
+{'dataset': 'bank', 'seed': 4, 'rule': 'documented', 'rho_eff': np.float64(0.0001367989056088037), 'winner_changed': False, 'kendall': np.float64(1.0), 'reordered': 0, 'reordered_sig_rep_holm': 0, 'certified_l0': 273, 'certified_l1': 274, 'cert_l0_and_reordered': 0}
+{'dataset': 'bank', 'seed': 4, 'rule': 'empirical', 'rho_eff': np.float64(0.05636114911080714), 'winner_changed': False, 'kendall': np.float64(0.9782608695652174), 'reordered': 3, 'reordered_sig_rep_holm': 0, 'certified_l0': 0, 'certified_l1': 0, 'cert_l0_and_reordered': 0}
+== adult: n 48,842, positives 11,687
+  adult s0 logistic_regression#0 0s
+  adult s0 logistic_regression#1 0s
+  adult s0 logistic_regression#2 0s
+  adult s0 random_forest#0 1s
+  adult s0 random_forest#1 1s
+  adult s0 random_forest#2 1s
+  adult s0 hist_gradient_boosting#0 1s
+  adult s0 hist_gradient_boosting#1 1s
+  adult s0 hist_gradient_boosting#2 0s
+  adult s0 lightgbm#0 0s
+  adult s0 lightgbm#1 0s
+  adult s0 lightgbm#2 1s
+  adult s0 xgboost#0 0s
+  adult s0 xgboost#1 0s
+  adult s0 xgboost#2 1s
+  adult s0 mlp#0 2s
+  adult s0 mlp#1 3s
+  adult s0 mlp#2 8s
+  adult s0 resnet#0 3s
+  adult s0 resnet#1 8s
+  adult s0 resnet#2 22s
+  adult s0 ft_transformer#0 23s
+  adult s0 ft_transformer#1 59s
+  adult s0 ft_transformer#2 48s
+{'dataset': 'adult', 'seed': 0, 'rule': 'empirical', 'rho_eff': np.float64(0.04117884537747274), 'winner_changed': False, 'kendall': np.float64(1.0), 'reordered': 0, 'reordered_sig_rep_holm': 0, 'certified_l0': 0, 'certified_l1': 97, 'cert_l0_and_reordered': 0}
+  adult s1 logistic_regression#0 0s
+  adult s1 logistic_regression#1 0s
+  adult s1 logistic_regression#2 0s
+  adult s1 random_forest#0 1s
+  adult s1 random_forest#1 1s
+  adult s1 random_forest#2 1s
+  adult s1 hist_gradient_boosting#0 1s
+  adult s1 hist_gradient_boosting#1 1s
+  adult s1 hist_gradient_boosting#2 0s
+  adult s1 lightgbm#0 0s
+  adult s1 lightgbm#1 0s
+  adult s1 lightgbm#2 1s
+  adult s1 xgboost#0 0s
+  adult s1 xgboost#1 0s
+  adult s1 xgboost#2 1s
+  adult s1 mlp#0 2s
+  adult s1 mlp#1 3s
+  adult s1 mlp#2 6s
+  adult s1 resnet#0 3s
+  adult s1 resnet#1 6s
+  adult s1 resnet#2 18s
+  adult s1 ft_transformer#0 22s
+  adult s1 ft_transformer#1 61s
+  adult s1 ft_transformer#2 75s
+{'dataset': 'adult', 'seed': 1, 'rule': 'empirical', 'rho_eff': np.float64(0.04064055981698289), 'winner_changed': False, 'kendall': np.float64(1.0), 'reordered': 0, 'reordered_sig_rep_holm': 0, 'certified_l0': 0, 'certified_l1': 94, 'cert_l0_and_reordered': 0}
+  adult s2 logistic_regression#0 0s
+  adult s2 logistic_regression#1 0s
+  adult s2 logistic_regression#2 0s
+  adult s2 random_forest#0 1s
+  adult s2 random_forest#1 1s
+  adult s2 random_forest#2 1s
+  adult s2 hist_gradient_boosting#0 1s
+  adult s2 hist_gradient_boosting#1 1s
+  adult s2 hist_gradient_boosting#2 0s
+  adult s2 lightgbm#0 0s
+  adult s2 lightgbm#1 0s
+  adult s2 lightgbm#2 1s
+  adult s2 xgboost#0 0s
+  adult s2 xgboost#1 0s
+  adult s2 xgboost#2 1s
+  adult s2 mlp#0 1s
+  adult s2 mlp#1 4s
+  adult s2 mlp#2 11s
+  adult s2 resnet#0 4s
+  adult s2 resnet#1 7s
+  adult s2 resnet#2 27s
+  adult s2 ft_transformer#0 21s
+  adult s2 ft_transformer#1 58s
+  adult s2 ft_transformer#2 93s
+{'dataset': 'adult', 'seed': 2, 'rule': 'empirical', 'rho_eff': np.float64(0.03835284618490109), 'winner_changed': False, 'kendall': np.float64(0.9927536231884059), 'reordered': 1, 'reordered_sig_rep_holm': 0, 'certified_l0': 0, 'certified_l1': 101, 'cert_l0_and_reordered': 0}
+  adult s3 logistic_regression#0 0s
+  adult s3 logistic_regression#1 0s
+  adult s3 logistic_regression#2 0s
+  adult s3 random_forest#0 1s
+  adult s3 random_forest#1 1s
+  adult s3 random_forest#2 1s
+  adult s3 hist_gradient_boosting#0 1s
+  adult s3 hist_gradient_boosting#1 1s
+  adult s3 hist_gradient_boosting#2 0s
+  adult s3 lightgbm#0 0s
+  adult s3 lightgbm#1 0s
+  adult s3 lightgbm#2 1s
+  adult s3 xgboost#0 0s
+  adult s3 xgboost#1 0s
+  adult s3 xgboost#2 1s
+  adult s3 mlp#0 2s
+  adult s3 mlp#1 6s
+  adult s3 mlp#2 10s
+  adult s3 resnet#0 3s
+  adult s3 resnet#1 10s
+  adult s3 resnet#2 36s
+  adult s3 ft_transformer#0 23s
+  adult s3 ft_transformer#1 61s
+  adult s3 ft_transformer#2 108s
+{'dataset': 'adult', 'seed': 3, 'rule': 'empirical', 'rho_eff': np.float64(0.038621988965146015), 'winner_changed': False, 'kendall': np.float64(1.0), 'reordered': 0, 'reordered_sig_rep_holm': 0, 'certified_l0': 0, 'certified_l1': 118, 'cert_l0_and_reordered': 0}
+  adult s4 logistic_regression#0 0s
+  adult s4 logistic_regression#1 0s
+  adult s4 logistic_regression#2 0s
+  adult s4 random_forest#0 1s
+  adult s4 random_forest#1 1s
+  adult s4 random_forest#2 1s
+  adult s4 hist_gradient_boosting#0 1s
+  adult s4 hist_gradient_boosting#1 1s
+  adult s4 hist_gradient_boosting#2 0s
+  adult s4 lightgbm#0 0s
+  adult s4 lightgbm#1 0s
+  adult s4 lightgbm#2 1s
+  adult s4 xgboost#0 0s
+  adult s4 xgboost#1 1s
+  adult s4 xgboost#2 1s
+  adult s4 mlp#0 2s
+  adult s4 mlp#1 3s
+  adult s4 mlp#2 7s
+  adult s4 resnet#0 4s
+  adult s4 resnet#1 8s
+  adult s4 resnet#2 14s
+  adult s4 ft_transformer#0 22s
+  adult s4 ft_transformer#1 61s
+  adult s4 ft_transformer#2 96s
+{'dataset': 'adult', 'seed': 4, 'rule': 'empirical', 'rho_eff': np.float64(0.037679989234288835), 'winner_changed': False, 'kendall': np.float64(1.0), 'reordered': 0, 'reordered_sig_rep_holm': 0, 'certified_l0': 0, 'certified_l1': 98, 'cert_l0_and_reordered': 0}
+== credit: n 30,000, positives 6,636
+  credit s0 logistic_regression#0 0s
+  credit s0 logistic_regression#1 0s
+  credit s0 logistic_regression#2 0s
+  credit s0 random_forest#0 1s
+  credit s0 random_forest#1 1s
+  credit s0 random_forest#2 1s
+  credit s0 hist_gradient_boosting#0 0s
+  credit s0 hist_gradient_boosting#1 0s
+  credit s0 hist_gradient_boosting#2 0s
+  credit s0 lightgbm#0 0s
+  credit s0 lightgbm#1 0s
+  credit s0 lightgbm#2 1s
+  credit s0 xgboost#0 0s
+  credit s0 xgboost#1 0s
+  credit s0 xgboost#2 1s
+  credit s0 mlp#0 1s
+  credit s0 mlp#1 1s
+  credit s0 mlp#2 4s
+  credit s0 resnet#0 2s
+  credit s0 resnet#1 5s
+  credit s0 resnet#2 18s
+  credit s0 ft_transformer#0 26s
+  credit s0 ft_transformer#1 47s
+  credit s0 ft_transformer#2 52s
+  credit s1 logistic_regression#0 0s
+  credit s1 logistic_regression#1 0s
+  credit s1 logistic_regression#2 0s
+  credit s1 random_forest#0 1s
+  credit s1 random_forest#1 1s
+  credit s1 random_forest#2 1s
+  credit s1 hist_gradient_boosting#0 0s
+  credit s1 hist_gradient_boosting#1 0s
+  credit s1 hist_gradient_boosting#2 0s
+  credit s1 lightgbm#0 0s
+  credit s1 lightgbm#1 0s
+  credit s1 lightgbm#2 1s
+  credit s1 xgboost#0 0s
+  credit s1 xgboost#1 0s
+  credit s1 xgboost#2 1s
+  credit s1 mlp#0 1s
+  credit s1 mlp#1 1s
+  credit s1 mlp#2 5s
+  credit s1 resnet#0 2s
+  credit s1 resnet#1 6s
+  credit s1 resnet#2 8s
+  credit s1 ft_transformer#0 20s
+  credit s1 ft_transformer#1 54s
+  credit s1 ft_transformer#2 70s
+  credit s2 logistic_regression#0 0s
+  credit s2 logistic_regression#1 0s
+  credit s2 logistic_regression#2 0s
+  credit s2 random_forest#0 1s
+  credit s2 random_forest#1 1s
+  credit s2 random_forest#2 1s
+  credit s2 hist_gradient_boosting#0 0s
+  credit s2 hist_gradient_boosting#1 0s
+  credit s2 hist_gradient_boosting#2 0s
+  credit s2 lightgbm#0 0s
+  credit s2 lightgbm#1 0s
+  credit s2 lightgbm#2 2s
+  credit s2 xgboost#0 0s
+  credit s2 xgboost#1 0s
+  credit s2 xgboost#2 1s
+  credit s2 mlp#0 1s
+  credit s2 mlp#1 1s
+  credit s2 mlp#2 3s
+  credit s2 resnet#0 3s
+  credit s2 resnet#1 4s
+  credit s2 resnet#2 19s
+  credit s2 ft_transformer#0 27s
+  credit s2 ft_transformer#1 57s
+  credit s2 ft_transformer#2 80s
+  credit s3 logistic_regression#0 0s
+  credit s3 logistic_regression#1 0s
+  credit s3 logistic_regression#2 0s
+  credit s3 random_forest#0 1s
+  credit s3 random_forest#1 1s
+  credit s3 random_forest#2 1s
+  credit s3 hist_gradient_boosting#0 0s
+  credit s3 hist_gradient_boosting#1 0s
+  credit s3 hist_gradient_boosting#2 0s
+  credit s3 lightgbm#0 0s
+  credit s3 lightgbm#1 1s
+  credit s3 lightgbm#2 2s
+  credit s3 xgboost#0 0s
+  credit s3 xgboost#1 0s
+  credit s3 xgboost#2 1s
+  credit s3 mlp#0 1s
+  credit s3 mlp#1 1s
+  credit s3 mlp#2 3s
+  credit s3 resnet#0 4s
+  credit s3 resnet#1 8s
+  credit s3 resnet#2 23s
+  credit s3 ft_transformer#0 30s
+  credit s3 ft_transformer#1 67s
+  credit s3 ft_transformer#2 87s
+  credit s4 logistic_regression#0 0s
+  credit s4 logistic_regression#1 0s
+  credit s4 logistic_regression#2 0s
+  credit s4 random_forest#0 1s
+  credit s4 random_forest#1 1s
+  credit s4 random_forest#2 1s
+  credit s4 hist_gradient_boosting#0 0s
+  credit s4 hist_gradient_boosting#1 0s
+  credit s4 hist_gradient_boosting#2 0s
+  credit s4 lightgbm#0 0s
+  credit s4 lightgbm#1 0s
+  credit s4 lightgbm#2 1s
+  credit s4 xgboost#0 0s
+  credit s4 xgboost#1 0s
+  credit s4 xgboost#2 1s
+  credit s4 mlp#0 1s
+  credit s4 mlp#1 1s
+  credit s4 mlp#2 2s
+  credit s4 resnet#0 3s
+  credit s4 resnet#1 7s
+  credit s4 resnet#2 10s
+  credit s4 ft_transformer#0 27s
+  credit s4 ft_transformer#1 82s
+  credit s4 ft_transformer#2 78s
+== covertype: n 50,000, positives 24,380
+  covertype s0 logistic_regression#0 0s
+  covertype s0 logistic_regression#1 0s
+  covertype s0 logistic_regression#2 0s
+  covertype s0 random_forest#0 2s
+  covertype s0 random_forest#1 1s
+  covertype s0 random_forest#2 1s
+  covertype s0 hist_gradient_boosting#0 1s
+  covertype s0 hist_gradient_boosting#1 1s
+  covertype s0 hist_gradient_boosting#2 1s
+  covertype s0 lightgbm#0 0s
+  covertype s0 lightgbm#1 1s
+  covertype s0 lightgbm#2 2s
+  covertype s0 xgboost#0 0s
+  covertype s0 xgboost#1 1s
+  covertype s0 xgboost#2 1s
+  covertype s0 mlp#0 4s
+  covertype s0 mlp#1 8s
+  covertype s0 mlp#2 20s
+  covertype s0 resnet#0 15s
+  covertype s0 resnet#1 42s
+  covertype s0 resnet#2 102s
+  covertype s0 ft_transformer#0 25s
+  covertype s0 ft_transformer#1 65s
+  covertype s0 ft_transformer#2 110s
+{'dataset': 'covertype', 'seed': 0, 'rule': 'empirical', 'rho_eff': np.float64(0.01795472287275568), 'winner_changed': False, 'kendall': np.float64(1.0), 'reordered': 0, 'reordered_sig_rep_holm': 0, 'certified_l0': 208, 'certified_l1': 263, 'cert_l0_and_reordered': 0}
+  covertype s1 logistic_regression#0 0s
+  covertype s1 logistic_regression#1 0s
+  covertype s1 logistic_regression#2 0s
+  covertype s1 random_forest#0 1s
+  covertype s1 random_forest#1 1s
+  covertype s1 random_forest#2 1s
+  covertype s1 hist_gradient_boosting#0 1s
+  covertype s1 hist_gradient_boosting#1 1s
+  covertype s1 hist_gradient_boosting#2 1s
+  covertype s1 lightgbm#0 0s
+  covertype s1 lightgbm#1 1s
+  covertype s1 lightgbm#2 1s
+  covertype s1 xgboost#0 0s
+  covertype s1 xgboost#1 0s
+  covertype s1 xgboost#2 1s
+  covertype s1 mlp#0 2s
+  covertype s1 mlp#1 6s
+  covertype s1 mlp#2 28s
+  covertype s1 resnet#0 11s
+  covertype s1 resnet#1 27s
+  covertype s1 resnet#2 81s
+  covertype s1 ft_transformer#0 21s
+  covertype s1 ft_transformer#1 57s
+  covertype s1 ft_transformer#2 103s
+{'dataset': 'covertype', 'seed': 1, 'rule': 'empirical', 'rho_eff': np.float64(0.021077283372365363), 'winner_changed': False, 'kendall': np.float64(1.0), 'reordered': 0, 'reordered_sig_rep_holm': 0, 'certified_l0': 207, 'certified_l1': 262, 'cert_l0_and_reordered': 0}
+  covertype s2 logistic_regression#0 0s
+  covertype s2 logistic_regression#1 0s
+  covertype s2 logistic_regression#2 0s
+  covertype s2 random_forest#0 1s
+  covertype s2 random_forest#1 1s
+  covertype s2 random_forest#2 1s
+  covertype s2 hist_gradient_boosting#0 1s
+  covertype s2 hist_gradient_boosting#1 1s
+  covertype s2 hist_gradient_boosting#2 1s
+  covertype s2 lightgbm#0 0s
+  covertype s2 lightgbm#1 1s
+  covertype s2 lightgbm#2 2s
+  covertype s2 xgboost#0 0s
+  covertype s2 xgboost#1 0s
+  covertype s2 xgboost#2 1s
+  covertype s2 mlp#0 4s
+  covertype s2 mlp#1 11s
+  covertype s2 mlp#2 15s
+  covertype s2 resnet#0 12s
+  covertype s2 resnet#1 30s
+  covertype s2 resnet#2 87s
+  covertype s2 ft_transformer#0 23s
+  covertype s2 ft_transformer#1 63s
+  covertype s2 ft_transformer#2 113s
+{'dataset': 'covertype', 'seed': 2, 'rule': 'empirical', 'rho_eff': np.float64(0.020491803278688492), 'winner_changed': False, 'kendall': np.float64(1.0), 'reordered': 0, 'reordered_sig_rep_holm': 0, 'certified_l0': 206, 'certified_l1': 263, 'cert_l0_and_reordered': 0}
+  covertype s3 logistic_regression#0 0s
+  covertype s3 logistic_regression#1 0s
+  covertype s3 logistic_regression#2 0s
+  covertype s3 random_forest#0 1s
+  covertype s3 random_forest#1 1s
+  covertype s3 random_forest#2 1s
+  covertype s3 hist_gradient_boosting#0 1s
+  covertype s3 hist_gradient_boosting#1 1s
+  covertype s3 hist_gradient_boosting#2 1s
+  covertype s3 lightgbm#0 0s
+  covertype s3 lightgbm#1 1s
+  covertype s3 lightgbm#2 1s
+  covertype s3 xgboost#0 0s
+  covertype s3 xgboost#1 0s
+  covertype s3 xgboost#2 1s
+  covertype s3 mlp#0 2s
+  covertype s3 mlp#1 14s
+  covertype s3 mlp#2 15s
+  covertype s3 resnet#0 11s
+  covertype s3 resnet#1 29s
+  covertype s3 resnet#2 42s
+  covertype s3 ft_transformer#0 22s
+  covertype s3 ft_transformer#1 60s
+  covertype s3 ft_transformer#2 116s
+{'dataset': 'covertype', 'seed': 3, 'rule': 'empirical', 'rho_eff': np.float64(0.01932084309133486), 'winner_changed': False, 'kendall': np.float64(1.0), 'reordered': 0, 'reordered_sig_rep_holm': 0, 'certified_l0': 215, 'certified_l1': 257, 'cert_l0_and_reordered': 0}
+  covertype s4 logistic_regression#0 0s
+  covertype s4 logistic_regression#1 0s
+  covertype s4 logistic_regression#2 0s
+  covertype s4 random_forest#0 1s
+  covertype s4 random_forest#1 1s
+  covertype s4 random_forest#2 1s
+  covertype s4 hist_gradient_boosting#0 1s
+  covertype s4 hist_gradient_boosting#1 1s
+  covertype s4 hist_gradient_boosting#2 1s
+  covertype s4 lightgbm#0 0s
+  covertype s4 lightgbm#1 1s
+  covertype s4 lightgbm#2 1s
+  covertype s4 xgboost#0 0s
+  covertype s4 xgboost#1 1s
+  covertype s4 xgboost#2 1s
+  covertype s4 mlp#0 4s
+  covertype s4 mlp#1 13s
+  covertype s4 mlp#2 26s
+  covertype s4 resnet#0 11s
+  covertype s4 resnet#1 18s
+  covertype s4 resnet#2 64s
+  covertype s4 ft_transformer#0 21s
+  covertype s4 ft_transformer#1 57s
+  covertype s4 ft_transformer#2 106s
+{'dataset': 'covertype', 'seed': 4, 'rule': 'empirical', 'rho_eff': np.float64(0.01990632318501173), 'winner_changed': False, 'kendall': np.float64(1.0), 'reordered': 0, 'reordered_sig_rep_holm': 0, 'certified_l0': 206, 'certified_l1': 267, 'cert_l0_and_reordered': 0}
+done

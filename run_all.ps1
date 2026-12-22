@@ -104,6 +104,20 @@ Invoke-Py (Join-Path $C "ranking_stability.py") --results $R
 Invoke-Py (Join-Path $C "disclosure_bits.py") --results $R          # Theorem 3 on real leaderboards (E31)
 Invoke-Py (Join-Path $C "hub_population_test.py") --results $R      # Proposition 5 on both hubs (E30)
 
+# ---------------------------------------------------------------- 5b. extensions (E35, E36)
+# deep tabular families (TabResNet, FT-Transformer; PyTorch, CPU or GPU), same splits and seeds
+$cd = Join-Path $R "cls_deep"
+Invoke-Py (Join-Path $C "classification_study.py") --uci $uci --protocol (Join-Path $PSScriptRoot "protocol\classification_deep.json") --out $cd --resume
+Invoke-Py (Join-Path $C "classification_summary.py") --results $cd
+Invoke-Py (Join-Path $C "deep_compare.py") --main $R --deep $cd
+# LLM forecasting leaderboard: Prophet Arena sample + Kalshi settlement times (public API, no key)
+$pa = Join-Path $Data "prophet"; New-Item -ItemType Directory -Force $pa | Out-Null
+$pcsv = Join-Path $pa "subset_data_3000.csv"
+if (-not $SkipDownloads -and -not (Test-Path $pcsv)) { Invoke-WebRequest https://huggingface.co/datasets/prophetarena/Prophet-Arena-Subset-3000/resolve/main/subset_data_3000.csv -OutFile $pcsv }
+$pr = Join-Path $R "prophet"
+Invoke-Py (Join-Path $C "prophet_settled_audit.py") --csv $pcsv --cache (Join-Path $Data "kalshi_cache") --out $pr
+Invoke-Py (Join-Path $C "prophet_certify.py") --units (Join-Path $pr "exp_Q_prophet_units.csv") --table (Join-Path $pr "prophet_table6_published.csv") --out $pr
+
 # ---------------------------------------------------------------- 6. figures
 Invoke-Py (Join-Path $C "make_figures_v2.py") $R (Join-Path $PSScriptRoot "paper\figs")
 Write-Host "done"

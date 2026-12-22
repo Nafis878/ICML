@@ -222,6 +222,30 @@ an illustration.
 
 ---
 
+## Prophet Arena (LLM forecasting leaderboard; E36)
+
+**Rule.** A Kalshi market is determined if it had settled before the benchmark's snapshot (the
+event's first pre-close submission). Settlement times come from Kalshi's public trade API.
+Determined units can be Yes or No. The benchmark's metric is Brier, a row-wise kernel, so the
+decomposition needs only that the outcome is fixed before the forecast; its sign does not matter.
+
+**Validation.** All 35,670 markets of the 3,000-event public sample matched Kalshi's records. The
+settled result equals the recorded outcome on all 35,670. 854 markets (433 Yes, 421 No) settled
+before the snapshot, a median 77 h earlier.
+
+**Category: I** (exact, and public at the snapshot). Event-weighted ρ = 0.0168 (95% 0.0137–0.0202);
+0.0183 (0.0109–0.0271) in the leaderboard's window (events closing before 2025-10-11).
+
+**Limitations.**
+- ρ is measured on the public sample, not on the leaderboard's own 1,367 events, which are not
+  released.
+- The released evaluator's default liquidity filter removes 59% of events and all but 2 settled
+  markets. The leaderboard paper does not describe this filter. Whether the published table is
+  affected therefore depends on a scoring detail that is not public.
+- No LLM prediction is public. Only published-score certificates are computed.
+
+---
+
 ## Classification study (`code/classification_study.py`, `protocol/classification.json`)
 
 The protocol was fixed before running.

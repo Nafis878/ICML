@@ -1,0 +1,5 @@
+slice,rho_used,rho,pairs,certified,certified_rounding_safe,uncertified_rounding_safe,possible_winners,winners,ordered_vs_market
+all,rho,0.016802577946965044,276,104,103,166,16,GPT-5 (High);GPT-5;Market Baseline;GPT-5 (Minimal);o3;Grok-4;Grok-3-Mini;GPT-4.1;Gemini 2.5 Pro;Claude Opus 4.1;Claude Sonnet 4;o3-Mini;o4-Mini (High);Kimi-K2;Gemini 2.5 Flash (Reasoning);GPT-4o,6
+all,rho_lo,0.013671199501185748,276,121,115,150,15,GPT-5 (High);GPT-5;Market Baseline;GPT-5 (Minimal);o3;Grok-4;Grok-3-Mini;GPT-4.1;Gemini 2.5 Pro;Claude Opus 4.1;Claude Sonnet 4;o3-Mini;o4-Mini (High);Kimi-K2;Gemini 2.5 Flash (Reasoning),8
+paper window,rho,0.018268380624453563,276,102,99,173,17,GPT-5 (High);GPT-5;Market Baseline;GPT-5 (Minimal);o3;Grok-4;Grok-3-Mini;GPT-4.1;Gemini 2.5 Pro;Claude Opus 4.1;Claude Sonnet 4;o3-Mini;o4-Mini (High);Kimi-K2;Gemini 2.5 Flash (Reasoning);GPT-4o;DeepSeek-V3,6
+paper window,rho_lo,0.010854240023474179,276,137,130,127,11,GPT-5 (High);GPT-5;Market Baseline;GPT-5 (Minimal);o3;Grok-4;Grok-3-Mini;GPT-4.1;Gemini 2.5 Pro;Claude Opus 4.1;Claude Sonnet 4,9

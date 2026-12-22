@@ -1,0 +1,31 @@
+dataset,seed,rule,category,spec,train_coverage,test_flagged,test_counterexamples,eps_hat,eps_upper95
+readmission,0,documented,I,,,363,0,0.0,0.008218745894791959
+readmission,1,documented,I,,,326,0,0.0,0.009147269643070286
+readmission,2,documented,I,,,329,0,0.0,0.009064239065107033
+readmission,3,documented,I,,,301,0,0.0,0.00990323570269468
+readmission,4,documented,I,,,330,0,0.0,0.009036896160106809
+bank,0,documented,I,,,0,0,0.0,1.0
+bank,0,empirical,III,duration <= 36.0 => y=0,0.05700474279460051,434,0,0.0,0.006878840639422332
+bank,1,documented,I,,,2,0,0.0,0.776393202250021
+bank,1,empirical,III,duration <= 36.0 => y=0,0.05682232761765779,414,0,0.0,0.007209950984945167
+bank,2,documented,I,,,0,0,0.0,1.0
+bank,2,empirical,III,duration <= 62.0 => y=0,0.1252736227654141,904,1,0.0011061946902654867,0.005236783865222864
+bank,3,documented,I,,,0,0,0.0,1.0
+bank,3,empirical,III,duration <= 59.0 => y=0,0.11437431594308646,837,1,0.0011947431302270011,0.005655039630248866
+bank,4,documented,I,,,1,0,0.0,0.95
+bank,4,empirical,III,duration <= 36.0 => y=0,0.05700474279460051,412,0,0.0,0.007244823656909398
+adult,0,empirical,III,age <= 18.0 => y=0,0.038668580656737846,306,0,0.0,0.009742208949783376
+adult,1,empirical,III,age <= 18.0 => y=0,0.038130270949219454,302,0,0.0,0.00987060590680961
+adult,2,empirical,III,age <= 18.0 => y=0,0.038758298941324244,285,0,0.0,0.010456290218420658
+adult,3,empirical,III,age <= 18.0 => y=0,0.03965548178718823,287,0,0.0,0.010383803719215767
+adult,4,empirical,III,age <= 18.0 => y=0,0.040687242059931815,280,0,0.0,0.010642012638938061
+credit,0,none found,-,,,0,0,,
+credit,1,none found,-,,,0,0,,
+credit,2,none found,-,,,0,0,,
+credit,3,none found,-,,,0,0,,
+credit,4,none found,-,,,0,0,,
+covertype,0,empirical,III,elevation >= 3438.0 => y=0,0.019711163153786106,92,0,0.0,0.03203786317545172
+covertype,1,empirical,III,elevation <= 2126.0 => y=0,0.019581056466302368,108,0,0.0,0.027357088699751154
+covertype,2,empirical,III,elevation >= 3435.0 => y=0,0.019646109810044235,105,0,0.0,0.028127624003676396
+covertype,3,empirical,III,elevation >= 3436.0 => y=0,0.019776216497527973,99,0,0.0,0.029806673773350886
+covertype,4,empirical,III,elevation <= 2120.0 => y=0,0.019646109810044235,102,0,0.0,0.028942819582926292

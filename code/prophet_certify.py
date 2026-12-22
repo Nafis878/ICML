@@ -42,7 +42,9 @@ def main():
     ap.add_argument("--boot", type=int, default=4000)
     ap.add_argument("--cutoff", default="2025-10-11")
     a = ap.parse_args()
-    u = pd.read_csv(a.units, parse_dates=["snapshot", "event_close", "close_time", "settlement_ts"])
+    u = pd.read_csv(a.units)
+    for col in ("snapshot", "event_close", "close_time", "settlement_ts"):
+        u[col] = pd.to_datetime(u[col], utc=True, format="ISO8601")
     cut = pd.Timestamp(a.cutoff, tz="UTC")
     rng = np.random.default_rng(0)
     rows = []
@@ -85,6 +87,31 @@ def main():
     C.to_csv(os.path.join(a.out, "exp_Q_prophet_certificates.csv"), index=False)
     with pd.option_context("display.width", 250, "display.max_colwidth", 120):
         print(C.to_string(index=False))
+
+    # The market baseline is the one forecaster whose every prediction is public (the snapshot's
+    # ask, as in the released evaluator), so its score on the determined block is observed:
+    # reported Brier = (1 - rho) * open-market Brier + rho * determined-block Brier (event weights).
+    u["p_mkt"] = u.yes_ask / 100.0
+    u["se"] = (u.p_mkt - u.outcome) ** 2
+    m_rows = []
+    for name, v in {"all": u, "paper window": u[u.event_close < cut]}.items():
+        for filt in (False, True):
+            x = v[v.event_liquid] if filt else v
+            ev = x.groupby("event_ticker")
+            m = ev.m_event.first()
+            rep = (ev.se.sum() / m).mean()                    # the evaluator's per-event mean
+            det_w = (x.settled_before / x.m_event)
+            rho_ = float(det_w.groupby(x.event_ticker).sum().mean())
+            R = float((x.se * det_w).groupby(x.event_ticker).sum().mean() / rho_) if rho_ else np.nan
+            H = (rep - rho_ * R) / (1 - rho_) if rho_ else rep
+            m_rows.append(dict(slice=name, liquidity_filter=filt, events=int(x.event_ticker.nunique()),
+                               markets=len(x), markets_per_event=len(x) / x.event_ticker.nunique(),
+                               rho=rho_, market_brier_reported=rep, market_brier_on_determined=R,
+                               market_brier_open=H, penalty_rho_times_R=rho_ * (R if rho_ else 0.0)))
+    Mk = pd.DataFrame(m_rows)
+    Mk.to_csv(os.path.join(a.out, "exp_Q_prophet_market.csv"), index=False)
+    with pd.option_context("display.width", 250):
+        print(Mk.to_string(index=False))
 
 
 if __name__ == "__main__":

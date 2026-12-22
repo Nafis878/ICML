@@ -1,4 +1,4 @@
-\begin{thebibliography}{44}
+\begin{thebibliography}{46}
 \providecommand{\natexlab}[1]{#1}
 \providecommand{\url}[1]{\texttt{#1}}
 \expandafter\ifx\csname urlstyle\endcsname\relax
@@ -84,6 +84,12 @@ Gneiting, T. and Raftery, A.~E.
 \newblock Strictly proper scoring rules, prediction, and estimation.
 \newblock \emph{Journal of the American Statistical Association}, 102\penalty0 (477):\penalty0 359--378, 2007.
 \newblock \doi{10.1198/016214506000001437}.
+
+\bibitem[Gorishniy et~al.(2021)Gorishniy, Rubachev, Khrulkov, and Babenko]{gorishniy2021}
+Gorishniy, Y., Rubachev, I., Khrulkov, V., and Babenko, A.
+\newblock Revisiting deep learning models for tabular data.
+\newblock In \emph{Advances in Neural Information Processing Systems}, 2021.
+\newblock \doi{10.48550/arXiv.2106.11959}.
 
 \bibitem[Hall \& Miller(2009)Hall and Miller]{hall2009}
 Hall, P. and Miller, H.
@@ -256,6 +262,12 @@ Tamer, E.
 \newblock {FluSight} forecast hub.
 \newblock \url{https://github.com/cdcepi/FluSight-forecast-hub}, 2026.
 \newblock Per-team forecasts, target data and categorical evaluation reports. Snapshot of 2026-12-18.
+
+\bibitem[Yang et~al.(2026)Yang, Mahns, Li, Gu, Wu, and Xu]{yang2026prophet}
+Yang, Q., Mahns, S., Li, S., Gu, A., Wu, J., and Xu, H.
+\newblock {LLM}-as-a-prophet: Understanding predictive intelligence with {Prophet Arena}.
+\newblock In \emph{International Conference on Learning Representations}, 2026.
+\newblock \doi{10.48550/arXiv.2510.17638}.
 
 \bibitem[Yeh \& Lien(2009)Yeh and Lien]{yeh2009}
 Yeh, I.-C. and Lien, C.-h.

@@ -603,3 +603,64 @@ eps {0,0.01,0.05}. Determined blocks alternate A_det ~ 1 / ~ 0 (worst case for T
 - Audited (Clopper-Pearson from 200 audited units): max 0.0009 per pair; at most 1% of replicates
   with any false certificate (guarantee: 5%). Audit bound covers the true miss share in >= 95.5% of
   replicates in every cell.
+
+## E36 LLM forecasting leaderboard: Prophet Arena (code/prophet_settled_audit.py, prophet_certify.py;
+results/prophet/exp_Q_prophet_*.csv; 2026-12-22)
+Data: Prophet-Arena-Subset-3000 (Hugging Face, MIT): 3,000 resolved Kalshi events closing 2025-06-17 to
+2026-09-07, one row per event "captured at its first pre-close submission" (market book, outcomes).
+The benchmark's Brier is the mean squared error over all markets of an event, then over events (paper
+arXiv 2510.17638v2, Eq. 1). Per-market close_time / settlement_ts from Kalshi's public trade API
+(/historical/markets, /markets; no key). Rule: determined <=> settlement_ts < snapshot_time.
+- Matching: 35,670 of 35,670 markets matched by outcome name; Kalshi result = recorded outcome on all
+  35,670 (0 disagreements).
+- Settled before the snapshot: 854 markets (2.4%; 433 Yes, 421 No) in 152 events; closed before: 924.
+  60 markets settled before the snapshot but have an event-level close_time after it (e.g. KXNHL-25,
+  "Stanley Cup winner", snapshot 2025-06-17: teams eliminated in April-May were settled No then).
+  735 of the 854 had an empty book at the snapshot (bid 0, ask 100). Snapshot minus settlement: median
+  77 h (10%: 3.5 h, 90%: 1,380 h).
+- Event-weighted rho (the benchmark's weights): 0.0168 (bootstrap over events, 95%: 0.0137-0.0202);
+  events closing before 2025-10-11 (the leaderboard's window; 568 events): 0.0183 (0.0109-0.0271).
+  By category: Mentions 0.056, Sci/Tech 0.074, Politics 0.043, Crypto 0.032, Sports 0.009.
+- The released evaluator's default liquidity filter (skip an event if any yes_ask + no_ask > 1.03)
+  keeps 1,225 of 3,000 events and leaves 2 settled markets (rho 2.8e-5). The paper does not mention a
+  liquidity filter (Eq. 1 averages over all markets); its 1,367 events have 72,136 markets (52.8 per
+  event; subset: 11.9 unfiltered, 7.0 filtered).
+- Certificates on the paper's Table 6 (23 LLMs + market baseline, 276 pairs; Brier in [0,1], so a pair
+  is ordered by published scores iff |dBrier| > rho): rho 0.0168: 104 pairs ordered (103 robust to the
+  3-decimal rounding), 16 of 24 entries possible honest leaders, no LLM ordered above the market (6
+  ordered below it). Window rho 0.0183: 102 pairs, 17 leaders. Lower bounds 0.0137 / 0.0109: 121 / 137
+  pairs, 15 / 11 leaders; still no LLM ordered above the market.
+- Market baseline (ask-implied p = yes_ask/100, as in the released evaluator; its predictions are in
+  the data): all events, no filter: reported Brier 0.1812, on settled markets 0.435, on open markets
+  0.1768; settled markets add 0.0073. Window: 0.1812 / 0.684 / 0.1719; settled markets add 0.0125.
+  Table 6's best LLM beats the market by 0.003. Whether Table 6 scored settled markets with an
+  ask-implied baseline is not stated in the paper; not claimed.
+- Caveats: rho is measured on the public subset, not on the leaderboard's own events (not released);
+  the snapshot is each event's FIRST submission, so later forecasts face at least as many settled
+  markets (rho is a lower bound for them). No LLM prediction is used anywhere.
+
+## E35 Deep tabular families added to the classification study (code/deep_tabular.py,
+protocol/classification_deep.json, code/deep_compare.py; results/cls_deep/; 2026-12-22; added AFTER
+the pre-registered run E29, same splits, seeds, rules and bootstrap)
+Families added: TabResNet (d 64/128/256, blocks 2/3/4, dropout .1/.2/.3) and FT-Transformer (one token
+per original feature, d_token 16/32/64, layers 1/2/2, 4 heads); AdamW, BCE, early stopping on an
+internal 10% stratified holdout of the training split; CPU PyTorch 2.16, 8 threads; 3.0 h wall for all
+8 families (18:46-21:42).
+- Reproduction: the 450 rows of the six original families equal E29 to within 1.8e-7 AUC (val and
+  test, reported and honest); original-family pairs: 3,825, 20 reordered, 1,467 certified (as E29).
+- 24 configurations, 276 pairs per board, 25 boards, 6,900 pairs. Winner changed 0, validation
+  selection changed 0, family winner changed 0 on every board. Hyperparameter selection changed in 3
+  (family, seed, rule) cases (2 readmission, 1 bank learned).
+- No deep configuration wins any board under the reported or the honest metric; validation selects a
+  deep configuration on 1 readmission board, under both metrics. Honest rank of the best deep
+  configuration, median by dataset: readmission 7, covertype 8, bank 9.5, adult 11 (of 24).
+  Mean honest test AUC (all boards): readmission FT-T 0.6665 vs XGBoost 0.6672 (best); covertype
+  ResNet 0.9335 vs LightGBM 0.9358, FT-T 0.8740.
+- Reversals 44 of 6,900 (24 in pairs with a deep model), 0 Holm-significant; certified L0 2,573, 0
+  certified and reversed. Holm significance changed: 72 (readmission 19, bank learned 52, adult 1).
+  Kendall median >= 0.957, min 0.942.
+- Determined block: readmission A_det FT-T 0.976, ResNet 0.998; bias (reported - honest) 0.0056 /
+  0.0062 (other families 0.0050-0.0063). Disposition-feature gain earned on expired encounters:
+  FT-T 0.186-0.271 (median 0.203), ResNet 0.171-0.222 (median 0.191); all eight families 0.153-0.271;
+  every honest gain significant.
+- Verdict: the deep families change nothing in E29's conclusions; they are flattered like the others.

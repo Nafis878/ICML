@@ -231,6 +231,7 @@ def stage_deep(c):
     py("classification_study.py", "--uci", c.uci, "--protocol",
        os.path.join(PROTO, "classification_deep.json"), "--out", out, "--resume")
     py("classification_summary.py", "--results", out)
+    py("deep_compare.py", "--main", c.R, "--deep", out)
 
 
 def stage_prophet(c):

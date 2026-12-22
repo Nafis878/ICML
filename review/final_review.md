@@ -3,7 +3,7 @@
 These are internal, simulated reviews written adversarially against the rev. 4 manuscript
 (`paper/paper.tex`). They are not real ICML reviews. Scores use the ICML 1–10 scale and are
 our honest estimate. **We do not assign a 9.** Every number cited is in
-`raw_materials/experimental_log.md` (E1–E31); the audits are in `review/theorem_audit.md`,
+`raw_materials/experimental_log.md` (E1–E36); the audits are in `review/theorem_audit.md`,
 `review/feasibility_audit.md` and `review/literature_comparison.md`.
 
 ## What revision 4 changed, against the master prompt
@@ -14,6 +14,8 @@ our honest estimate. **We do not assign a 9.** Every number cited is in
 | 2. Exact vs approximate feasibility | Formal Category I/II/III (E, T); `review/feasibility_audit.md`; Table 1 and Appendix B.<br>• FluSight measured against its own `as_of` vintages: Category II, 29 of 24,984 real-time flags wrong, and the robust certificate still never wrong.<br>• FSN, all 99 region-seasons from ILINet vintages: Category II, 61 of 6,677 real-time flags wrong; full rerun with real-time membership gives 173 Holm-significant reversals (230 on final data), 0 certified-and-reversed.<br>• Grid electricity from OWID's git history: 0 of 475 auditable memberships change (origins 2020–22 only).<br>• Lineages from 9.4M submission dates: 33 of 43,189 memberships change, 0 of 97 real-time flags wrong. | Done for both hubs and the lineages; electricity only for origins 2020–22 (earlier first publications are not archived). |
 | 3. Classification study | 5 UCI datasets × 6 families × 3 configurations × 5 seeds, protocol fixed in advance:<br>• documented rules only where they exist;<br>• one pre-specified, train-only rule search (Category III), validated on test;<br>• Credit: none found, reported as such;<br>• AUC/AP/P@k, paired cluster or stratified bootstrap, Holm/BH. | Done. The effects are small, and reported as small. |
 | 4. Practical consequences | Winner, validation selection, family and hyperparameter selection, Kendall τ, significance status before and after, the apparent improvement from the disposition feature, and prevalence sensitivity. | Done. Selection never changes; significance and gain sizes do. |
+| LLM leaderboard (added after rev. 4) | Prophet Arena (ICLR 2026; 23 LLMs + market, Brier on Kalshi markets). Rule: market settled before the benchmark's snapshot (Kalshi's public settlement times; Category I; 854/854 results match the recorded outcome). Event-weighted ρ = 0.018 in the leaderboard's window (sample of 3,000 events). On the published table: 102 of 276 pairs ordered, 17 of 24 possible leaders, no LLM ordered above the market. Settled markets add 0.012 to the market baseline's Brier in the sample's window (the best LLM beats it by 0.003). | Done, with two caveats in the paper: ρ is from the public sample, and the released evaluator's default liquidity filter (not described in the leaderboard paper) removes nearly all settled markets. |
+| Deep tabular models (added after rev. 4) | TabResNet and FT-Transformer (Gorishniy et al., 2021), 3 configurations each, same splits and seeds; CPU, 3.0 h (E35). The six original families reproduce the pre-registered run to within 1.8e-7 AUC (pair-level counts identical). With 24 configurations: 0 winner, validation-selection or family changes; no deep configuration wins any board (best deep median rank 7th–11th of 24); A_det ≥ 0.97 and bias 0.006 on readmission; 17–27% of the disposition gain; 44 of 6,900 pairs reverse (24 involve a deep model), 0 Holm-significant, 0 certified-and-reversed. | Done. Confirms the classification result for small deep models; it does not cover large pretrained models. |
 | 5. Proof audit | `review/theorem_audit.md`: A.4(1) was **false** and is removed and replaced by Thm 2.1; the lattice remark was corrected; missing assumptions were added to A.7, A.10, A.13 and E.1. Tests: 39/39 pass. | Done. |
 
 ## Corrections made during this revision
@@ -82,8 +84,10 @@ contaminated by a block of units of known size but unknown content.
 - The one large effect (230 Holm-significant reversals) comes from a single hub. It holds with
   the real-time determined set from all 99 region-seasons, but shrinks to 173: part of the
   final-data effect depends on revisions made after the forecasts.
-- There are no deep models and no image, language or LLM benchmarks. The "ML benchmarks" framing
-  is broader than the evidence.
+- No image benchmarks. One LLM leaderboard (Prophet Arena) is now covered, but only from published
+  scores and a public sample, and its effect hinges on an undescribed evaluator filter. Deep
+  tabular models (E35) are small, CPU-trained, and change nothing, which strengthens the "rarely
+  matters in tabular classification" finding rather than adding a new effect.
 - The adversarial membership simulation is worst case by design; it shows the failure mode
   exists, not how often it occurs.
 
@@ -139,7 +143,9 @@ contaminated by a block of units of known size but unknown content.
   data's git history began are not archived). FSN and lineage timing are fully audited (E32, E34).
 - The vaccination rule as specified is falsified; no evaluated unit is affected, and it is reported
   as a finding.
-- No neural or foundation-model benchmarks (no torch on this machine; no budget for APIs).
+- Neural coverage is limited: two small deep tabular families (E35, CPU) and one LLM leaderboard
+  from published scores only (E36; no per-event LLM predictions are public, so no honest scores
+  or reversals can be computed there). No image benchmark; no budget for APIs.
 - (A3) violations (shared ensemble members) are not quantified.
 
 ## Internal scores

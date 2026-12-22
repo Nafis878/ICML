@@ -147,6 +147,22 @@ Fourth revision: ranking identification, feasibility audit, classification study
     python -I code/disclosure_bits.py --results results
     python -I code/hub_population_test.py --results results
     python -I code/make_figures_v2.py results paper/figs
+    # E32  second hub, real-time determined set from all 99 ILINet vintages (free Delphi key speeds it up)
+    python -I code/fsn_analysis.py --data fsn --out results/fsn_realtime
+    python -I code/fsn_multiplicity.py --data fsn --out results/fsn_realtime --vintage
+    # E33-E34  timing audits: OWID energy git history; Nextstrain submission dates (~910 MB)
+    git clone --filter=blob:none --no-checkout https://github.com/owid/energy-data.git owid_energy_git
+    python -I code/grid_vintage_audit.py --repo owid_energy_git --git git --energy owid-energy-data.csv --cache owid_energy_vintages --out results
+    curl -L -o ncov_open_metadata.tsv.zst https://data.nextstrain.org/files/ncov/open/metadata.tsv.zst
+    python -I code/lineage_vintage_audit.py --meta ncov_open_metadata.tsv.zst --counts pango_global.tsv.gz --out results
+    # E35  deep tabular families (TabResNet, FT-Transformer; CPU or GPU), same splits and seeds
+    python -I code/classification_study.py --uci <data/uci> --protocol protocol/classification_deep.json --out results/cls_deep --resume
+    python -I code/classification_summary.py --results results/cls_deep
+    python -I code/deep_compare.py --main results --deep results/cls_deep
+    # E36  LLM forecasting leaderboard (Prophet Arena sample + Kalshi settlement times; no key)
+    curl -L -o subset_data_3000.csv https://huggingface.co/datasets/prophetarena/Prophet-Arena-Subset-3000/resolve/main/subset_data_3000.csv
+    python -I code/prophet_settled_audit.py --csv subset_data_3000.csv --cache kalshi_cache --out results/prophet
+    python -I code/prophet_certify.py --units results/prophet/exp_Q_prophet_units.csv --table results/prophet/prophet_table6_published.csv --out results/prophet
 
 UCI archives: 296 (Diabetes 130-US), 222 (Bank Marketing), 2 (Adult), 350 (credit default),
 31 (Covertype); URLs in `run_all.ps1`. `review/feasibility_audit.md` classifies every
