@@ -141,3 +141,47 @@ that were added to `run_all.ps1` after the interrupted instance had read it
 Pass rule unchanged: every number in the text, recomputed from `results_rerun/` by
 `code/audit_numbers.py`, equals the printed value at its printed precision. Every mismatch is
 listed in `audit/phase0_report.md`; nothing is tuned.
+
+## Amendment 6 (2026-12-23, after the rerun finished, before the derived values are recomputed)
+
+The rerun ended with one more failed stage: `code/paper_derived.py` (stage 6) stopped because
+`results_rerun/kg/log.txt` does not exist. Six numbers' sources are console output of a stage,
+saved as a text file when the logged results were made; `run_all.ps1` never writes these files,
+so no rerun can contain them:
+
+| file | stage | read by |
+|---|---|---|
+| `log_grid_rebuild.txt` | `grid_rebuild.py` | registry (complete windows, origins) |
+| `log_uci_readmission.txt` | `uci_readmission.py` | registry (patients, expired, hospice) |
+| `log_nextstrain.txt` | `nextstrain_lineages.py` | `paper_derived.py` (examples, positives) |
+| `log_classification.txt` | `classification_study.py` (main) | registry (Bank Marketing n, positives) |
+| `cls_deep/log.txt` | `classification_study.py` (deep) | `paper_derived.py` (per-configuration seconds) |
+| `kg/log.txt` | `kg_pos_study.py` | registry and `paper_derived.py` (entities, relations, queries, offsets) |
+
+Procedure:
+
+1. **Pipeline fix (future runs).** `run_all.ps1` saves the standard output of these six stages
+   under these names (UTF-8); the deep stage appends, so a resumed run adds to its log.
+2. **This rerun: no stage is repeated.** Each file is copied verbatim from the rerun's own run
+   logs, which hold the console output of every stage, by `audit/extract_stage_logs.py`, which
+   records the source lines and a hash of each copy in `audit/rerun_stage_logs.csv`:
+
+   | file | source lines |
+   |---|---|
+   | `log_grid_rebuild.txt` | `run_log.txt` 428-449 |
+   | `log_uci_readmission.txt` | `run_log.txt` 531-582 |
+   | `log_nextstrain.txt` | `run_log.txt` 721-745 |
+   | `log_classification.txt` | `run_log.txt` 1213-1723 |
+   | `cls_deep/log.txt` | `run_log.txt` 1927-1977, then `run_log_resume2.txt` 1-622 |
+   | `kg/log.txt` | `run_log_resume2.txt` 765-860 |
+
+   Each range runs from the stage's first output line to its last; the boundaries were located
+   by the first and last lines of the logged file of the same name, before any value in them was
+   compared. The deep log leaves out `run_log.txt` 1978-2000 (readmission seed 2, cut off by the
+   interruption of Amendment 5 and repeated in full by `--resume`), so no configuration is counted
+   twice.
+3. `paper_derived.py` is then run on `results_rerun/`, logged in `results_rerun/run_stages.txt`
+   after a line that marks it.
+
+Pass rule unchanged. The deep-extension run time is a wall-clock sum and is not expected to
+reproduce; it is compared and, if it differs, listed like every other number.
