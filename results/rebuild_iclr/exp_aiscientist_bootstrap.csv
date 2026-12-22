@@ -1,0 +1,3 @@
+pair,p_rep,p_cor,p_flip
+claude-3-5-sonnet_reflect_5_ensemble_5 vs gpt-4o-mini_fewshot_1_reflect_5_ensemble_5,0.4586,0.508,0.0974
+gpt-4o_reflect_5_ensemble_5 vs gpt-4o_reflect_5,0.5816,0.464,0.1376

@@ -1,0 +1,266 @@
+\begin{thebibliography}{44}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Agarwal et~al.(2021)Agarwal, Schwarzer, Castro, Courville, and Bellemare]{agarwal2021}
+Agarwal, R., Schwarzer, M., Castro, P.~S., Courville, A.~C., and Bellemare, M.~G.
+\newblock Deep reinforcement learning at the edge of the statistical precipice.
+\newblock In \emph{Advances in Neural Information Processing Systems}, 2021.
+
+\bibitem[Blackard \& Dean(1999)Blackard and Dean]{blackard1999}
+Blackard, J.~A. and Dean, D.~J.
+\newblock Comparative accuracies of artificial neural networks and discriminant analysis in predicting forest cover types from cartographic variables.
+\newblock \emph{Computers and Electronics in Agriculture}, 24\penalty0 (3):\penalty0 131--151, 1999.
+\newblock \doi{10.1016/S0168-1699(99)00046-0}.
+
+\bibitem[Bouthillier et~al.(2021)Bouthillier, Delaunay, Bronzi, Trofimov, Nichyporuk, et~al.]{bouthillier2021}
+Bouthillier, X., Delaunay, P., Bronzi, M., Trofimov, A., Nichyporuk, B., et~al.
+\newblock Accounting for variance in machine learning benchmarks.
+\newblock \emph{arXiv preprint arXiv:2103.03098}, 2021.
+
+\bibitem[Bracher et~al.(2021)Bracher, Ray, Gneiting, and Reich]{bracher2021}
+Bracher, J., Ray, E.~L., Gneiting, T., and Reich, N.~G.
+\newblock Evaluating epidemic forecasts in an interval format.
+\newblock \emph{PLoS Computational Biology}, 2021.
+\newblock \doi{10.1371/journal.pcbi.1008618}.
+
+\bibitem[Brier(1950)]{brier1950}
+Brier, G.~W.
+\newblock Verification of forecasts expressed in terms of probability.
+\newblock \emph{Monthly Weather Review}, 78\penalty0 (1):\penalty0 1--3, 1950.
+\newblock \doi{10.1175/1520-0493(1950)078<0001:VOFEIT>2.0.CO;2}.
+
+\bibitem[Brightwell \& Winkler(1991)Brightwell and Winkler]{brightwell1991}
+Brightwell, G. and Winkler, P.
+\newblock Counting linear extensions.
+\newblock \emph{Order}, 8:\penalty0 225--242, 1991.
+\newblock \doi{10.1007/BF00383444}.
+
+\bibitem[Clopper \& Pearson(1934)Clopper and Pearson]{clopper1934}
+Clopper, C.~J. and Pearson, E.~S.
+\newblock The use of confidence or fiducial limits illustrated in the case of the binomial.
+\newblock \emph{Biometrika}, 26\penalty0 (4):\penalty0 404--413, 1934.
+\newblock \doi{10.1093/biomet/26.4.404}.
+
+\bibitem[Clore et~al.(2014)Clore, Cios, DeShazo, and Strack]{strack2014}
+Clore, J., Cios, K., DeShazo, J., and Strack, B.
+\newblock Diabetes 130-us hospitals for years 1999--2008.
+\newblock UCI Machine Learning Repository, 2014.
+\newblock DOI: 10.24432/C5230J.
+
+\bibitem[Cortes \& Mohri(2004)Cortes and Mohri]{cortes2004}
+Cortes, C. and Mohri, M.
+\newblock Confidence intervals for the area under the {ROC} curve.
+\newblock In \emph{Advances in Neural Information Processing Systems}, 2004.
+
+\bibitem[DeLong et~al.(1988)DeLong, DeLong, and Clarke-Pearson]{delong1988}
+DeLong, E.~R., DeLong, D.~M., and Clarke-Pearson, D.~L.
+\newblock Comparing the areas under two or more correlated receiver operating characteristic curves: a nonparametric approach.
+\newblock \emph{Biometrics}, 1988.
+\newblock \doi{10.2307/2531595}.
+
+\bibitem[Dem{\v{s}}ar(2006)]{demsar2006}
+Dem{\v{s}}ar, J.
+\newblock Statistical comparisons of classifiers over multiple data sets.
+\newblock \emph{Journal of Machine Learning Research}, 2006.
+
+\bibitem[Fawcett(2006)]{fawcett2006}
+Fawcett, T.
+\newblock An introduction to {ROC} analysis.
+\newblock \emph{Pattern Recognition Letters}, 27\penalty0 (8):\penalty0 861--874, 2006.
+\newblock \doi{10.1016/j.patrec.2005.10.010}.
+
+\bibitem[Fishburn(1970)]{fishburn1970}
+Fishburn, P.~C.
+\newblock Intransitive indifference with unequal indifference intervals.
+\newblock \emph{Journal of Mathematical Psychology}, 7:\penalty0 144--149, 1970.
+\newblock \doi{10.1016/0022-2496(70)90062-3}.
+
+\bibitem[Gneiting \& Raftery(2007)Gneiting and Raftery]{gneiting2007}
+Gneiting, T. and Raftery, A.~E.
+\newblock Strictly proper scoring rules, prediction, and estimation.
+\newblock \emph{Journal of the American Statistical Association}, 102\penalty0 (477):\penalty0 359--378, 2007.
+\newblock \doi{10.1198/016214506000001437}.
+
+\bibitem[Hall \& Miller(2009)Hall and Miller]{hall2009}
+Hall, P. and Miller, H.
+\newblock Using the bootstrap to quantify the authority of an empirical ranking.
+\newblock \emph{The Annals of Statistics}, 37\penalty0 (6B):\penalty0 3929--3959, 2009.
+\newblock \doi{10.1214/09-AOS699}.
+
+\bibitem[Hamill \& Juras(2006)Hamill and Juras]{hamill2006}
+Hamill, T.~M. and Juras, J.
+\newblock Measuring forecast skill: is it real skill or is it the varying climatology?
+\newblock \emph{Quarterly Journal of the Royal Meteorological Society}, 2006.
+\newblock \doi{10.1256/qj.06.25}.
+
+\bibitem[Hand \& Till(2001)Hand and Till]{handtill2001}
+Hand, D.~J. and Till, R.~J.
+\newblock A simple generalisation of the area under the {ROC} curve for multiple class classification problems.
+\newblock \emph{Machine Learning}, 2001.
+\newblock \doi{10.1023/A:1010920819831}.
+
+\bibitem[Hanley \& McNeil(1982)Hanley and McNeil]{hanley1982}
+Hanley, J.~A. and McNeil, B.~J.
+\newblock The meaning and use of the area under a receiver operating characteristic {(ROC)} curve.
+\newblock \emph{Radiology}, 143\penalty0 (1):\penalty0 29--36, 1982.
+\newblock \doi{10.1148/radiology.143.1.7063747}.
+
+\bibitem[Hansen et~al.(2011)Hansen, Lunde, and Nason]{hansen2011}
+Hansen, P.~R., Lunde, A., and Nason, J.~M.
+\newblock The model confidence set.
+\newblock \emph{Econometrica}, 79\penalty0 (2):\penalty0 453--497, 2011.
+\newblock \doi{10.3982/ECTA5771}.
+
+\bibitem[Holm(1979)]{holm1979}
+Holm, S.
+\newblock A simple sequentially rejective multiple test procedure.
+\newblock \emph{Scandinavian Journal of Statistics}, 6\penalty0 (2):\penalty0 65--70, 1979.
+
+\bibitem[Horowitz \& Manski(1995)Horowitz and Manski]{horowitz1995}
+Horowitz, J.~L. and Manski, C.~F.
+\newblock Identification and robustness with contaminated and corrupted data.
+\newblock \emph{Econometrica}, 63\penalty0 (2):\penalty0 281--302, 1995.
+\newblock \doi{10.2307/2951627}.
+
+\bibitem[Imbens \& Manski(2004)Imbens and Manski]{imbens2004}
+Imbens, G.~W. and Manski, C.~F.
+\newblock Confidence intervals for partially identified parameters.
+\newblock \emph{Econometrica}, 72\penalty0 (6):\penalty0 1845--1857, 2004.
+\newblock \doi{10.1111/j.1468-0262.2004.00555.x}.
+
+\bibitem[Janes \& Pepe(2009)Janes and Pepe]{janes2009}
+Janes, H. and Pepe, M.~S.
+\newblock Adjusting for covariate effects on classification accuracy using the covariate-adjusted receiver operating characteristic curve.
+\newblock \emph{Biometrika}, 96\penalty0 (2):\penalty0 371--382, 2009.
+\newblock \doi{10.1093/biomet/asp002}.
+
+\bibitem[Kapoor \& Narayanan(2023)Kapoor and Narayanan]{kapoor2023}
+Kapoor, S. and Narayanan, A.
+\newblock Leakage and the reproducibility crisis in machine-learning-based science.
+\newblock \emph{Patterns}, 4\penalty0 (9):\penalty0 100804, 2023.
+\newblock \doi{10.1016/j.patter.2023.100804}.
+
+\bibitem[Kaufman et~al.(2012)Kaufman, Rosset, Perlich, and Stitelman]{kaufman2012}
+Kaufman, S., Rosset, S., Perlich, C., and Stitelman, O.
+\newblock Leakage in data mining: Formulation, detection, and avoidance.
+\newblock \emph{ACM Transactions on Knowledge Discovery from Data}, 6\penalty0 (4):\penalty0 1--21, 2012.
+\newblock \doi{10.1145/2382577.2382579}.
+
+\bibitem[Kohavi(1996)]{kohavi1996}
+Kohavi, R.
+\newblock Scaling up the accuracy of naive-{B}ayes classifiers: A decision-tree hybrid.
+\newblock In \emph{Proceedings of the Second International Conference on Knowledge Discovery and Data Mining (KDD)}, 1996.
+
+\bibitem[K{\"u}nsch(1989)]{kunsch1989}
+K{\"u}nsch, H.~R.
+\newblock The jackknife and the bootstrap for general stationary observations.
+\newblock \emph{The Annals of Statistics}, 17\penalty0 (3):\penalty0 1217--1241, 1989.
+\newblock \doi{10.1214/aos/1176347265}.
+
+\bibitem[Lu et~al.(2024)Lu, Lu, Lange, Foerster, Clune, and Ha]{lu2024aiscientist}
+Lu, C., Lu, C., Lange, R.~T., Foerster, J., Clune, J., and Ha, D.
+\newblock The {AI} scientist: Towards fully automated open-ended scientific discovery.
+\newblock \emph{arXiv preprint arXiv:2408.06292}, 2024.
+\newblock \doi{10.48550/arXiv.2408.06292}.
+
+\bibitem[Manski(2003)]{manski2003}
+Manski, C.~F.
+\newblock \emph{Partial Identification of Probability Distributions}.
+\newblock Springer, 2003.
+\newblock \doi{10.1007/b97478}.
+
+\bibitem[Mason(2004)]{mason2004}
+Mason, S.~J.
+\newblock On using ``climatology'' as a reference strategy in the {Brier} and ranked probability skill scores.
+\newblock \emph{Monthly Weather Review}, 132, 2004.
+\newblock \doi{10.1175/1520-0493(2004)132<1891:OUCAAR>2.0.CO;2}.
+
+\bibitem[Mathis et~al.(2024)Mathis, Webber, Le{\'o}n, Murray, Sun, et~al.]{mathis2024flusight}
+Mathis, S.~M., Webber, A.~E., Le{\'o}n, T.~M., Murray, E.~L., Sun, M., et~al.
+\newblock Evaluation of {FluSight} influenza forecasting in the 2021--22 and 2022--23 seasons with a new target laboratory-confirmed influenza hospitalizations.
+\newblock \emph{Nature Communications}, 15:\penalty0 6289, 2024.
+\newblock \doi{10.1038/s41467-024-50601-9}.
+
+\bibitem[Moro et~al.(2014)Moro, Cortez, and Rita]{moro2014}
+Moro, S., Cortez, P., and Rita, P.
+\newblock A data-driven approach to predict the success of bank telemarketing.
+\newblock \emph{Decision Support Systems}, 62:\penalty0 22--31, 2014.
+\newblock \doi{10.1016/j.dss.2014.03.001}.
+
+\bibitem[Murphy(1988)]{murphy1988}
+Murphy, A.~H.
+\newblock Skill scores based on the mean square error and their relationships to the correlation coefficient.
+\newblock \emph{Monthly Weather Review}, 116, 1988.
+\newblock \doi{10.1175/1520-0493(1988)116<2417:SSBOTM>2.0.CO;2}.
+
+\bibitem[Northcutt et~al.(2021)Northcutt, Athalye, and Mueller]{northcutt2021}
+Northcutt, C.~G., Athalye, A., and Mueller, J.
+\newblock Pervasive label errors in test sets destabilize machine learning benchmarks.
+\newblock \emph{arXiv preprint arXiv:2103.14749}, 2021.
+\newblock \doi{10.48550/arXiv.2103.14749}.
+\newblock NeurIPS Datasets and Benchmarks 2021.
+
+\bibitem[Ransohoff \& Feinstein(1978)Ransohoff and Feinstein]{ransohoff1978}
+Ransohoff, D.~F. and Feinstein, A.~R.
+\newblock Problems of spectrum and bias in evaluating the efficacy of diagnostic tests.
+\newblock \emph{New England Journal of Medicine}, 299\penalty0 (17):\penalty0 926--930, 1978.
+\newblock \doi{10.1056/nejm197810262991705}.
+
+\bibitem[Recht et~al.(2019)Recht, Roelofs, Schmidt, and Shankar]{recht2019}
+Recht, B., Roelofs, R., Schmidt, L., and Shankar, V.
+\newblock Do {ImageNet} classifiers generalize to {ImageNet}?
+\newblock \emph{Proceedings of the 36th International Conference on Machine Learning}, 97:\penalty0 5389--5400, 2019.
+
+\bibitem[Reich et~al.(2019{\natexlab{a}})Reich, Brooks, Fox, Kandula, McGowan, et~al.]{reich2019}
+Reich, N.~G., Brooks, L.~C., Fox, S.~J., Kandula, S., McGowan, C.~J., et~al.
+\newblock A collaborative multiyear, multimodel assessment of seasonal influenza forecasting in the {United States}.
+\newblock \emph{Proceedings of the National Academy of Sciences}, 116\penalty0 (8):\penalty0 3146--3154, 2019{\natexlab{a}}.
+\newblock \doi{10.1073/pnas.1812594116}.
+
+\bibitem[Reich et~al.(2019{\natexlab{b}})Reich, Brooks, Fox, Kandula, McGowan, et~al.]{reich2019pnas}
+Reich, N.~G., Brooks, L.~C., Fox, S.~J., Kandula, S., McGowan, C.~J., et~al.
+\newblock A collaborative multiyear, multimodel assessment of seasonal influenza forecasting in the {United States}.
+\newblock \emph{Proceedings of the National Academy of Sciences}, 116\penalty0 (8):\penalty0 3146--3154, 2019{\natexlab{b}}.
+\newblock \doi{10.1073/pnas.1812594116}.
+
+\bibitem[Romano \& Shaikh(2010)Romano and Shaikh]{romano2010}
+Romano, J.~P. and Shaikh, A.~M.
+\newblock Inference for the identified set in partially identified econometric models.
+\newblock \emph{Econometrica}, 78\penalty0 (1):\penalty0 169--211, 2010.
+\newblock \doi{10.3982/ECTA6706}.
+
+\bibitem[Stoye(2009)]{stoye2009}
+Stoye, J.
+\newblock More on confidence intervals for partially identified parameters.
+\newblock \emph{Econometrica}, 77\penalty0 (4):\penalty0 1299--1315, 2009.
+\newblock \doi{10.3982/ECTA7347}.
+
+\bibitem[Strack et~al.(2014)Strack, DeShazo, Gennings, Olmo, Ventura, Cios, and Clore]{strack2014paper}
+Strack, B., DeShazo, J.~P., Gennings, C., Olmo, J.~L., Ventura, S., Cios, K.~J., and Clore, J.~N.
+\newblock Impact of {HbA1c} measurement on hospital readmission rates: Analysis of 70,000 clinical database patient records.
+\newblock \emph{BioMed Research International}, 2014:\penalty0 781670, 2014.
+\newblock \doi{10.1155/2014/781670}.
+
+\bibitem[Tamer(2010)]{tamer2010}
+Tamer, E.
+\newblock Partial identification in econometrics.
+\newblock \emph{Annual Review of Economics}, 2:\penalty0 167--195, 2010.
+\newblock \doi{10.1146/annurev.economics.050708.143401}.
+
+\bibitem[{US Centers for Disease Control and Prevention}(2026)]{flusight2026}
+{US Centers for Disease Control and Prevention}.
+\newblock {FluSight} forecast hub.
+\newblock \url{https://github.com/cdcepi/FluSight-forecast-hub}, 2026.
+\newblock Per-team forecasts, target data and categorical evaluation reports. Snapshot of 2026-12-18.
+
+\bibitem[Yeh \& Lien(2009)Yeh and Lien]{yeh2009}
+Yeh, I.-C. and Lien, C.-h.
+\newblock The comparisons of data mining techniques for the predictive accuracy of probability of default of credit card clients.
+\newblock \emph{Expert Systems with Applications}, 36\penalty0 (2):\penalty0 2473--2480, 2009.
+\newblock \doi{10.1016/j.eswa.2007.12.020}.
+
+\end{thebibliography}

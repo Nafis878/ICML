@@ -1,0 +1,19 @@
+floor,growth,rho,n,m,counterexamples,leader_rep,leader_att,possible_winners,p_top1_change,p_order_change,n_boot,domain,evaluable
+0.02,1.1,0.14782956591318264,13536,1478,0,mlp,mlp,slope;slope_minus_cur;logistic_regression;gradient_boosting;mlp;random_forest;lightgbm;xgboost,0.001,0.962,1000,electricity generation share,True
+0.02,1.25,0.1690424136423262,13536,1933,0,mlp,mlp,slope;slope_minus_cur;logistic_regression;gradient_boosting;mlp;random_forest;lightgbm;xgboost,0.018,0.135,1000,electricity generation share,True
+0.02,1.5,0.2146643109540636,13536,2673,0,mlp,mlp,slope;slope_minus_cur;logistic_regression;gradient_boosting;mlp;random_forest;lightgbm;xgboost,0.003,0.474,1000,electricity generation share,True
+0.05,1.1,0.17002185666628322,11130,1478,0,mlp,mlp,slope;slope_minus_cur;logistic_regression;gradient_boosting;mlp;random_forest;lightgbm;xgboost,0.001,0.992,1000,electricity generation share,True
+0.05,1.25,0.19610429136654153,11130,1933,0,mlp,mlp,slope;slope_minus_cur;logistic_regression;gradient_boosting;mlp;random_forest;lightgbm;xgboost,0.018,0.357,1000,electricity generation share,True
+0.05,1.5,0.2522173995093414,11130,2673,0,mlp,mlp,slope;slope_minus_cur;logistic_regression;gradient_boosting;mlp;random_forest;lightgbm;xgboost,0.011,0.657,1000,electricity generation share,True
+0.1,1.1,0.1958913187541418,9291,1478,0,mlp,mlp,slope;slope_minus_cur;logistic_regression;gradient_boosting;mlp;random_forest;lightgbm;xgboost,0.004,0.988,1000,electricity generation share,True
+0.1,1.25,0.2273582686426723,9291,1933,0,mlp,mlp,slope;slope_minus_cur;logistic_regression;gradient_boosting;mlp;random_forest;lightgbm;xgboost,0.012,0.513,1000,electricity generation share,True
+0.1,1.5,0.29663744312506934,9291,2673,0,mlp,mlp,slope;slope_minus_cur;logistic_regression;gradient_boosting;mlp;random_forest;lightgbm;xgboost,0.102,0.947,1000,electricity generation share,True
+0.02,1.1,0.013590844062947067,1938,19,1,mlp,mlp,logistic_regression;mlp;random_forest;lightgbm;xgboost,0.006,0.065,1000,vaccination coverage share,True
+0.02,1.25,0.1777205408886027,1950,276,0,mlp,mlp,slope;slope_minus_cur;logistic_regression;gradient_boosting;mlp;random_forest;lightgbm;xgboost,0.0,0.254,1000,vaccination coverage share,True
+0.02,1.5,0.4076190476190476,1803,642,1,mlp,mlp,slope;slope_minus_cur;logistic_regression;gradient_boosting;mlp;random_forest;lightgbm;xgboost,0.009,0.17,1000,vaccination coverage share,True
+0.05,1.1,0.013728323699421965,1866,19,1,mlp,mlp,logistic_regression;mlp;random_forest;lightgbm;xgboost,0.003,0.11,1000,vaccination coverage share,True
+0.05,1.25,0.18027433050293926,1867,276,0,mlp,mlp,slope;slope_minus_cur;logistic_regression;gradient_boosting;mlp;random_forest;lightgbm;xgboost,0.004,0.28,1000,vaccination coverage share,True
+0.05,1.5,0.41607258587167856,1723,642,1,logistic_regression,logistic_regression,slope;slope_minus_cur;logistic_regression;gradient_boosting;mlp;random_forest;lightgbm;xgboost,0.0,0.195,1000,vaccination coverage share,True
+0.1,1.1,0.01373825018076645,1793,19,1,mlp,mlp,logistic_regression;mlp;random_forest;lightgbm;xgboost,0.003,0.062,1000,vaccination coverage share,True
+0.1,1.25,0.18134034165571616,1786,276,0,mlp,mlp,slope;slope_minus_cur;logistic_regression;gradient_boosting;mlp;random_forest;lightgbm;xgboost,0.006,0.113,1000,vaccination coverage share,True
+0.1,1.5,0.42292490118577075,1645,642,1,logistic_regression,logistic_regression,slope;slope_minus_cur;logistic_regression;gradient_boosting;mlp;random_forest;lightgbm;xgboost,0.001,0.221,1000,vaccination coverage share,True

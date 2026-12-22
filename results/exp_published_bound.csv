@@ -1,0 +1,6 @@
+benchmark,metric,share,value,pairs,certified,reordered,certified_and_reordered
+grid (29 settings),AUC,rho,,609,259,31,0
+ICLR LLM reviewers,AUC,rho,0.27531645569620256,15,0,2,0
+Maher label (lineages),AUC,rho,0.012015951306537936,15,14,0,0
+UCI readmission,AUC,rho,0.0184208,6,5,0,0
+FluSight (10 teams),Brier,phi,0.161,45,0,0,0

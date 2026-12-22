@@ -1,0 +1,10 @@
+block,miss,false_flag,reps,naive_share_certified,naive_false_certificates,safe_share_certified,safe_false_certificates
+D3 misidentified rule,0.0,0.0,200,0.024,0,0.024,0
+D3 misidentified rule,0.0,0.02,200,0.0023333333333333335,0,0.0023333333333333335,0
+D3 misidentified rule,0.0,0.1,200,0.0,0,0.0,0
+D3 misidentified rule,0.2,0.0,200,0.08433333333333333,0,0.027333333333333334,0
+D3 misidentified rule,0.2,0.02,200,0.011,0,0.0023333333333333335,0
+D3 misidentified rule,0.2,0.1,200,0.0,0,0.0,0
+D3 misidentified rule,0.5,0.0,200,0.2926666666666667,0,0.027,0
+D3 misidentified rule,0.5,0.02,200,0.05433333333333333,0,0.001,0
+D3 misidentified rule,0.5,0.1,200,0.0,0,0.0,0

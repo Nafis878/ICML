@@ -1,0 +1,31 @@
+﻿season 2023-24: done
+season 2024-25: done
+season 2025-26: done
+season 2026-27: done
+                             reordered  separated_rep  separated_cor
+season  metric                                                      
+2023-24 AUC[decrease]                9              0              0
+        AUC[large_decrease]         17              5              1
+        Brier (item)                 2              0              0
+2024-25 AUC[decrease]                1              0              0
+        AUC[large_decrease]          7              2              2
+        Brier (item)                 3              0              0
+2025-26 AUC[decrease]                2              0              0
+        AUC[large_decrease]         13              2              1
+2026-27 AUC[decrease]                1              0              0
+        AUC[large_decrease]          5              0              1
+ season              metric                     i                     j   d_rep   d_cor  p_i_better_rep  p_i_better_cor  separated_rep  separated_cor
+2023-24 AUC[large_decrease] UMass-trends_ensemble      UVAFluX-Ensemble  0.1018 -0.0167          1.0000           0.214           True          False
+2023-24 AUC[large_decrease]        MIGHTE-Nsemble      UVAFluX-Ensemble  0.0795 -0.0003          1.0000           0.451           True          False
+2023-24 AUC[large_decrease]      CEPH-Rtrend_fluH      UVAFluX-Ensemble  0.0846 -0.0229          1.0000           0.187           True          False
+2023-24 AUC[large_decrease]       MOBS-GLEAM_FLUH      UVAFluX-Ensemble  0.0741 -0.0061          0.9830           0.495           True          False
+2023-24 AUC[large_decrease]   SGroup-RandomForest          SigSci-TSENS -0.1287  0.0265          0.0000           0.679           True          False
+2023-24 AUC[large_decrease]      UVAFluX-Ensemble          SigSci-TSENS -0.0349  0.1502          0.1690           1.000          False           True
+2024-25 AUC[large_decrease]      UVAFluX-Ensemble FluSight-baseline_cat -0.0784  0.1209          0.0450           0.996          False           True
+2024-25 AUC[large_decrease]      UVAFluX-Ensemble UMass-trends_ensemble -0.1053  0.0533          0.0100           0.868           True          False
+2024-25 AUC[large_decrease]      UVAFluX-Ensemble          SigSci-TSENS -0.0220  0.1092          0.2740           0.997          False           True
+2024-25 AUC[large_decrease] FluSight-baseline_cat          SigSci-TSENS  0.0564 -0.0117          1.0000           0.241           True          False
+2025-26 AUC[large_decrease] FluSight-baseline_cat      UVAFluX-Ensemble  0.0523 -0.2157          0.8640           0.002          False           True
+2025-26 AUC[large_decrease] UMass-trends_ensemble      UVAFluX-Ensemble  0.0788 -0.0933          0.9860           0.047           True          False
+2025-26 AUC[large_decrease]      UVAFluX-Ensemble              PSI-PROF -0.0901  0.0939          0.0080           0.882           True          False
+2026-27 AUC[large_decrease]          PSI-PROF_MOA FluSight-baseline_cat -0.0639  0.0980          0.3333           1.000          False           True

@@ -1,0 +1,35 @@
+﻿files 7946
+0
+500
+1000
+1500
+2000
+2500
+3000
+3500
+4000
+4500
+5000
+5500
+6000
+6500
+7000
+7500
+SKIP unparseable header: model-id-map.csv ['model-id', 'model-dir', 'complete']
+SKIP unparseable header: models-for-2017-2018.csv ['model-id', 'model-dir', 'to-use']
+SKIP unparseable header: complete-modelids.csv ['season', 'model-id', 'model-dir']
+python.exe : Traceback (most recent call last):
+At line:1 char:630
++ ... L\revision; & ..\tools\python311\python.exe -I code/fsn_download.py - ...
++                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    + CategoryInfo          : NotSpecified: (Traceback (most recent call last)::String) [], RemoteException
+    + FullyQualifiedErrorId : NativeCommandError
+ 
+  File "C:\Users\ADMIN\Downloads\ICML\revision\code\fsn_download.py", line 109, in <module>
+    main()
+  File "C:\Users\ADMIN\Downloads\ICML\revision\code\fsn_download.py", line 100, in main
+    r = json.loads(get(url))
+                   ^^^^^^^^
+  File "C:\Users\ADMIN\Downloads\ICML\revision\code\fsn_download.py", line 37, in get
+    raise RuntimeError(url)
+RuntimeError: https://api.delphi.cmu.edu/epidata/fluview/?regions=hhs10&epiweeks=201030-201125&issues=201040-201125

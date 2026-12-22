@@ -1,0 +1,78 @@
+{
+  "_comment": "Pre-registration for the two non-genomic domains. Written and frozen BEFORE any outcome column (the future-period value) was loaded or inspected. Choices are carried over unchanged from the two genomic domains already analysed, so that nothing is tuned to the new data.",
+  "frozen_at": "2026-12-16",
+  "carried_over_from": "influenza HA and SARS-CoV-2 analyses, unchanged",
+
+  "target": {
+    "form": "Y = 1[ f_{t+h} > g * f_t ]",
+    "upper_bound": 1.0,
+    "baseline_window_periods": 3,
+    "horizon_window_periods": 3,
+    "baseline_statistic": "mean over the 3 periods ending at t, inclusive",
+    "outcome_statistic": "mean over the 3 periods after t"
+  },
+
+  "sweep": {
+    "frequency_floor": [0.02, 0.05, 0.10],
+    "growth_factor": [1.10, 1.25, 1.50],
+    "_comment": "9 settings per domain, identical to the genomic sweep"
+  },
+
+  "grouping": {
+    "variable": "origin period",
+    "_comment": "the unit resampled by the block bootstrap, as in the genomic domains",
+    "scored_if": "group holds at least one positive and at least one attainable negative"
+  },
+
+  "inclusion": {
+    "unit_of_analysis": "(series x origin period)",
+    "candidate_if": "baseline mean >= frequency_floor",
+    "complete_windows_required": true,
+    "min_series_per_group": 1
+  },
+
+  "domains": [
+    {
+      "name": "electricity generation share",
+      "source": "https://raw.githubusercontent.com/owid/energy-data/master/owid-energy-data.csv",
+      "series": "(country, generation source)",
+      "value_column_pattern": "*_share_elec, divided by 100 to put it on [0,1]",
+      "sources_used": ["coal", "gas", "hydro", "nuclear", "oil", "solar", "wind", "biofuel"],
+      "period": "calendar year",
+      "unit_filter": "drop aggregate rows (World, continents, income groups) by requiring a country ISO code",
+      "rationale": "bounded compositional shares with genuinely high baselines; several countries exceed 0.90 on hydro or nuclear. Unrelated to any biological process."
+    },
+    {
+      "name": "vaccination coverage share",
+      "source": "https://raw.githubusercontent.com/owid/covid-19-data/master/public/data/vaccinations/vaccinations.csv",
+      "series": "(country)",
+      "value_column": "people_fully_vaccinated_per_hundred, divided by 100",
+      "period": "calendar month, last observation in the month",
+      "unit_filter": "drop aggregate rows by requiring an ISO code without OWID_ prefix",
+      "rationale": "bounded coverage share reaching high baselines in many countries; a different generating process from both genomic domains and from energy."
+    }
+  ],
+
+  "inference": {
+    "method": "block bootstrap resampling whole groups",
+    "replicates": 1000,
+    "interval": "percentile, 95%",
+    "_comment": "B=1000 everywhere in the revision, including the ranking experiment, which previously used 600"
+  },
+
+  "scorers_fixed_in_advance": [
+    "cur_freq",
+    "neg_cur_freq",
+    "slope",
+    "slope_minus_cur",
+    "logistic_regression",
+    "gradient_boosting",
+    "mlp"
+  ],
+
+  "reporting_commitments": [
+    "Every setting built under this protocol is reported, including settings where the measured effect is negligible or absent.",
+    "A domain that shows little or no effect is reported as a limit on the claim.",
+    "No floor, growth factor, horizon or grouping is added or removed after outcomes are seen."
+  ]
+}

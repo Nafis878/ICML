@@ -1,0 +1,33 @@
+{
+  "study": "classification benchmark study (revision 4)",
+  "fixed_before_running": true,
+  "seeds": [0, 1, 2, 3, 4],
+  "split": {"train": 0.6, "val": 0.2, "test": 0.2, "grouped": {"readmission": "patient_nbr"}},
+  "covertype_subsample": 50000,
+  "covertype_positive_class": 2,
+  "bootstrap": {"B": 500, "readmission": "patient cluster", "others": "stratified by label"},
+  "alpha": 0.05,
+  "ladder_threshold": 0.5,
+  "precision_at_k_fraction": 0.05,
+  "documented_rules": {
+    "readmission": "discharge_disposition_id in {11,19,20,21} (expired) => not readmitted (Category I)",
+    "bank": "duration == 0 => y = no (documented by the data donors; Category I relative to the benchmark feature set, timing caveat: duration is known only after the call)"
+  },
+  "empirical_rule_search": {
+    "data": "training split only",
+    "candidates": "single-feature rules x <= t => c, x >= t => c (t over training percentiles 1..99 and the extremes), x == level => c (categoricals), c in {0,1}",
+    "admissible": "zero training counterexamples and coverage >= max(30 units, 0.5% of training units of class c)",
+    "choice": "largest training coverage of class c",
+    "validation": "held-out test counterexamples with a one-sided 95% Clopper-Pearson upper bound on epsilon",
+    "category": "III"
+  },
+  "models": {
+    "logistic_regression": [{"C": 0.01}, {"C": 0.1}, {"C": 1.0}],
+    "random_forest": [{"min_samples_leaf": 1}, {"min_samples_leaf": 10}, {"min_samples_leaf": 50}],
+    "hist_gradient_boosting": [{"learning_rate": 0.03}, {"learning_rate": 0.1}, {"learning_rate": 0.3}],
+    "lightgbm": [{"num_leaves": 15}, {"num_leaves": 63}, {"num_leaves": 255}],
+    "xgboost": [{"max_depth": 3}, {"max_depth": 6}, {"max_depth": 9}],
+    "mlp": [{"hidden": [32]}, {"hidden": [128, 64]}, {"hidden": [256, 128, 64]}]
+  },
+  "prevalence_fractions": [1.0, 0.5, 0.25, 0.1]
+}

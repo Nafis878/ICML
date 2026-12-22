@@ -1,0 +1,111 @@
+﻿=== A0 rule check ===
+            items  agree_current_rule   rows  det_full  det_full_counterexamples  det_count  det_count_counterexamples
+season                                                                                                               
+2023-24   9240.0                 1.0  46200     11773                         0       5528                          0
+2024-25  10913.0                 1.0  54565     13717                         0       7762                          0
+2025-26  11024.0                 1.0  55120     15172                         0       7440                          0
+2026-27   3922.0                 1.0  19610      5484                         0       2504                          0
+392,857 (model, item) forecasts; seasons ['2023-24', '2024-25', '2025-26', '2026-27']
+
+=== season 2023-24: 16 teams x 4,635 items ===
+ season                    model  items  BS_rep  BS_sup  mass_imp  rank_rep  rank_sup
+2023-24    UMass-trends_ensemble   4635  0.7745  0.7745    0.0020         6         8
+2023-24              CU-ensemble   4635  0.7607  0.7611    0.0013         4         5
+2023-24    FluSight-baseline_cat   4635  0.9671  0.9671    0.0000        15        15
+2023-24       FluSight-ens_q_cat   4635  0.7695  0.7695    0.0000         5         6
+2023-24        FluSight-ensemble   4635  0.7423  0.7433    0.0044         3         3
+2023-24       FluSight-equal_cat   4635  0.8000  0.7463    0.1866         9         4
+2023-24                 PSI-PROF   4635  0.7799  0.7799    0.0001         7         9
+2023-24           MIGHTE-Nsemble   4635  0.7235  0.7210    0.0052         1         1
+2023-24         CEPH-Rtrend_fluH   4635  0.7828  0.7729    0.0118         8         7
+2023-24          MOBS-GLEAM_FLUH   4635  0.7411  0.7411    0.0000         2         2
+2023-24      SGroup-RandomForest   4635  0.9746  0.9746    0.0000        16        16
+2023-24         UVAFluX-Ensemble   4635  0.8800  0.8806    0.0064        12        12
+2023-24             SigSci-TSENS   4635  0.8130  0.8130    0.0002        10        10
+2023-24 LosAlamos_NAU-CModel_Flu   4635  0.9179  0.9160    0.0047        14        14
+2023-24    UGA_flucast-INFLAenza   4635  0.8471  0.8471    0.0000        11        11
+2023-24      UGA_flucast-Copycat   4635  0.8851  0.8851    0.0000        13        13
+
+=== season 2024-25: 14 teams x 4,508 items ===
+ season                 model  items  BS_rep  BS_sup  mass_imp  rank_rep  rank_sup
+2024-25      UVAFluX-Ensemble   4508  0.7542  0.6921    0.0920        11         9
+2024-25          SigSci-BECAM   4508  1.0387  1.0366    0.0324        14        14
+2024-25    FluSight-ens_q_cat   4508  0.5435  0.5435    0.0000         4         4
+2024-25 FluSight-baseline_cat   4508  0.8907  0.8907    0.0002        13        13
+2024-25              PSI-PROF   4508  0.5236  0.5236    0.0001         1         1
+2024-25 UMass-trends_ensemble   4508  0.6941  0.6941    0.0000         9        10
+2024-25    FluSight-equal_cat   4508  0.8000  0.7611    0.1331        12        12
+2024-25     FluSight-ensemble   4508  0.5376  0.5317    0.0257         3         3
+2024-25      CEPH-Rtrend_fluH   4508  0.5958  0.5927    0.0058         7         6
+2024-25         NIH-Flu_ARIMA   4508  0.5928  0.5928    0.0000         6         7
+2024-25           CU-ensemble   4508  0.5534  0.5508    0.0052         5         5
+2024-25          SigSci-TSENS   4508  0.7323  0.7323    0.0007        10        11
+2024-25         PSI-PROF_beta   4508  0.5300  0.5300    0.0000         2         2
+2024-25        MIGHTE-Nsemble   4508  0.6784  0.6632    0.0293         8         8
+
+=== season 2025-26: 14 teams x 5,724 items ===
+ season                  model  items  BS_rep  BS_sup  mass_imp  rank_rep  rank_sup
+2025-26       CEPH-Rtrend_fluH   5724  0.4835  0.4781    0.0054         4         4
+2025-26  FluSight-baseline_cat   5724  0.7059  0.7059    0.0003        10        10
+2025-26     FluSight-ens_q_cat   5724  0.4711  0.4711    0.0001         1         1
+2025-26      FluSight-dist_cat   5724  0.7350  0.7061    0.0830        11        11
+2025-26 FluSight-ens_q_cat_sub   5724  0.4765  0.4765    0.0000         3         3
+2025-26      FluSight-ensemble   5724  0.4754  0.4748    0.0051         2         2
+2025-26             NAU-vulPES   5724  0.7559  0.7559    0.0001        12        13
+2025-26     FluSight-equal_cat   5724  0.8000  0.7471    0.1775        14        12
+2025-26  UMass-trends_ensemble   5724  0.6791  0.6791    0.0001         9         9
+2025-26       UVAFluX-Ensemble   5724  0.6363  0.6177    0.0336         8         8
+2025-26               PSI-PROF   5724  0.5220  0.5215    0.0011         5         5
+2025-26           PSI-PROF_MOA   5724  0.5492  0.5489    0.0007         7         7
+2025-26    UGA_flucast-Copycat   5724  0.7559  0.7559    0.0001        12        13
+2025-26            CU-ensemble   5724  0.5421  0.5397    0.0060         6         6
+
+=== season 2026-27: 16 teams x 1,556 items ===
+ season                  model  items  BS_rep  BS_sup  mass_imp  rank_rep  rank_sup
+2026-27            CU-ensemble   1556  0.6548  0.6540    0.0041        11        11
+2026-27       CEPH-Rtrend_fluH   1556  0.6638  0.6638    0.0000        12        12
+2026-27      FluSight-ensemble   1556  0.5292  0.5292    0.0023         3         3
+2026-27     FluSight-ens_q_cat   1556  0.5083  0.5083    0.0000         1         1
+2026-27     FluSight-equal_cat   1556  0.8000  0.7549    0.1629        15        15
+2026-27            MIGHTE-Base   1556  0.5384  0.5378    0.0041         4         4
+2026-27           PSI-PROF_MOA   1556  0.5620  0.5620    0.0000         5         5
+2026-27        UM-DeepOutbreak   1556  0.5686  0.5662    0.0100         6         6
+2026-27            PSI-CAT_MOA   1556  0.7362  0.7362    0.0000        14        14
+2026-27               PSI-PROF   1556  0.6280  0.6280    0.0000         9         9
+2026-27           Sentinel-Ens   1556  0.5199  0.5199    0.0000         2         2
+2026-27  FluSight-baseline_cat   1556  0.8707  0.8707    0.0003        16        16
+2026-27 Xi_lab-GLEAM_AI_hybrid   1556  0.6493  0.6495    0.0014        10        10
+2026-27        Xi_lab-GLEAM_AI   1556  0.7253  0.7273    0.0035        13        13
+2026-27        HallAI-FluTrend   1556  0.6107  0.6107    0.0017         8         8
+2026-27          Xi_lab-Agents   1556  0.5826  0.5827    0.0031         7         7
+
+=== A5 sensitivity (ensemble) ===
+                       variant  counterexamples  det_rows  horizon  items  S_hub  S_sup    gap
+                 as specified                0     46146        0   5035 0.3332 0.3045 0.0286
+                 as specified                0     46146        1   4982 0.3212 0.2801 0.0411
+                 as specified                0     46146        2   4927 0.2766 0.2230 0.0536
+                 as specified                0     46146        3   4872 0.3124 0.2524 0.0600
+              thresholds x0.9                0     45017        0   5035 0.3332 0.3061 0.0271
+              thresholds x0.9                0     45017        1   4982 0.3212 0.2827 0.0385
+              thresholds x0.9                0     45017        2   4927 0.2766 0.2261 0.0505
+              thresholds x0.9                0     45017        3   4872 0.3124 0.2558 0.0567
+              thresholds x1.1                4     47165        0   5035 0.3332 0.3027 0.0305
+              thresholds x1.1                4     47165        1   4981 0.3216 0.2782 0.0434
+              thresholds x1.1                4     47165        2   4925 0.2772 0.2212 0.0560
+              thresholds x1.1                4     47165        3   4872 0.3124 0.2503 0.0622
+             population x0.95                0     45613        0   5035 0.3332 0.3053 0.0279
+             population x0.95                0     45613        1   4982 0.3212 0.2813 0.0400
+             population x0.95                0     45613        2   4927 0.2766 0.2245 0.0521
+             population x0.95                0     45613        3   4872 0.3124 0.2540 0.0585
+             population x1.05                2     46657        0   5035 0.3332 0.3036 0.0296
+             population x1.05                2     46657        1   4982 0.3212 0.2789 0.0423
+             population x1.05                2     46657        2   4926 0.2769 0.2220 0.0549
+             population x1.05                2     46657        3   4872 0.3124 0.2512 0.0612
+         baseline lag 2 weeks               75     46425        0   5031 0.3342 0.3048 0.0294
+         baseline lag 2 weeks               75     46425        1   4974 0.3231 0.2809 0.0422
+         baseline lag 2 weeks               75     46425        2   4915 0.2782 0.2232 0.0549
+         baseline lag 2 weeks               75     46425        3   4850 0.3157 0.2547 0.0611
+count-only rule (y_base < 10)                0     23234        0   5035 0.3332 0.3213 0.0118
+count-only rule (y_base < 10)                0     23234        1   4982 0.3212 0.3090 0.0123
+count-only rule (y_base < 10)                0     23234        2   4927 0.2766 0.2631 0.0135
+count-only rule (y_base < 10)                0     23234        3   4872 0.3124 0.2994 0.0130

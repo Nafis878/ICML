@@ -1,0 +1,37 @@
+domain,floor,growth,n,n_scorers,rho,reported_top,corrected_top,top_changes_point,order_rate,top1_rate,n_boot
+influenza HA,0.02,1.1,16126,7,0.0954502300445483,slope,slope,False,0.713,0.1,1000
+influenza HA,0.02,1.25,16126,7,0.12221832221832221,mlp,mlp,False,0.635,0.069,1000
+influenza HA,0.02,1.5,16126,7,0.24863648759203708,slope_minus_cur,slope,True,0.999,0.737,1000
+influenza HA,0.05,1.1,9129,7,0.17016013539903657,slope,slope,False,0.784,0.112,1000
+influenza HA,0.05,1.25,9129,7,0.21320107763899093,slope_minus_cur,slope_minus_cur,False,0.757,0.032,1000
+influenza HA,0.05,1.5,9129,7,0.43022295623451695,slope_minus_cur,slope_minus_cur,False,0.994,0.596,1000
+influenza HA,0.1,1.1,5564,7,0.2744068864161243,slope_minus_cur,slope,True,0.697,0.2,1000
+influenza HA,0.1,1.25,5564,7,0.3325057295645531,gbm,gbm,False,0.739,0.198,1000
+influenza HA,0.1,1.5,5564,7,0.6829588014981274,slope_minus_cur,slope,True,1.0,0.919,1000
+SARS-CoV-2,0.02,1.1,2055,7,0.006199628022318661,logreg,logreg,False,0.052,0.003,1000
+SARS-CoV-2,0.02,1.25,2055,7,0.013103037522334724,logreg,logreg,False,0.174,0.0,1000
+SARS-CoV-2,0.02,1.5,2055,7,0.024239007891770012,logreg,logreg,False,0.093,0.0,1000
+SARS-CoV-2,0.05,1.1,1049,7,0.011947431302270013,logreg,logreg,False,0.053,0.001,1000
+SARS-CoV-2,0.05,1.25,1049,7,0.02528735632183908,logreg,logreg,False,0.042,0.002,1000
+SARS-CoV-2,0.05,1.5,1049,7,0.046840958605664486,logreg,logreg,False,0.026,0.001,1000
+SARS-CoV-2,0.1,1.1,624,7,0.0196078431372549,logreg,logreg,False,0.047,0.002,1000
+SARS-CoV-2,0.1,1.25,624,7,0.041353383458646614,slope_minus_cur,slope_minus_cur,False,0.119,0.012,1000
+SARS-CoV-2,0.1,1.5,624,7,0.07651245551601424,logreg,logreg,False,0.172,0.02,1000
+electricity share,0.02,1.1,14951,7,0.13895669469306574,gbm,gbm,False,0.288,0.003,1000
+electricity share,0.02,1.25,14951,7,0.1587126291709395,gbm,gbm,False,0.77,0.005,1000
+electricity share,0.02,1.5,14951,7,0.20588661736987096,gbm,gbm,False,0.068,0.0,1000
+electricity share,0.05,1.1,12381,7,0.1591426796438186,gbm,gbm,False,0.552,0.0,1000
+electricity share,0.05,1.25,12381,7,0.18322557144158091,gbm,gbm,False,0.957,0.001,1000
+electricity share,0.05,1.5,12381,7,0.2406371801389595,gbm,gbm,False,0.88,0.003,1000
+electricity share,0.1,1.1,10334,7,0.1833691243140062,gbm,gbm,False,0.748,0.0,1000
+electricity share,0.1,1.25,10334,7,0.212550179590112,gbm,gbm,False,0.908,0.0,1000
+electricity share,0.1,1.5,10334,7,0.2831223208055029,gbm,gbm,False,0.993,0.011,1000
+vaccination coverage,0.02,1.1,2865,7,0.0006373486297004461,logreg,logreg,False,0.0,0.0,1000
+vaccination coverage,0.02,1.25,2865,7,0.1837809373354397,logreg,logreg,False,0.016,0.001,1000
+vaccination coverage,0.02,1.5,2865,7,0.4169793621013133,logreg,logreg,False,0.02,0.0,1000
+vaccination coverage,0.05,1.1,2667,7,0.0006430868167202572,logreg,logreg,False,0.002,0.0,1000
+vaccination coverage,0.05,1.25,2667,7,0.18593500266382526,logreg,logreg,False,0.142,0.0,1000
+vaccination coverage,0.05,1.5,2667,7,0.4239389604196471,logreg,logreg,False,0.209,0.002,1000
+vaccination coverage,0.1,1.1,2470,7,0.0006435006435006435,logreg,logreg,False,0.001,0.001,1000
+vaccination coverage,0.1,1.25,2470,7,0.1870310825294748,logreg,logreg,False,0.001,0.0,1000
+vaccination coverage,0.1,1.5,2470,7,0.43050847457627117,logreg,logreg,False,0.15,0.013,1000

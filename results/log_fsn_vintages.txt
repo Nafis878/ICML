@@ -1,0 +1,5 @@
+﻿2010 nat 561
+2010 hhs1 560
+rate limited; waiting 20 min
+2010 hhs2 560
+rate limited; waiting 20 min

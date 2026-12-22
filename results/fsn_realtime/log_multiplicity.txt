@@ -1,0 +1,31 @@
+﻿2010/2011
+2011/2012
+2012/2013
+2013/2014
+2014/2015
+2015/2016
+2016/2017
+2017/2018
+2018/2019
+pairs 10530 reordered 1198
+sig_raw     reordered & significant: 566
+bh_all      reordered & significant: 536
+holm_reord  reordered & significant: 277
+holm_all    reordered & significant: 233
+uncorrected 97.5%-of-200 count (exp_H_fsn_pairs): 595
+ReichLab_kcde_backfill_none                  108
+ReichLab_kcde_backfill_post_hoc               85
+Delphi_BasisRegression                        25
+Protea_Kudu                                   24
+ReichLab_kde                                  23
+FluX_LSTM                                     19
+Delphi_EmpiricalTrajectories                  18
+ReichLab_sarima_seasonal_difference_FALSE     12
+Name: count, dtype: int64
+tau
+2.0      3
+3.0     11
+4.0     26
+5.0     85
+6.0    108
+dtype: int64

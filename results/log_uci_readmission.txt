@@ -1,0 +1,52 @@
+﻿n 101,766, patients 71,518, positives 11,357, expired 1,652 (positive 0), hospice 771 (positive 43)
+
+=== with disposition ===
+          variant               model    rho  A_rep  A_att  A_det   bias  bias_lo  bias_hi  interval_lo  interval_hi  in_interval
+with disposition logistic_regression 0.0183 0.6688 0.6626 0.9999 0.0062   0.0059   0.0065       0.6626       0.6812         True
+with disposition       random_forest 0.0183 0.6781 0.6729 0.9602 0.0053   0.0050   0.0055       0.6721       0.6907         True
+with disposition   gradient_boosting 0.0183 0.6766 0.6706 0.9974 0.0060   0.0057   0.0063       0.6706       0.6892         True
+with disposition                 mlp 0.0183 0.6631 0.6569 0.9986 0.0062   0.0059   0.0066       0.6569       0.6755         True
+with disposition            lightgbm 0.0183 0.6771 0.6711 0.9975 0.0060   0.0057   0.0063       0.6711       0.6897         True
+with disposition             xgboost 0.0183 0.6773 0.6713 0.9976 0.0060   0.0057   0.0063       0.6713       0.6899         True
+              model    eps  base_rate     pi    rho  A_rep  A_att    gap  bound  holds
+logistic_regression 0.0558     0.1116 0.0038 0.0081 0.6688 0.6684 0.0004 0.0059   True
+      random_forest 0.0558     0.1116 0.0038 0.0081 0.6781 0.6787 0.0006 0.0044   True
+  gradient_boosting 0.0558     0.1116 0.0038 0.0081 0.6766 0.6764 0.0002 0.0050   True
+                mlp 0.0558     0.1116 0.0038 0.0081 0.6631 0.6627 0.0004 0.0058   True
+           lightgbm 0.0558     0.1116 0.0038 0.0081 0.6771 0.6769 0.0002 0.0051   True
+            xgboost 0.0558     0.1116 0.0038 0.0081 0.6773 0.6771 0.0002 0.0052   True
+                                   rule  counterexamples               model  A_att_true  A_att_est    error  error_bound  within
+  code 11 only (misses determined rows)                0 logistic_regression     0.66262    0.66266  0.00004      0.00011    True
+  code 11 only (misses determined rows)                0       random_forest     0.67287    0.67286 -0.00001      0.00011    True
+  code 11 only (misses determined rows)                0   gradient_boosting     0.67060    0.67059 -0.00001      0.00011    True
+  code 11 only (misses determined rows)                0                 mlp     0.65688    0.65692  0.00004      0.00011    True
+  code 11 only (misses determined rows)                0            lightgbm     0.67110    0.67109 -0.00001      0.00011    True
+  code 11 only (misses determined rows)                0             xgboost     0.67135    0.67134 -0.00001      0.00011    True
+  hospice added (flags attainable rows)               43 logistic_regression     0.66262    0.66214 -0.00048      0.00820    True
+  hospice added (flags attainable rows)               43       random_forest     0.67287    0.67342  0.00055      0.00820    True
+  hospice added (flags attainable rows)               43   gradient_boosting     0.67060    0.67037 -0.00024      0.00820    True
+  hospice added (flags attainable rows)               43                 mlp     0.65688    0.65640 -0.00048      0.00820    True
+  hospice added (flags attainable rows)               43            lightgbm     0.67110    0.67088 -0.00022      0.00820    True
+  hospice added (flags attainable rows)               43             xgboost     0.67135    0.67106 -0.00028      0.00820    True
+1% attainable negatives falsely flagged                0 logistic_regression     0.66262    0.66269  0.00007      0.00999    True
+1% attainable negatives falsely flagged                0       random_forest     0.67287    0.67295  0.00009      0.00999    True
+1% attainable negatives falsely flagged                0   gradient_boosting     0.67060    0.67063  0.00003      0.00999    True
+1% attainable negatives falsely flagged                0                 mlp     0.65688    0.65689  0.00001      0.00999    True
+1% attainable negatives falsely flagged                0            lightgbm     0.67110    0.67113  0.00003      0.00999    True
+1% attainable negatives falsely flagged                0             xgboost     0.67135    0.67139  0.00004      0.00999    True
+
+=== without disposition ===
+             variant               model    rho  A_rep  A_att  A_det    bias  bias_lo  bias_hi  interval_lo  interval_hi  in_interval
+without disposition logistic_regression 0.0183 0.6359 0.6376 0.5431 -0.0017  -0.0020  -0.0015       0.6291       0.6477         True
+without disposition       random_forest 0.0183 0.6444 0.6460 0.5601 -0.0016  -0.0018  -0.0013       0.6378       0.6564         True
+without disposition   gradient_boosting 0.0183 0.6422 0.6434 0.5728 -0.0013  -0.0015  -0.0011       0.6355       0.6541         True
+without disposition                 mlp 0.0183 0.6208 0.6218 0.5708 -0.0009  -0.0012  -0.0007       0.6138       0.6324         True
+without disposition            lightgbm 0.0183 0.6427 0.6438 0.5833 -0.0011  -0.0013  -0.0009       0.6361       0.6547         True
+without disposition             xgboost 0.0183 0.6432 0.6444 0.5821 -0.0011  -0.0014  -0.0009       0.6366       0.6552         True
+                     pairs  certified  reordered
+variant                                         
+with disposition        15          0          0
+without disposition     15          4          0
+Empty DataFrame
+Columns: [variant, i, j, rho, d_rep, d_att, d_det, rho_star, certified, reordered, p_i_better_rep, p_i_better_att, separated_rep]
+Index: []

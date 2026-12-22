@@ -1,0 +1,44 @@
+{
+  "plotting_plan": [
+    {"figure_id": "fig1_overview", "plot_type": "diagram",
+     "title": "Mechanism, consequence, remedy",
+     "objective": "(a) diagram of a FluSight item whose two decrease categories cannot occur; (b) ensemble skill by horizon against the hub reference and a support-aware reference, 95% week-bootstrap bands, gap annotated; (c) published-score certificate on the 435 grid pairs.",
+     "data_source": "experimental_log.md (E1, E4, E5)", "aspect_ratio": "21:9"},
+    {"figure_id": "fig2_horizon_slopes", "plot_type": "plot",
+     "title": "Skill-vs-horizon slope per team",
+     "objective": "Dumbbell: slope of skill per week under both references for 9 teams, difference with significance.",
+     "data_source": "experimental_log.md (E4)", "aspect_ratio": "4:3"},
+    {"figure_id": "figA_certificate", "plot_type": "plot", "title": "Stability certificate, 29 settings, 6 scorers", "data_source": "E6", "aspect_ratio": "4:3"},
+    {"figure_id": "figA_dose", "plot_type": "plot", "title": "Dose-response", "data_source": "E6", "aspect_ratio": "21:9"},
+    {"figure_id": "figA_grouped", "plot_type": "plot", "title": "Grouped leaderboard before/after", "data_source": "E6", "aspect_ratio": "4:3"}
+  ],
+  "intro_related_work_plan": {
+    "introduction_strategy": {
+      "hook_hypothesis": "Public benchmarks score systems on outcomes that cannot occur; FluSight is a live, high-stakes instance.",
+      "problem_gap_hypothesis": "Nobody has quantified what such outcomes do to published scores, skill scores and rankings, or given a check that works from published scores alone.",
+      "search_directions": ["proper scoring rules (Brier, Gneiting-Raftery, Epstein RPS)", "FluSight evaluation (Mathis 2024, Reich 2019)", "spectrum bias / covariate-adjusted ROC", "benchmark audits"]
+    },
+    "related_work_strategy": {
+      "subsections": [
+        {"methodology_cluster": "Metric critique and case mix", "keys": ["ransohoff1978", "janes2009", "hanley1982", "tafvizi2022", "hand2009", "mcclish1989", "davis2006", "saito2015", "mcdermott2024"]},
+        {"methodology_cluster": "Leakage and evaluation validity", "keys": ["kaufman2012", "kapoor2023", "sharma2026leakage", "rubachev2024tabred"]},
+        {"methodology_cluster": "Benchmark audits", "keys": ["northcutt2021", "recht2019", "yu2025utboost", "liu2026converged"]},
+        {"methodology_cluster": "Forecast scoring", "keys": ["brier1950", "gneiting2007", "epstein1969", "murphy omitted", "mathis2024flusight", "reich2019"]}
+      ]
+    }
+  },
+  "section_plan": [
+    {"section_title": "Abstract", "content_bullets": ["determined subpopulations; FluSight 46,146/175,495; reproduce report 28/28; skill partly arithmetic 9%->20%, steeper decline 8/9, baseline conclusion changes; identities; published-score certificate (tight) certifies 197/435 grid pairs, 14/15, 5/6; honest scope"]},
+    {"section_title": "1 Introduction", "budget_pages": 1.0},
+    {"section_title": "2 Determined subpopulations", "budget_pages": 0.6},
+    {"section_title": "3 Exact identities", "budget_pages": 0.7, "content_bullets": ["blend theorem (pairwise-linear)", "additive phi", "AUPRC no", "grouped identity + Shapley proposition, details to appendix"]},
+    {"section_title": "4 When does a ranking change?", "budget_pages": 0.8, "content_bullets": ["exact reordering condition", "stability certificate as exact diagnostic (needs corrected scores)", "NEW published-score certificate + tightness + interval"]},
+    {"section_title": "5 FluSight", "budget_pages": 2.0, "content_bullets": ["determined set", "exact reproduction of published report", "item-level scoring on achievable support (Table 1), row-averaging pitfall", "skill and horizon (Fig 2)"]},
+    {"section_title": "6 Other benchmarks", "budget_pages": 1.1, "content_bullets": ["Table 2 certificate summary", "Maher", "ICLR reviewers", "readmission", "synthetic grid with protocol status, 6 scorers"]},
+    {"section_title": "7 Remedies", "budget_pages": 0.4},
+    {"section_title": "8 Related work", "budget_pages": 0.35},
+    {"section_title": "9 Limitations", "budget_pages": 0.3},
+    {"section_title": "10 Conclusion", "budget_pages": 0.15},
+    {"section_title": "Appendix", "content_bullets": ["metric decompositions", "proofs incl. tightness", "grouped weightings", "FluSight details and reconciliation", "grid details (cert fig, dose, families, masking)", "epsilon bound + hospice", "readmission", "Maher table", "unknown U", "literature screening", "reproducibility"]}
+  ]
+}

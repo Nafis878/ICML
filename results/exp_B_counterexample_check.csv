@@ -1,0 +1,19 @@
+domain,floor,growth,counterexamples,counterexamples_evaluated
+electricity generation share,0.02,1.1,0,0
+electricity generation share,0.02,1.25,0,0
+electricity generation share,0.02,1.5,0,0
+electricity generation share,0.05,1.1,0,0
+electricity generation share,0.05,1.25,0,0
+electricity generation share,0.05,1.5,0,0
+electricity generation share,0.1,1.1,0,0
+electricity generation share,0.1,1.25,0,0
+electricity generation share,0.1,1.5,0,0
+vaccination coverage share,0.02,1.1,1,0
+vaccination coverage share,0.02,1.25,0,0
+vaccination coverage share,0.02,1.5,1,0
+vaccination coverage share,0.05,1.1,1,0
+vaccination coverage share,0.05,1.25,0,0
+vaccination coverage share,0.05,1.5,1,0
+vaccination coverage share,0.1,1.1,1,0
+vaccination coverage share,0.1,1.25,0,0
+vaccination coverage share,0.1,1.5,1,0

@@ -1,0 +1,61 @@
+﻿
+=== determined subpopulation vs the hub's own oracle labels ===
+  large_decrease only          n=  27627  share=0.1574  counterexamples=0
+  large_decrease + decrease    n=  46146  share=0.2629  counterexamples=0
+
+  large_decrease by horizon:
+    h=0: n= 8861  determined= 6016 (0.679)  counterexamples=0
+    h=1: n= 8804  determined= 6849 (0.778)  counterexamples=0
+    h=2: n= 8746  determined= 7258 (0.830)  counterexamples=0
+    h=3: n= 8688  determined= 7504 (0.864)  counterexamples=0
+1,964,285 joined rows, 62 models
+392,857 complete (model, item) forecasts
+
+=== FIX 3: reconciliation with FluSight_Categorical_eval2026-12-17.html ===
+  first data table in the report is the RPS table
+  oracle-output.csv live on 2026-12-17: ['7132791b6c7ac952c642a43ee719558f13353cc1', '2026-12-16T14:12:19-05:00']
+  oracle-output.csv used here (HEAD): ['7132791b6c7ac952c642a43ee719558f13353cc1', '2026-12-16T14:12:19-05:00']
+  same snapshot: True
+  window {'window_start': '2026-10-10', 'window_end': '2026-12-12', 'count_match': 28, 'n_models': 28}
+  row_mean_vs_rps_pub        mean diff +0.0209  max|diff| 0.0326  equal at 2dp 2/28  spearman 0.952
+  row_mean_vs_brier_pub      mean diff -0.1841  max|diff| 0.2455  equal at 2dp 0/28  spearman 0.994
+  brier_item_vs_brier_pub    mean diff +0.3079  max|diff| 0.4123  equal at 2dp 0/28  spearman 0.994
+  brier_locavg_vs_brier_pub  mean diff +0.3064  max|diff| 0.4148  equal at 2dp 0/28  spearman 0.991
+  brier_item_half_vs_brier_pub mean diff +0.0004  max|diff| 0.0049  equal at 2dp 28/28  spearman 0.994
+  rps_item_vs_rps_pub        mean diff -0.0003  max|diff| 0.0045  equal at 2dp 28/28  spearman 0.977
+  rps_locavg_vs_rps_pub      mean diff -0.0030  max|diff| 0.0132  equal at 2dp 22/28  spearman 0.977
+
+=== FIX 1: 10 teams x 15,863 identical items ===
+                       items  BS_rep  BS_sup  mass_imp_mean  items_with_imp_mass  all_mass_imp_items   delta  delta_rel  rank_rep  rank_sup
+model                                                                                                                                      
+FluSight-ensemble      15863  0.5796  0.5777         0.0111               0.5972                   0  0.0019     0.0032         1         1
+FluSight-ens_q_cat     15863  0.5868  0.5866         0.0002               0.0091                   0  0.0002     0.0003         2         2
+FluSight-equal_cat     15863  0.8000  0.7528         0.1610               0.5972                   0  0.0472     0.0627         8         8
+PSI-PROF               15863  0.6055  0.6050         0.0007               0.0045                   0  0.0005     0.0008         3         3
+FluSight-baseline_cat  15863  0.8534  0.8534         0.0003               0.0025                   0  0.0000     0.0000        10        10
+CEPH-Rtrend_fluH       15863  0.6247  0.6174         0.0092               0.0275                   6  0.0073     0.0118         5         5
+CU-ensemble            15863  0.6161  0.6143         0.0044               0.5924                   0  0.0018     0.0029         4         4
+UMass-trends_ensemble  15863  0.7109  0.7108         0.0010               0.1466                   0  0.0001     0.0002         6         6
+UVAFluX-Ensemble       15863  0.7488  0.7237         0.0418               0.5972                   0  0.0251     0.0347         7         7
+UGA_flucast-Copycat    15863  0.8341  0.8340         0.0001               0.0015                   0  0.0001     0.0001         9         9
+  ranking identical under both scores: True
+
+  horizon structure (first team):
+            model  horizon  items  share_items_reduced_support  mean_feasible_categories  BS_rep  BS_sup  skill_vs_uniform5  skill_vs_uniform_feasible
+FluSight-ensemble        0   3968                       0.4168                    4.4617  0.5583  0.5574             0.3021                     0.2752
+FluSight-ensemble        1   3967                       0.5790                    4.2433  0.5750  0.5732             0.2813                     0.2420
+FluSight-ensemble        2   3965                       0.6663                    4.1009  0.6120  0.6099             0.2350                     0.1838
+FluSight-ensemble        3   3963                       0.7270                    3.9730  0.5729  0.5703             0.2838                     0.2279
+
+  skill-vs-horizon slope: uniform-5 reference vs feasible-support reference
+                model  slope_skill_uniform5  slope_skill_uniform_feasible  slope_diff  slope_diff_lo  slope_diff_hi
+    FluSight-ensemble               -0.0101                       -0.0200     -0.0099        -0.0131        -0.0072
+   FluSight-ens_q_cat               -0.0257                       -0.0376     -0.0119        -0.0155        -0.0089
+   FluSight-equal_cat                0.0000                        0.0000      0.0000         0.0000         0.0000
+             PSI-PROF               -0.0183                       -0.0299     -0.0116        -0.0148        -0.0088
+FluSight-baseline_cat               -0.0054                       -0.0206     -0.0152        -0.0184        -0.0125
+     CEPH-Rtrend_fluH                0.0143                        0.0110     -0.0033        -0.0077         0.0013
+          CU-ensemble                0.0111                       -0.0003     -0.0115        -0.0142        -0.0091
+UMass-trends_ensemble               -0.0424                       -0.0575     -0.0150        -0.0189        -0.0119
+     UVAFluX-Ensemble               -0.0357                       -0.0467     -0.0110        -0.0168        -0.0052
+  UGA_flucast-Copycat               -0.0260                       -0.0414     -0.0154        -0.0190        -0.0122

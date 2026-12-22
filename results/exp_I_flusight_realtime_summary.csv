@@ -1,0 +1,5 @@
+vintage,metric,pairs,rho_final_med,rho_rt_med,pi_rt_max,cert_naive,cert_robust,naive_cert_reordered_rt,robust_cert_reordered_rt,reordered_final,reordered_rt,reorder_disagree
+lenient,AUC[decrease],366.0,0.2520544035165337,0.26082021671075484,0.004294917680744453,49.0,33.0,0.0,0.0,11.0,12.0,1.0
+lenient,AUC[large_decrease],366.0,0.6898569570871261,0.7252413151022353,0.018484288354898338,0.0,0.0,0.0,0.0,42.0,44.0,4.0
+strict,AUC[decrease],366.0,0.25655837206702126,0.2768613545375024,0.005671077504725898,49.0,33.0,0.0,0.0,11.0,12.0,1.0
+strict,AUC[large_decrease],366.0,0.6898569570871261,0.7252413151022353,0.018484288354898338,0.0,0.0,0.0,0.0,43.0,46.0,3.0

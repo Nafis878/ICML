@@ -1,0 +1,6 @@
+dataset,seed,rule,category,spec,train_coverage,test_flagged,test_counterexamples,eps_hat,eps_upper95
+covertype,0,empirical,III,elevation >= 3438.0 => y=0,0.019711163153786106,92,0,0.0,0.03203786317545172
+covertype,1,empirical,III,elevation <= 2126.0 => y=0,0.019581056466302368,108,0,0.0,0.027357088699751154
+covertype,2,empirical,III,elevation >= 3435.0 => y=0,0.019646109810044235,105,0,0.0,0.028127624003676396
+covertype,3,empirical,III,elevation >= 3436.0 => y=0,0.019776216497527973,99,0,0.0,0.029806673773350886
+covertype,4,empirical,III,elevation <= 2120.0 => y=0,0.019646109810044235,102,0,0.0,0.028942819582926292

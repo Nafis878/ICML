@@ -1,0 +1,72 @@
+﻿                                   0           1                        2                   3                           4
+dataset                  readmission        bank                     bank               adult                   covertype
+rule                      documented  documented                empirical           empirical                   empirical
+category                           I           I                      III                 III                         III
+seeds                              5           5                        5                   5                           5
+spec_modal                                        duration <= 36.0 => y=0  age <= 18.0 => y=0  elevation >= 3438.0 => y=0
+spec_distinct                      0           0                        3                   1                           5
+test_flagged_mean              329.8         0.6                    600.2               292.0                       101.2
+counterexamples                    0           0                        2                   0                           0
+flagged_total                   1649           3                     3001                1460                         506
+eps_upper95_max             0.009903         1.0                 0.007245            0.010642                    0.032038
+rho_med                     0.018137         0.0                 0.059371            0.038622                    0.019906
+rho_min                     0.016663         0.0                 0.056361             0.03768                    0.017955
+rho_max                     0.020102    0.000274                 0.124474            0.041179                    0.021077
+bias_mean                   0.005934    0.000004                 0.004396            0.003315                    0.001845
+bias_max                    0.007177    0.000017                 0.007215            0.004282                    0.003673
+winner_changed                     0           0                        0                   0                           0
+val_selection_changed              0           0                        0                   0                           0
+honest_cost_mean                 0.0         0.0                      0.0                 0.0                         0.0
+honest_cost_max                  0.0         0.0                      0.0                 0.0                         0.0
+family_winner_changed              0           0                        0                   0                           0
+hp_changed_families                1           0                        1                   0                           0
+hp_cost_mean               -0.000052         0.0                 -0.00003                 0.0                         0.0
+kendall_med                 0.973856         1.0                 0.986928                 1.0                         1.0
+kendall_min                 0.921569         1.0                 0.960784            0.986928                         1.0
+top3_overlap_min                   2           3                        3                   3                           3
+pairs                            765         765                      765                 765                         765
+reordered                         12           0                        7                   1                           0
+reordered_cross_family            10           0                        7                   1                           0
+reordered_sig_rep_holm             0           0                        0                   0                           0
+reordered_sig_att_holm             0           0                        0                   0                           0
+reordered_sig_rep_bh               0           0                        0                   0                           0
+sig_rep_holm                     223         470                      470                 578                         707
+sig_att_holm                     220         470                      453                 576                         708
+sig_status_changed                17           0                       25                   4                           1
+sig_lost                          10           0                       21                   3                           0
+sig_gained                         7           0                        4                   1                           1
+certified_l0                     122         758                        0                   0                         587
+certified_l1                     129         760                        0                 331                         720
+cert_l0_and_reordered              0           0                        0                   0                           0
+cert_l1_and_reordered              0           0                        0                   0                           0
+reversals_identified_l1            0           0                        0                   0                           0
+pop_certified_holm                 0         462                        0                   0                         547
+possible_winners_med            15.0         1.0                     18.0                18.0                         4.0
+median_rank_range_med           15.0         0.0                     17.0                17.0                         3.5
+ap_shift_mean               0.000046         0.0                 0.001002            0.000216                    0.000022
+ap_kendall_med                   1.0         1.0                 0.986928                 1.0                         1.0
+ap_winner_changed                  0           0                        0                   0                           0
+pk_shift_mean                    0.0         0.0                 0.000189            0.000364                         0.0
+pk_kendall_med                   1.0         1.0                      1.0                 1.0                         1.0
+pk_winner_changed                  0           0                        0                   0                           0
+        dataset        rule  fraction  rho_med  bias_mean  reordered_mean  certified_mean  winner_changed
+0   readmission  documented      1.00   0.0181     0.0059             2.4            24.4               0
+1   readmission  documented      0.50   0.0092     0.0030             1.4            62.8               0
+2   readmission  documented      0.25   0.0046     0.0015             1.0            98.2               0
+3   readmission  documented      0.10   0.0019     0.0006             0.2           126.6               0
+4          bank  documented      1.00   0.0000     0.0000             0.0           151.6               0
+5          bank  documented      0.50   0.0000     0.0000             0.0           152.2               0
+6          bank  documented      0.25   0.0000     0.0000             0.0           153.0               0
+7          bank  documented      0.10   0.0000     0.0000             0.0           153.0               0
+8          bank   empirical      1.00   0.0594     0.0044             1.4             0.0               0
+9          bank   empirical      0.50   0.0306     0.0023             0.6             0.0               0
+10         bank   empirical      0.25   0.0155     0.0012             0.2             9.0               0
+11         bank   empirical      0.10   0.0062     0.0005             0.2            59.2               0
+12        adult   empirical      1.00   0.0386     0.0033             0.2             0.0               0
+13        adult   empirical      0.50   0.0198     0.0017             0.0            47.2               0
+14        adult   empirical      0.25   0.0100     0.0008             0.2            86.6               0
+15        adult   empirical      0.10   0.0040     0.0003             0.0           110.8               0
+16    covertype   empirical      1.00   0.0199     0.0018             0.0           117.4               0
+17    covertype   empirical      0.50   0.0101     0.0009             0.0           129.0               0
+18    covertype   empirical      0.25   0.0052     0.0005             0.0           138.0               0
+19    covertype   empirical      0.10   0.0020     0.0002             0.0           144.8               0

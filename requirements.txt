@@ -1,0 +1,15 @@
+# Exact versions used for every result in revision 4 (Python 3.11.9, Windows 10, 8 cores).
+numpy==2.4.6
+pandas==3.1.2
+scipy==1.17.1
+scikit-learn==1.9.1
+lightgbm==4.7.0
+xgboost==3.2.0
+pyarrow==27.0.0
+matplotlib==3.11.2
+pytest==9.2.0
+xlrd==2.0.2
+zstandard==0.26.0      # reads the Nextstrain metadata (lineage timing audit, E34)
+# deep extension of the classification study (CPU only; no GPU needed):
+#   pip install torch==2.16.0 --index-url https://download.pytorch.org/whl/cpu
+torch==2.16.0

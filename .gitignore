@@ -1,0 +1,19 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.ipynb_checkpoints/
+# LaTeX build files (paper.pdf and paper.bbl are kept)
+paper/*.aux
+paper/*.log
+paper/*.out
+paper/*.blg
+paper/*.synctex.gz
+paper/*.fls
+paper/*.fdb_latexmk
+# runs in progress on the local machine (pushed once finished)
+results/cls_deep/
+results/prophet/log.txt
+results/prophet/exp_Q_*
+# data never goes in the repository (downloaded by colab/run_colab.py)
+data/
+*.part

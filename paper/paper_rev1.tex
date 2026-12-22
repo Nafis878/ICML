@@ -1,0 +1,933 @@
+%%%%%%%% ICML 2027 SUBMISSION %%%%%%%%%%%%%%%%%
+\documentclass{article}
+
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{subcaption}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\newcommand{\theHalgorithm}{\arabic{algorithm}}
+
+\usepackage{icml2027}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{mathtools}
+\usepackage{amsthm}
+\usepackage[capitalize,noabbrev]{cleveref}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\Aatt}{A_{\mathrm{att}}}
+\newcommand{\Adet}{A_{\mathrm{det}}}
+\newcommand{\Arep}{A_{\mathrm{rep}}}
+\newcommand{\dset}{\mathcal{D}}
+\newcommand{\Srep}{S_{\mathrm{rep}}}
+\newcommand{\Satt}{S_{\mathrm{att}}}
+\newcommand{\Drep}{\Delta_{\mathrm{rep}}}
+\newcommand{\Datt}{\Delta_{\mathrm{att}}}
+\newcommand{\Ddet}{\Delta_{\mathrm{det}}}
+
+\icmltitlerunning{Scored on Outcomes That Cannot Occur}
+
+\begin{document}
+
+\twocolumn[
+\icmltitle{Scored on Outcomes That Cannot Occur:\\
+           What Impossible Outcomes Do to Benchmark Scores, Skill and Rankings}
+
+\icmlsetsymbol{equal}{*}
+
+\begin{icmlauthorlist}
+\icmlauthor{Anonymous Authors}{anon}
+\end{icmlauthorlist}
+
+\icmlaffiliation{anon}{Anonymous Institution}
+\icmlcorrespondingauthor{Anonymous Authors}{anon@example.com}
+
+\icmlkeywords{evaluation, proper scoring rules, skill scores, AUC, benchmarks, label design}
+
+\vskip 0.3in
+]
+
+\printAffiliationsAndNotice{}
+
+\begin{abstract}
+Public benchmarks routinely score systems on outcomes that cannot occur. In the
+CDC's \textsc{FluSight} influenza hub, $46{,}146$ of $175{,}495$ scored category
+rows describe a fall in admissions larger than the current count, and the hub's
+own outcome file records a positive on none. We first reproduce the hub's
+published Brier, ranked-probability and skill scores exactly for all $28$
+evaluated models, then show what these rows do. Scored per item on its achievable
+outcomes, rankings are unchanged, but the published \emph{skill} scores are
+measured against a reference that wastes probability on the impossible, and the
+share of items affected grows with horizon. Part of every team's skill is
+therefore arithmetic: $9\%$ of the ensemble's reported skill at horizon $0$,
+$20\%$ at horizon $3$; the decline of skill with horizon is steeper than reported
+for $8$ of $9$ teams, and the baseline model goes from indistinguishable from the
+reference to significantly worse. For pairwise metrics we give an exact blend
+identity, an exact reordering condition, and a new certificate that needs only
+published scores: a reported gap larger than the determined share cannot be
+reversed, and the bound is tight. It certifies $14$ of $15$ pairs on a published
+SARS-CoV-2 label without any predictions.
+\end{abstract}
+
+\section{Introduction}
+\label{sec:intro}
+
+Every week, dozens of teams submit influenza forecasts to the US CDC's
+\textsc{FluSight} hub, and the hub scores them
+\citep{flusight2026,mathis2024flusight}. One target asks for a probability
+distribution over five categories of change in weekly hospital admissions. The
+two decrease categories require admissions to fall by at least ten. Admissions
+cannot fall below zero, so whenever a location's current count is small those
+categories cannot occur, and which items those are is fixed by the baseline count
+and the published state population, both known to every forecaster before any
+forecast is made (\cref{fig:main}a).
+
+This is a large part of the benchmark: $46{,}146$ of $175{,}495$ scored rows are
+categories forbidden by this arithmetic, $78.7\%$ of forecast items contain at
+least one, and the hub's own outcome file records a positive on none of them.
+The construction is not peculiar to \textsc{FluSight}. Wherever a label is a
+threshold on a bounded quantity the same thing happens: with a proportion
+$f_t\in[0,U]$ and a growth factor $g>1$, the common target
+\begin{equation}
+Y \;=\; \mathbf{1}\!\left[f_{t+h} > g\, f_t\right]
+\label{eq:target}
+\end{equation}
+cannot be positive when $f_t \ge U/g$. Eligibility rules and censoring produce
+the same structure.
+
+\paragraph{What this paper is about.}
+Not that such outcomes exist --- that is arithmetic --- but what they do to the
+numbers a benchmark publishes, and when they change a conclusion drawn from them.
+
+\emph{First}, we make the measurement trustworthy. We reproduce the hub's
+published Brier score, ranked probability score and skill score to the report's
+precision for all $28$ models (\cref{sec:reproduce}), and we score every item on
+the outcomes it could actually have, which keeps the item set and the
+denominator fixed (\cref{sec:support}). This matters: averaging per category and
+then discarding the impossible rows changes the denominator and manufactures a
+uniform ``improvement'' equal to the share of rows removed.
+
+\emph{Second}, the effect lands on skill. A skill score compares a team with a
+reference forecast; \textsc{FluSight}'s reference spreads $0.2$ over all five
+categories, including those that cannot occur, and the share of items with
+impossible categories rises from $42\%$ at horizon $0$ to $73\%$ at horizon $3$.
+Measured against a reference that knows only the arithmetic, skill falls for
+every team at every horizon, by more at longer horizons
+(\cref{fig:main}b), and one published conclusion changes (\cref{sec:horizon}).
+
+\emph{Third}, for pairwise metrics such as AUC we give exact algebra: a blend
+identity for every pairwise-linear metric (\cref{sec:metrics}), an exact
+reordering condition, and a certificate that requires no predictions at all ---
+any reported gap larger than the determined share is safe, and no better
+constant exists (\cref{sec:flip}, \cref{fig:main}c).
+
+We do not claim that a separated leaderboard ordering was wrong;
+\cref{sec:limits} explains why our own theorem makes that rare. The contribution
+is a reproducible correction to published skill, a demonstration that the
+correction moves a horizon-level conclusion in a live public-health benchmark,
+and checks that a benchmark operator or a reader can apply from what is
+published.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=\textwidth]{figs/fig1_overview.pdf}
+\caption{\textbf{Impossible outcomes, what they do to skill, and when a ranking is
+safe.} \textbf{(a)} A \textsc{FluSight} item with last week's count of $6$: both
+decrease categories require a fall of at least $10$ admissions and cannot occur.
+\textbf{(b)} Brier skill of the \textsc{FluSight} ensemble against the hub's
+reference (uniform over all five categories; reproduces the published raw skill
+score) and against a support-aware reference (uniform over the categories that
+can occur), with $95\%$ block-bootstrap bands over weeks; the grey gap is skill
+attributable to arithmetic. \textbf{(c)} The published-score certificate
+(\cref{thm:pubcert}) on all $435$ pairwise comparisons of the grid study: pairs
+above the line $|\Drep|=\rho$ are certified without predictions; every observed
+reversal lies below it.}
+\label{fig:main}
+\end{figure*}
+
+\paragraph{Contributions.}
+\begin{itemize}\itemsep1pt
+\item An exact reproduction of a live benchmark's published evaluation
+      (\cref{sec:reproduce}) and an item-level score on achievable support that
+      isolates what impossible outcomes contribute (\cref{sec:support}).
+\item Evidence that published skill scores in \textsc{FluSight} are partly
+      arithmetic, increasingly so with horizon, with week-clustered intervals and
+      a conclusion that changes (\cref{sec:horizon}).
+\item An exact blend identity for every pairwise-linear metric, an exact
+      reordering condition, and a tight certificate from published scores alone
+      (\cref{sec:metrics,sec:flip}), evaluated on four further benchmarks
+      (\cref{sec:other}).
+\end{itemize}
+
+\section{Determined Subpopulations}
+\label{sec:setup}
+
+Let $(X_i,Y_i)_{i=1}^n$ be an evaluation set with $Y_i\in\{0,1\}$ and let
+$s:\mathcal{X}\to\mathbb{R}$ be any scorer.
+
+\begin{definition}[Determined set]
+\label{def:determined}
+A set $\dset\subseteq\mathcal{X}$ is \emph{determined at $c\in\{0,1\}$} if
+$Y_i=c$ for every $i$ with $X_i\in\dset$, and membership of $\dset$ is a
+function of $X_i$ alone.
+\end{definition}
+
+Membership is decided by features, so any model can in principle learn it; and
+the label on $\dset$ carries no information about model quality, because it was
+fixed before any model was fit. For a categorical forecast the same definition
+applies per category: a category is determined when the features fix its
+indicator.
+
+\begin{proposition}[Feasibility induces a determined set]
+\label{prop:feas}
+Let $f_t,f_{t+h}\in[0,U]$ and let $Y$ be as in \cref{eq:target} with $g>1$. Then
+$\dset=\{x: f_t(x)\ge U/g\}$ is determined at $0$.
+\end{proposition}
+\begin{proof}
+If $f_t\ge U/g$ then $gf_t\ge U\ge f_{t+h}$, so $f_{t+h}>gf_t$ fails.
+\end{proof}
+
+We write $q$ for attainable negatives, $m$ for determined negatives, and
+\begin{equation}
+\rho=\frac{m}{q+m},\qquad \varphi=\frac{m}{n}.
+\label{eq:rho}
+\end{equation}
+$\rho$ is the determined share \emph{of the negatives} and governs pairwise
+metrics such as AUC; $\varphi$ is the share of all rows and governs additive
+metrics. They are not interchangeable.
+
+\paragraph{Relation to case-mix and spectrum bias.}
+That discrimination depends on the composition of the evaluation sample is
+classical: \citet{ransohoff1978} showed that apparent diagnostic accuracy shifts
+with the mix of easy and hard cases, and \citet{janes2009} write a pooled AUC as
+a weighted average of covariate-specific AUCs. A determined subpopulation differs
+in a way that changes the prescription. Its label is known with certainty rather
+than merely predictable, so it carries no information about quality; its
+membership is an exact function of features, so it can be identified rather
+than estimated; and it is an artefact of the label definition rather than of the
+population, so removing it is correct rather than a distortion. Nor is this
+leakage in the sense of \citet{kaufman2012} or \citet{kapoor2023}: nothing from
+the future enters the features. The label is simply not a question for these rows.
+
+\section{Exact Identities}
+\label{sec:metrics}
+
+AUC is not linear over examples but is linear over \emph{pairs}
+\citep{hanley1982,tafvizi2022}, and nothing below is specific to its kernel.
+
+\begin{definition}[Pairwise-linear metric]
+\label{def:pairlin}
+$M$ is \emph{pairwise-linear} with kernel $\psi$ if
+$M=\frac{1}{|\mathcal{P}||\mathcal{N}|}\sum_{p\in\mathcal{P}}\sum_{n\in\mathcal{N}}
+\psi(s_p,s_n)$.
+\end{definition}
+
+AUC is $\psi(a,b)=\mathbf{1}[a>b]+\tfrac12\mathbf{1}[a=b]$; the class also
+contains Somers' $D$, the concordance index and every smooth surrogate
+$\sigma((a-b)/\tau)$.
+
+\begin{theorem}[Blend identity]
+\label{prop:blend}
+For any pairwise-linear $M$,
+$M_{\mathrm{rep}}=(1-\rho)\,M_{\mathrm{att}}+\rho\,M_{\mathrm{det}}$ exactly, at
+finite sample; hence $M_{\mathrm{rep}}-M_{\mathrm{att}}=\rho\,(M_{\mathrm{det}}-M_{\mathrm{att}})$.
+\end{theorem}
+\begin{proof}
+The pairs partition by the negative's membership of $\dset$ into blocks of size
+$Pq$ and $Pm$; a mean over a disjoint union is the size-weighted mean of block
+means, whatever $\psi$ is.
+\end{proof}
+
+The identity is elementary for AUC; we claim only its generality and what follows
+from it. Over $400$ random configurations each, it holds for four kernels
+(concordance, logistic, clipped margin, squared gap) to $3.3\times10^{-16}$. The
+bias is positive only when a scorer ranks determined negatives better than
+attainable ones: a scorer that reads the determining feature is flattered (mean
+pooled AUC bias $+0.061$ over the $29$ grid settings of \cref{sec:grid}); one that
+ignores it is not ($-0.002$). Additive metrics (Brier, log loss) decompose
+exactly with weight $\varphi$; substituting $\rho$ leaves residuals of $0.058$ and
+$0.162$ in a synthetic check. AUPRC does not decompose with any fixed convex
+weight (implied weight $1.056$), consistent with
+\citet{davis2006,saito2015,mcdermott2024}.
+
+\paragraph{Grouped AUC.} Within-group AUC averaged with weights is standard in
+recommendation \citep{zhu2017,zhou2018din,sun2023gauc}. With honest weight
+$w_t=P_tq_t$ and $\kappa_t=m_t/q_t$, the reported grouped AUC is exactly
+$\Srep=\sum_t w_t(A^{\mathrm{att}}_t+\kappa_tA^{\mathrm{det}}_t)/\sum_t
+w_t(1+\kappa_t)$: a score shift plus a reweighting. Splitting the two is a
+\citet{kitagawa1955} decomposition \citep{oaxaca1973,blinder1973} with the
+index-number problem --- over $400$ random configurations the two one-at-a-time
+attributions differ by up to $0.250$ --- which the two-player Shapley value
+resolves; weightings that ignore negatives ($w_t=P_t$, $w_t=1$) have no
+reweighting channel, but are not thereby safe (\cref{sec:groupedapp}).
+
+\section{When Does a Ranking Change?}
+\label{sec:flip}
+
+For scorers $i,j$ write $\Datt=M_{\mathrm{att}}^i-M_{\mathrm{att}}^j$ and
+$\Ddet$, $\Drep$ likewise. Subtracting two instances of \cref{prop:blend},
+\begin{equation}
+\Drep=(1-\rho)\Datt+\rho\Ddet.
+\label{eq:margin}
+\end{equation}
+
+\begin{theorem}[Exact reordering condition]
+\label{thm:flip}
+The reported and honest orderings of $i$ and $j$ differ if and only if $\Ddet$
+opposes $\Datt$ in sign and
+$\rho>\rho^{*}:=|\Datt|/(|\Datt|+|\Ddet|)$.
+\end{theorem}
+\begin{proof}
+By \cref{eq:margin}, $\Drep$ and $\Datt$ differ in sign iff
+$\rho|\Ddet|>(1-\rho)|\Datt|$ with the two opposed.
+\end{proof}
+
+\begin{theorem}[Stability certificate]
+\label{thm:cert}
+For $K$ scorers let $\rho_{\mathrm{crit}}$ be the minimum of $\rho^*_{ij}$ over
+pairs with $\mathrm{sign}\,\Ddet^{ij}\neq\mathrm{sign}\,\Datt^{ij}$ ($\infty$ if
+none). The reported ranking equals the honest ranking iff $\rho<\rho_{\mathrm{crit}}$.
+\end{theorem}
+
+\Cref{thm:cert} is an exact diagnostic, not an empirical predictor: it needs
+$\Datt$, i.e.\ the corrected scores, and its agreement with observed orderings
+is guaranteed by algebra, so we report such agreement only as a check of code.
+Its value is interpretive --- it says \emph{which} pair is the binding one and how
+far $\rho$ is from moving it. The binding part is the sign clause: determined sets
+are feature-identifiable, hence easy, so a stronger model usually ranks them
+better too; then the two deltas share a sign and no $\rho$ reorders the pair.
+Reordering needs a method weak on attainable examples but strong on determined
+ones --- typically a baseline that reads the determining feature directly.
+
+What a reader of a leaderboard lacks is exactly $\Datt$. The following needs only
+what is published.
+
+\begin{theorem}[Certificate from published scores]
+\label{thm:pubcert}
+Let the kernel take values in an interval of length $B$ (for AUC and per-row
+Brier, $B=1$). If $|\Drep|>\rho B$, then
+$\mathrm{sign}\,\Datt=\mathrm{sign}\,\Drep$. The constant is tight: for every
+$\rho\in(0,1)$ and $0<\delta<\rho B$ there are block scores in the admissible
+range with $\Drep=\delta$ and $\Datt<0$. Moreover, for each scorer,
+$(M_{\mathrm{rep}}-\rho\, b)/(1-\rho)\le M_{\mathrm{att}}\le(M_{\mathrm{rep}}-\rho\, a)/(1-\rho)$,
+where $[a,b]$ is the kernel's range.
+\end{theorem}
+\begin{proof}
+By \cref{eq:margin}, $(1-\rho)\Datt=\Drep-\rho\Ddet$ with $|\Ddet|\le B$, so
+$|\Drep|>\rho B$ fixes the sign. For tightness take $\Ddet\in(\delta/\rho,B]$;
+then $\Datt=(\delta-\rho\Ddet)/(1-\rho)<0$, and taking $\Ddet$ close to
+$\delta/\rho$ makes $|\Datt|$ arbitrarily small, so both differences are
+realised by block means inside $[a,b]$. The interval is
+\cref{prop:blend} with $M_{\mathrm{det}}\in[a,b]$.
+\end{proof}
+
+$\rho$ itself needs no predictions: it follows from the label definition and the
+class counts. The certificate is strong when $\rho$ is small and weak when it is
+large, and we report both regimes (\cref{tab:pubcert}). A random search over
+$200{,}000$ configurations finds no violation, and among the $118{,}082$
+uncertified ones a reversing $\Ddet$ always exists.
+
+\section{A Live Public Benchmark: \textsc{FluSight}}
+\label{sec:flusight}
+
+\textsc{FluSight} \citep{flusight2026} publishes every submission, the observed
+outcome for every scored item, and ranked evaluation reports. Its categorical
+target asks for a probability over \textsf{large decrease}, \textsf{decrease},
+\textsf{stable}, \textsf{increase} and \textsf{large increase} of weekly
+admissions. At horizon $h$, \textsf{large decrease} requires the rate to fall by
+at least $L(h)\in\{1.7,3,4,5\}$ per $100$k \emph{and} the count to fall by at
+least ten; \textsf{decrease} uses the stable band $S(h)\in\{0.3,0.5,0.7,1.0\}$ in
+place of $L(h)$.
+
+\paragraph{The determined set.} Counts are bounded below by zero, so the deepest
+achievable fall is the baseline count itself, and \textsf{large decrease} is
+impossible exactly when
+$y_{\mathrm{base}}<\max\{10,\,L(h)\,\mathrm{pop}/10^5\}$ --- a function of the
+item's observed baseline and its state's published population. Across the
+archive, $27{,}627$ of $35{,}099$ \textsf{large decrease} rows ($78.7\%$) are
+determined, rising from $67.9\%$ at $h=0$ to $86.4\%$ at $h=3$; with the
+determined \textsf{decrease} rows, $46{,}146$ of $175{,}495$ scored rows. The
+outcome file records a positive on none. Teams still place non-zero probability
+on $32.1\%$ of the $336{,}304$ forecast rows that fall on impossible categories.
+
+\subsection{Reproducing the published evaluation}
+\label{sec:reproduce}
+
+Every number below is computed from the hub's own outcome file at the commit
+that was live on the date of its categorical report. We recover the report's
+evaluation window from its per-model item counts (all $28$ match) and reproduce,
+to the report's two-decimal precision, the published ranked probability score
+\citep{epstein1969} for $28/28$ models, the published Brier score for $28/28$, and
+the published raw Brier skill score for $28/28$. One detail is needed: the
+published Brier column is the multi-category Brier score \citep{brier1950} halved,
+so that it lies in $[0,1]$, whereas the report's printed formula omits the factor.
+Because the reproduction is exact, everything that follows is a statement about
+the numbers the hub publishes, not about our approximation of them.
+
+\subsection{Scoring each item on its achievable support}
+\label{sec:support}
+
+For an item with forecast $p$ over five categories, outcome $o$ and feasible
+categories $F$, the published score is $\mathrm{BS}=\sum_c(p_c-o_c)^2$. We define
+the \emph{achievable-support} score
+\begin{equation}
+\mathrm{BS}_{\mathrm{sup}}=\sum_{c\in F}(\tilde p_c-o_c)^2,\qquad
+\tilde p_c=p_c\Big/\textstyle\sum_{c'\in F}p_{c'},
+\label{eq:bssup}
+\end{equation}
+the Brier score of the forecast conditioned on what can happen, which is proper
+on that support \citep{gneiting2007}. It changes neither the item set nor the
+denominator.
+
+\paragraph{A pitfall.} The tempting alternative --- average squared errors over
+(item, category) rows, then drop the determined rows --- changes the denominator.
+Because most teams put almost no mass on impossible categories, it yields a ratio
+of roughly $1-\varphi$ for every team: on the balanced panel below, an apparent
+``$16\%$ improvement'' that is pure normalisation. We avoid it throughout.
+
+\begin{table}[t]
+\caption{Ten \textsc{FluSight} teams on an identical set of $15{,}863$ items.
+$\mathrm{BS}$: published multi-category Brier (unhalved), $\mathrm{BS}_{\mathrm{sup}}$:
+\cref{eq:bssup}, lower is better. ``Mass'': mean probability on impossible
+categories. The ranking is identical under both scores.}
+\label{tab:flusight}
+\vskip 0.05in
+\centering
+\footnotesize
+\setlength{\tabcolsep}{2.6pt}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Team & $\mathrm{BS}$ & $\mathrm{BS}_{\mathrm{sup}}$ & diff. & mass \\
+\midrule
+FluSight-ensemble      & 0.5796 & 0.5777 & 0.0019 & 0.0111 \\
+FluSight-ens\_q\_cat   & 0.5868 & 0.5866 & 0.0002 & 0.0002 \\
+PSI-PROF               & 0.6055 & 0.6050 & 0.0005 & 0.0007 \\
+CU-ensemble            & 0.6161 & 0.6143 & 0.0018 & 0.0044 \\
+CEPH-Rtrend\_fluH      & 0.6247 & 0.6174 & 0.0073 & 0.0092 \\
+UMass-trends\_ensemble & 0.7109 & 0.7108 & 0.0001 & 0.0010 \\
+UVAFluX-Ensemble       & 0.7488 & 0.7237 & 0.0251 & 0.0418 \\
+FluSight-equal\_cat    & 0.8000 & 0.7528 & 0.0472 & 0.1610 \\
+UGA\_flucast-Copycat   & 0.8341 & 0.8340 & 0.0001 & 0.0001 \\
+FluSight-baseline\_cat & 0.8534 & 0.8534 & 0.0000 & 0.0003 \\
+\bottomrule
+\end{tabular}
+\vskip -0.1in
+\end{table}
+
+\Cref{tab:flusight} gives the result on the largest balanced panel (ten teams,
+$15{,}863$ identical items, $793{,}150$ rows). At item level, impossible
+categories do not flatter anyone; they cost teams in proportion to the mass placed
+on them --- $6.3\%$ of the score for the hub's own uniform forecast,
+\textsf{FluSight-equal\_cat}, $3.5\%$ for \textsf{UVAFluX-Ensemble}, under $0.4\%$
+for the leading teams. The ranking does not change. The consequence is elsewhere.
+
+\subsection{Skill, and how it decays with horizon}
+\label{sec:horizon}
+
+The hub reports skill $1-\overline{\mathrm{BS}}/\overline{\mathrm{BS}}_{\mathrm{ref}}$
+against \textsf{FluSight-equal\_cat}, which puts $0.2$ on every category --- and
+so pays for every impossible one. We compare it with a \emph{support-aware}
+reference, uniform over each item's feasible categories, with teams scored by
+\cref{eq:bssup}: a reference that knows only the arithmetic available to every
+forecaster. Neither reference uses outcome data. The share of panel items with an
+impossible category is $41.7\%$, $57.9\%$, $66.6\%$ and $72.7\%$ at $h=0,\dots,3$,
+so the two references diverge most at long horizons. Intervals are percentile
+intervals from $2{,}000$ block bootstraps over reference weeks.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figs/fig2_horizon_slopes.pdf}
+\caption{Change in Brier skill per week of horizon for each \textsc{FluSight}
+team, against the hub's reference and the support-aware reference. Right: the
+difference; ``n.s.'' marks the one team whose $95\%$ week-bootstrap interval
+includes zero.}
+\label{fig:horizon}
+\end{figure}
+
+\paragraph{Skill is partly arithmetic.} For every team at every horizon, skill
+against the support-aware reference is lower. For the ensemble the gap is $0.027$
+at $h=0$ and $0.056$ at $h=3$: $9\%$ and $20\%$ of its reported skill
+(\cref{fig:main}b). For the three leading teams the share is $9$--$11\%$ at $h=0$
+and $20$--$27\%$ at $h=3$; the gap grows from $h=0$ to $h=3$ for every team except
+one.
+
+\paragraph{Skill decays faster than reported.} The slope of skill against
+horizon is steeper under the support-aware reference for all nine non-reference
+teams, and the $95\%$ interval of the difference excludes zero for eight
+(\cref{fig:horizon}). For the ensemble the decline doubles, from $-0.010$ to
+$-0.020$ per week. \textsf{CU-ensemble}'s reported skill \emph{rises} with horizon
+($+0.011$ per week); against the support-aware reference it is flat ($-0.0003$).
+
+\paragraph{A conclusion that changes.} Against the hub's reference the
+\textsf{FluSight-baseline\_cat} model cannot be distinguished from the uniform
+forecast at any horizon: its skill intervals are $[-0.156,0.059]$,
+$[-0.181,0.037]$, $[-0.205,0.016]$ and $[-0.181,0.056]$. Against the support-aware
+reference it is significantly worse at horizons $1$, $2$ and $3$
+($[-0.239,-0.025]$, $[-0.281,-0.058]$, $[-0.275,-0.029]$).
+\textsf{UGA\_flucast-Copycat} changes the same way at $h=1$. We also checked the
+sign changes that a point estimate suggests for two further teams at $h=2,3$; none
+has an interval that excludes zero under either reference, and we do not claim
+them.
+
+\section{The Certificate on Other Benchmarks}
+\label{sec:other}
+
+\begin{table}[t]
+\caption{The published-score certificate (\cref{thm:pubcert}, $B=1$). A pair is
+certified (cert.) if $|\Drep|>\rho$; reord.: pairs whose ordering changes on
+correction. No certified pair was reordered anywhere.}
+\label{tab:pubcert}
+\vskip 0.05in
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+benchmark & metric & share & pairs & cert. & reord. \\
+\midrule
+Maher label       & AUC   & $\rho=0.012$ & 15 & 14 & 0 \\
+readmission       & AUC   & $\rho=0.018$ & 6  & 5  & 0 \\
+grid (6 scorers)  & AUC   & $0.0006$--$0.683$ & 435 & 197 & 19 \\
+\textsc{FluSight} & Brier & $\varphi=0.161$ & 45 & 0 & 0 \\
+ICLR reviewers    & AUC   & $\rho=0.275$ & 15 & 0  & 2 \\
+\bottomrule
+\end{tabular}
+\vskip -0.1in
+\end{table}
+
+\Cref{tab:pubcert} applies \cref{thm:pubcert} wherever the effect of a determined
+set on a ranking is in question. The per-scorer interval of \cref{thm:pubcert}
+contains the corrected AUC for all $16$ scorers of the three external AUC
+leaderboards.
+
+\paragraph{A published label.} \citet{maher2022} forecast SARS-CoV-2 spreading
+mutations with conjunctive criteria including a fold change of at least $10$, and
+report AUROC. A mutation whose baseline frequency exceeds $1/10$ everywhere it is
+observed is determined at $0$ by \cref{prop:feas}. Applying this published label
+to public Nextstrain lineage counts across $134$ countries gives $19{,}496$
+lineage-origin examples, $438$ positive, of which $229$ are determined and none
+positive ($\rho=0.012$). From the published scores alone, $14$ of $15$ pairs are
+certified; nothing reorders, and the two learned models attain $\Adet\ge0.999$, aligned
+with their honest margins (\cref{sec:maherdetail}). We label lineages, not
+amino-acid mutations, and cannot measure their $\rho$ on the GISAID data they use.
+
+\paragraph{LLM reviewers.} The ICLR review benchmark released with
+\citet{lu2024aiscientist} has $500$ submissions with real outcomes; $87$ have a
+maximum rating of at most $5$ and none was accepted, a feature-identifiable set
+with $\rho=0.275$ --- determined empirically, so the $\epsilon$-determined regime
+of \cref{prop:eps} with $\epsilon$ estimated at zero. Six released reviewer
+configurations each lose $0.026$ to $0.041$ AUC on correction, the best falling
+from $0.691$ to $0.660$, and two of fifteen pairs reorder. Neither pair was
+separated before correction ($\Pr[A\succ B]=0.58$ and $0.46$ under a stratified
+bootstrap), so this is not an overturned result: the determined set disturbs an
+ordering that was never established.
+
+\paragraph{Readmission.} A patient who dies in hospital cannot be readmitted. On
+$101{,}766$ diabetic encounters \citep{strack2014,strack2014paper}, $1{,}652$
+expired encounters contain no readmission ($\rho=0.018$). Four standard models
+under patient-grouped cross-validation do not reorder, and $5$ of $6$ pairs are
+certified from published scores. The bias is a property of the scorer: gradient
+boosting reaches $\Adet=0.972$ and gains $+0.0056$; logistic regression reaches
+$0.395$ and \emph{loses} $0.0046$ (\cref{sec:readmitdetail}).
+
+\paragraph{A synthetic grid.}
+\label{sec:grid}
+Four bounded-frequency domains --- influenza clade frequencies, SARS-CoV-2 lineage
+frequencies, electricity generation shares and vaccination coverage --- with label
+\cref{eq:target} at floors $\{0.02,0.05,0.10\}$ and $g\in\{1.10,1.25,1.50\}$ give
+$29$ evaluable settings, $42{,}971$ determined row-instances and no positive among
+them. A protocol fixed before outcomes were loaded covers the electricity and
+vaccination domains; the two virus domains were analysed first and are
+exploratory. With six scorers, $7$ of $29$ settings have a perturbed ranking and
+$19$ of $435$ pairs reorder; $15$ of those $19$ pair a heuristic with a learned
+model and only one pairs two learned models, as the sign clause predicts.
+\Cref{thm:pubcert} certifies $197$ pairs ($45\%$) from published scores alone.
+Vaccination coverage reaches $\rho=0.60$ and never flips (probability $\le0.006$)
+while influenza flips with probability up to $0.98$ (\cref{sec:gridapp}): what
+separates them is whether leading methods disagree on the determined rows, not
+how many there are.
+
+\section{Remedies}
+\label{sec:remedies}
+
+\paragraph{Score on achievable support and use a support-aware reference.}
+For \textsc{FluSight} this needs no change to the forecast format and no
+re-submission: \cref{eq:bssup} and the support-aware reference are computable from
+the published files. Reporting both skill scores side by side would show readers
+how much of a team's skill is arithmetic.
+
+\paragraph{Drop, and propagate the drop.} For pairwise metrics, restricting to
+attainable examples gives $\Aatt$ with zero bias; in the grouped case the drop
+must reach the weights. Dropping trades bias for variance: keeping is better iff
+$|\Adet-\Aatt|<\rho^{-1}\sqrt{V(A,P,q)-V(A,P,q{+}m)}$ (\cref{sec:dropkeep}), a
+break-even of $0.048$ at $\rho=0.02$ and $0.013$ at $\rho=0.30$ under the variance
+of \citet{hanley1982}.
+
+\paragraph{Never mask.} Forcing determined rows to rank last sets $\Adet=1$, the
+worst case of \cref{prop:blend}: bias $\rho(1-\Aatt)$. Across the grid, masking
+moves a baseline-independent scorer's mean bias from $-0.002$ to $+0.041$ and is
+worse in $24$ of $29$ settings.
+
+\paragraph{Write the label so the set is empty.} Joining the multiplicative arm to
+an absolute-increase arm with \emph{or} empties $\dset$; \citet{virogym2026} do
+exactly this and are unaffected.
+
+\section{Related Work}
+\label{sec:related}
+
+\emph{Forecast scoring}: the Brier score \citep{brier1950}, the ranked probability
+score \citep{epstein1969} and proper scoring rules \citep{gneiting2007} underlie
+the collaborative influenza evaluations of \citet{reich2019} and
+\citet{mathis2024flusight}; we take their scores as given and ask what part of
+them the support of the outcome explains. \emph{Metric critique}: the pair-based
+view of AUC \citep{hanley1982}, its attribution \citep{tafvizi2022}, coherent
+alternatives \citep{hand2009}, partial areas \citep{mcclish1989}, and
+precision--recall summaries \citep{davis2006,saito2015,mcdermott2024}.
+\emph{Leakage and evaluation validity} \citep{kaufman2012,kapoor2023,sharma2026leakage,rubachev2024tabred}.
+\emph{Benchmark audits} that re-run leaderboards and report what survives
+\citep{northcutt2021,recht2019,yu2025utboost,liu2026converged}.
+\citet{northcutt2021} find rankings unaffected by removing label errors and obtain
+reversals only once error prevalence is raised, which is \cref{thm:flip} read as a
+dose--response in $\rho$; their per-item predictions are not released, so we claim
+qualitative consistency only. Those audits change labels and must re-run an
+evaluation; a determined set changes no label, so the correction and both
+certificates are computable from what a benchmark already publishes.
+
+\section{Limitations}
+\label{sec:limits}
+
+\textbf{No separated leaderboard ordering changed.} In \textsc{FluSight} the
+ranking is identical under both scores, and the one external reordering
+(\cref{sec:other}) involves pairs never separated. \Cref{thm:flip} explains why
+this is expected: a reordering needs honest margins narrower than the bias, so
+the comparisons a determined set can overturn are close to those that were
+underpowered anyway. What changes in \textsc{FluSight} is skill and its horizon
+profile.
+
+\textbf{The support-aware reference is a choice.} It is the natural no-skill
+forecaster given public arithmetic, but a benchmark may prefer a different
+reference; our point is that the published reference is not no-skill on
+impossible outcomes, and we report both.
+
+\textbf{Scope of evidence.} The \textsc{FluSight} results cover one season's
+archive and ten teams on a balanced panel; the ICLR set is determined empirically,
+not by rule; the grid's virus domains are exploratory; and the grid results are
+reported from result files whose generating code is not part of the submitted
+artifact.
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+A quarter of the scored rows in a live public-health benchmark describe outcomes
+that could not have happened. Scored correctly, they do not move the ranking, but
+they inflate published skill --- by a fifth for the leading ensemble at the
+longest horizon --- and flatten how skill appears to decay with horizon. Both corrections are
+computable from what the benchmark already publishes, and so is a tight
+certificate for whether any pairwise ranking could move.
+
+\section*{Software and Data}
+All data are public. \textsc{FluSight} forecasts, outcome file, locations and
+reports are from the hub repository \citep{flusight2026}; the outcome file is
+the version live on the report date. The ICLR set is from
+\citet{lu2024aiscientist}; readmission data from \citet{strack2014}; viral
+frequencies from Nextstrain builds of open GenBank records. Code, result tables and
+the protocol file are provided as an anonymised archive.
+
+\section*{AI Use Statement}
+Generative AI assistance was used for literature search, writing and debugging
+analysis code, running experiments, and drafting the manuscript. All derivations
+were checked by the authors, every number was produced by code the authors
+inspected, and every citation was verified against Crossref or OpenAlex records.
+The authors take full responsibility for the content.
+
+\section*{Impact Statement}
+This paper presents work whose goal is to advance the field of Machine Learning.
+The evaluation practices examined are used in epidemic forecasting and clinical
+risk prediction, where overstated skill could misinform resource allocation; the
+corrections we propose are intended to reduce that risk.
+
+\bibliographystyle{icml2027}
+\bibliography{references}
+
+\newpage
+\appendix
+\onecolumn
+
+\section{Metric Decompositions}
+\label{sec:metricdetail}
+
+\paragraph{Four blocks.} With $\pi$ the determined share of positives and $\rho$
+of negatives, partitioning both classes splits the pairs into four blocks:
+\begin{equation}
+\Arep=(1-\pi)(1-\rho)A_{aa}+(1-\pi)\rho A_{ad}+\pi(1-\rho)A_{da}+\pi\rho A_{dd},
+\label{eq:general}
+\end{equation}
+verified to $2.2\times10^{-16}$ over $1{,}500$ random configurations. $A_{dd}$
+carries no information about skill. Setting $\pi=0$ recovers \cref{prop:blend}.
+
+\paragraph{Additive metrics.} For any per-example loss,
+$\frac1n\sum_i\ell_i=(1-\varphi)\frac{1}{n-m}\sum_{i\notin\dset}\ell_i
++\varphi\frac1m\sum_{i\in\dset}\ell_i$. In the synthetic check
+($\varphi=0.445$, $\rho=0.575$) the residual is $0$ with $\varphi$ and $0.058$
+(Brier) and $0.162$ (log loss) with $\rho$.
+
+\paragraph{AUPRC.} Precision at a threshold depends on everything ranked above
+it, so determined negatives act non-linearly; the implied convex weight in the
+synthetic check is $1.056$, outside $[0,1]$, and the residual at weight $\rho$ is
+$0.233$.
+
+\begin{table}[h]
+\caption{Which metrics decompose, and with which weight.}
+\label{tab:metrics}
+\begin{center}\small
+\begin{tabular}{lll}
+\toprule
+metric & decomposes & max residual \\
+\midrule
+AUC and every pairwise-linear metric & exactly, weight $\rho$ & $3.3\times10^{-16}$ \\
+Brier, log loss & exactly, weight $\varphi$ & $0$ \\
+AUPRC & no fixed weight & $0.233$ at weight $\rho$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{table}
+
+\section{Grouped AUC: Attribution and Weightings}
+\label{sec:groupedapp}
+
+\paragraph{Identity.} Within group $t$, \cref{prop:blend} gives
+$A^{\mathrm{rep}}_t=(A^{\mathrm{att}}_t+\kappa_tA^{\mathrm{det}}_t)/(1+\kappa_t)$, and the realised
+weight is $P_t(q_t+m_t)=w_t(1+\kappa_t)$; substituting and cancelling gives the
+identity of \cref{sec:metrics}.
+
+\paragraph{Attribution.} Let $v(\{S\})$ be the distortion from reported scores at
+honest weights, $v(\{W\})$ from honest scores at reported weights, and
+$v(\{S,W\})=\Srep-\Satt$. The Shapley value
+$\phi_S=\tfrac12v(\{S\})+\tfrac12[v(\{S,W\})-v(\{W\})]$, and symmetrically
+$\phi_W$, is the unique attribution satisfying efficiency, symmetry, linearity and
+the null-player axiom (immediate from Shapley uniqueness for two players); it is
+the average of the two orderings. Efficiency holds to $5.6\times10^{-17}$ over
+$400$ random configurations, where the two orderings differ by up to $0.250$
+(median $0.023$).
+
+\paragraph{Immune weightings.} Write $w_t=g(P_t,q_t)$. The weight channel is
+identically zero iff $g(P_t,q_t+m_t)=g(P_t,q_t)$ for every group, as for
+$w_t=P_t$ or $w_t\equiv1$; otherwise the realised weight is inflated by
+$\gamma_t=1+\kappa_t$ ($w_t=P_tq_t$) or $1+m_t/n_t$ ($w_t=n_t$). Immunity is not
+safety: for a baseline-dependent scorer the total bias is larger under the
+immune schemes because unweighted aggregation favours thin groups
+(\cref{tab:weight}).
+
+\begin{table}[h]
+\caption{Grouped AUC bias by weighting over $29$ settings, $95\%$ intervals from a
+domain-level cluster bootstrap ($B=2000$).}
+\label{tab:weight}
+\begin{center}\small
+\begin{tabular}{llll}
+\toprule
+weighting $w_t$ & baseline-dependent scorer & baseline-independent scorer & reweighting channel \\
+\midrule
+pair count $P_tq_t$ & $+0.055$ $[+0.007,+0.098]$ & $+0.006$ $[-0.014,+0.018]$ & non-zero \\
+row count $n_t$     & $+0.062$ $[+0.010,+0.118]$ & $+0.001$ $[-0.024,+0.018]$ & non-zero \\
+positives $P_t$     & $+0.078$ $[+0.004,+0.165]$ & $+0.010$ $[+0.002,+0.024]$ & $0$ \\
+unweighted $1$      & $+0.099$ $[+0.010,+0.219]$ & $+0.004$ $[-0.001,+0.007]$ & $0$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.55\textwidth]{figs/figA_grouped.pdf}
+\caption{A grouped leaderboard before and after correction (influenza,
+$\rho=0.683$, pair-count weighting, $27$ origins). The reported leader,
+frequency trajectory (GB, $0.966$), gives way to combined (GB, $0.908$); the
+naive-frequency baseline (GB) falls from $0.809$ to $0.394$. The reweighting
+channel alone ranges from $-0.104$ to $+0.189$ across methods.}
+\label{fig:grouped}
+\end{figure}
+
+\section{\textsc{FluSight} Details}
+\label{sec:flusightapp}
+
+\paragraph{Reconciliation.} Report: categorical evaluation of 2026-12-17. Outcome
+file: the commit live on that date, identical to the one used throughout. Window:
+reference dates from 2026-10-10, target dates to 2026-12-12; item counts match
+for $28/28$ models. Item-level RPS, halved item-level Brier and raw Brier skill
+against \textsf{FluSight-equal\_cat} each match the published values at two
+decimals for $28/28$ models (maximum absolute differences $0.0045$, $0.0049$,
+$0.0049$). The report holds an RPS table before its Brier table; a parser that
+takes the first table compares a Brier score with RPS.
+
+\paragraph{Determined share by horizon.} \textsf{large decrease} is determined in
+$67.9\%$, $77.8\%$, $83.0\%$ and $86.4\%$ of rows at $h=0,\dots,3$, with zero
+counterexamples at every horizon. On the panel the mean number of feasible
+categories is $4.46$, $4.24$, $4.10$ and $3.97$.
+
+\paragraph{Skill gap by team.} Gap between hub-reference and support-aware skill at
+$h=0,1,2,3$: ensemble $0.027, 0.039, 0.051, 0.056$; ens\_q\_cat $0.028, 0.039,
+0.055, 0.063$; PSI-PROF $0.029, 0.041, 0.056, 0.063$; CU-ensemble $0.026, 0.043,
+0.055, 0.060$; CEPH-Rtrend\_fluH $0.029, 0.043, 0.046, 0.039$; UMass-trends
+$0.033, 0.049, 0.067, 0.077$; UVAFluX $0.009, 0.021, 0.034, 0.041$; UGA-Copycat
+$0.038, 0.063, 0.081, 0.083$; baseline\_cat $0.042, 0.062, 0.077, 0.088$.
+Slopes of skill per week, hub $\to$ support-aware, with the $95\%$ interval of the
+difference: ensemble $-0.0101\to-0.0200$ $[-0.0131,-0.0072]$; ens\_q\_cat
+$-0.0257\to-0.0376$ $[-0.0155,-0.0089]$; PSI-PROF $-0.0183\to-0.0299$
+$[-0.0148,-0.0088]$; baseline\_cat $-0.0054\to-0.0206$ $[-0.0184,-0.0125]$;
+CEPH-Rtrend\_fluH $+0.0143\to+0.0110$ $[-0.0077,+0.0013]$; CU-ensemble
+$+0.0111\to-0.0003$ $[-0.0142,-0.0091]$; UMass-trends $-0.0424\to-0.0575$
+$[-0.0189,-0.0119]$; UVAFluX $-0.0357\to-0.0467$ $[-0.0168,-0.0052]$;
+UGA-Copycat $-0.0260\to-0.0414$ $[-0.0190,-0.0122]$.
+
+\section{The Synthetic Grid in Detail}
+\label{sec:gridapp}
+
+\paragraph{Data and protocol.} Influenza HA clade frequencies ($16{,}126$ rows,
+$27$ origins), SARS-CoV-2 lineages ($8{,}768$, $79$), electricity generation share
+($40{,}793$, $36$) and vaccination coverage ($3{,}065$, $40$); three-period
+windows; grouping by origin. The protocol file covers electricity and vaccination
+and carries no public timestamp; we call it a protocol fixed in advance, not a
+pre-registration. One ranking experiment used $600$ bootstrap replicates rather
+than the protocol's $1{,}000$.
+
+\paragraph{Scorers.} Current frequency, slope, slope minus current, logistic
+regression, gradient boosting and an MLP. An earlier scorer set also contained
+the exact negation of current frequency; with it, $15$ of $29$ settings appeared
+perturbed, $8$ of them only through that duplicate, so we exclude it.
+
+\paragraph{Certificate.} \Cref{fig:certgrid} shows $\rho$ against
+$\rho_{\mathrm{crit}}$ for the $29$ settings ($22$ preserved, $7$ perturbed);
+agreement is $29/29$, as the algebra requires.
+
+\begin{figure}[h]
+\centering
+\begin{minipage}{0.44\textwidth}
+\includegraphics[width=\textwidth]{figs/figA_certificate.pdf}
+\end{minipage}\hfill
+\begin{minipage}{0.54\textwidth}
+\caption{The stability certificate on $29$ grid settings with six scorers.
+Perturbed rankings lie above the diagonal $\rho=\rho_{\mathrm{crit}}$ and
+preserved ones below.}
+\label{fig:certgrid}
+\end{minipage}
+\end{figure}
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.9\textwidth]{figs/figA_dose.pdf}
+\caption{Dose--response, $g$ from $1.10$ to $1.90$, top-1 flip probability from
+$1{,}000$ block-bootstrap replicates. \textbf{(a)} Influenza: flip probability
+rises from $0.08$ at $g=1.10$ to a peak of $0.98$ at $g=1.60$. \textbf{(b)} Vaccination: $\rho$ reaches $0.60$ but
+$\rho^*$ stays near $1$ and flip probability never exceeds $0.006$.}
+\label{fig:dose}
+\end{figure}
+
+\paragraph{Named families.} Predictor families of the kind the influenza
+forecasting literature compares --- naive frequency, frequency trajectory, epitope
+and site, biophysical, combined --- each as logistic regression and gradient
+boosting \citep{huddleston2020}. The reported winner differs from the corrected
+winner in $2$ of $3$ settings; at $\rho=0.683$ the naive-frequency baseline falls
+from $0.856$ to $0.551$ (LR) and from $0.787$ to $0.372$ (GB). At floor $0.05$,
+$g=1.25$ the epitope and biophysical logistic models score below $0.5$ AUC
+($0.302$ and $0.282$ reported); we report this as observed and have not
+established its cause.
+
+\section{Drop or Keep}
+\label{sec:dropkeep}
+
+$\mathrm{MSE}_{\mathrm{keep}}=[\rho\Delta]^2+V(A,P,q{+}m)$ and
+$\mathrm{MSE}_{\mathrm{drop}}=V(A,P,q)$ with $\Delta=\Adet-\Aatt$, so keeping wins
+iff $|\Delta|<\Delta^*=\rho^{-1}\sqrt{V(A,P,q)-V(A,P,q{+}m)}$. With the variance of
+\citet{hanley1982}, $P=200$, $q=800$, $A=0.75$: $\Delta^*=0.048$ at $\rho=0.02$
+and $0.013$ at $\rho=0.30$.
+
+\section{Nearly Determined Sets}
+\label{sec:nearly}
+
+\begin{proposition}[$\epsilon$-determined bound]
+\label{prop:eps}
+If $\Pr(Y=1\mid x)\le\epsilon$ on $\dset$, with $\pi$ the realised share of
+positives in $\dset$ and $\rho$ of negatives, then
+$|\Arep-\Aatt|\le\rho|\Adet-\Aatt|+\pi$ and $\mathbb{E}[\pi]\le\epsilon|\dset|/P$.
+\end{proposition}
+\begin{proof}
+Apply \cref{eq:general}; the three blocks involving determined positives contribute
+at most $\pi$, and the remaining term is $(1-\pi)\rho(A_{ad}-A_{aa})$.
+\end{proof}
+
+Hospice discharges in the readmission data are unlikely, not impossible, to be
+followed by readmission: $771$ encounters, $43$ positive, $\epsilon=0.056$ against
+a base rate of $0.114$, $\pi=0.0038$, $\rho=0.0082$. The bound holds for all four
+models: observed $|\Arep-\Aatt|$ between $0.0001$ and $0.0020$ against bounds of
+$0.0039$ to $0.0066$.
+
+\section{Readmission in Detail}
+\label{sec:readmitdetail}
+
+Logistic regression, random forest, gradient boosting and an MLP under
+patient-grouped $5$-fold cross-validation, retaining expired encounters as several
+published pipelines do. Reported $\to$ corrected AUC ($\Adet$): LR $0.6408\to0.6454$
+($0.395$); RF $0.6638\to0.6626$ ($0.728$); GB $0.6716\to0.6660$ ($0.972$); MLP
+$0.6149\to0.6119$ ($0.778$). For RF against GB, $\rho=0.0184$ exceeds
+$\rho^*=0.0135$, but $\Datt=-0.0033$ and $\Ddet=-0.2435$ share a sign, so the
+determined rows widen the lead. Removing discharge disposition from the features
+moves every bias within $\pm0.002$.
+
+\section{The Maher Label: Full Leaderboard}
+\label{sec:maherdetail}
+
+\begin{table}[h]
+\caption{The published label of \citet{maher2022} on public lineage data
+($n=19{,}496$; $438$ positive; $229$ determined, $0$ positive; $\rho=0.012$).}
+\label{tab:maher}
+\begin{center}\small
+\begin{tabular}{lrrr}
+\toprule
+scorer & reported & corrected & $\Adet$ \\
+\midrule
+Gradient Boosting     & $0.9409$ & $0.9402$ & $0.999$ \\
+countries present     & $0.9076$ & $0.9071$ & $0.949$ \\
+Logistic Regression   & $0.9028$ & $0.9017$ & $1.000$ \\
+max country freq.     & $0.6645$ & $0.6716$ & $0.082$ \\
+Epi-Score (prev.)     & $0.6395$ & $0.6383$ & $0.739$ \\
+global frequency      & $0.5205$ & $0.5192$ & $0.632$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{table}
+
+\section{When the Bound Is Estimated}
+\label{sec:unknownU}
+
+If $\widehat U>U$ then $\widehat\dset\subset\dset$: some determined examples are
+missed and the residual bias has the form of \cref{prop:blend} with a smaller
+coefficient. If $\widehat U<U$, attainable examples are discarded and the result
+targets a different population. Over-estimating $U$ is the safer error; take $U$
+from the definition of the quantity, not from its observed maximum.
+
+\section{Literature Screening}
+\label{sec:auditdetail}
+
+A first criterion required a multiplicative threshold on a bounded quantity with a
+reported discrimination metric; it was widened to any feature-identifiable
+subpopulation with a known constant label, which produced the Maher and
+readmission cases. Sources: OpenAlex, SciSpace and web search; the Semantic
+Scholar API was unreachable and was not searched. Fully screened:
+\citet{maher2022} (included), \citet{virogym2026} (included; disjunctive label,
+empty determined set), \citet{strack2014paper} (included under the widened
+criterion) and \citet{huddleston2020} (excluded; continuous targets). We found no
+published result whose reported conclusion is demonstrably changed by correcting a
+determined set other than the \textsc{FluSight} horizon result of
+\cref{sec:horizon}.
+
+\end{document}

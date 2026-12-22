@@ -1,0 +1,2 @@
+units,origins,validation_corr_f0,validation_max_abs_f0,validation_det_agree,validation_det_counts,validation_det_meta,rt_coverage_median,final_flag,rt_flag,both,final_only,rt_only,final_counterexamples,rt_counterexamples,rt_cex_cp95,disagree_cp95
+43189,77,0.9997798077671807,0.01721402469791644,1.0,100,100,0.5176056240457327,100,97,82,18,15,0,0,0.030411804036931098,0.0010215424893839672

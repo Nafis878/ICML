@@ -1,0 +1,21 @@
+﻿2023-24
+2024-25
+2025-26
+2026-27
+family size 732 | reordered 55 {'AUC[decrease]': 13, 'AUC[large_decrease]': 42}
+holm_rep: reordered & significant 0 {}
+holm_att: reordered & significant 0 {}
+bh_rep: reordered & significant 5 {'AUC[large_decrease]': 5}
+bh_att: reordered & significant 5 {'AUC[large_decrease]': 5}
+raw p_rep<=0.05 & reordered: 6 | raw p_att<=0.05 & reordered: 6
+ season              metric                     i                     j    d_rep    d_att   p_rep   p_att  holm_rep  holm_att  bh_rep  bh_att
+2023-24 AUC[large_decrease] UMass-trends_ensemble      UVAFluX-Ensemble  0.10176 -0.01673 0.00015 0.46070     False     False    True   False
+2023-24 AUC[large_decrease]        MIGHTE-Nsemble      UVAFluX-Ensemble  0.07952 -0.00026 0.00179 0.99186     False     False    True   False
+2023-24 AUC[large_decrease]      CEPH-Rtrend_fluH      UVAFluX-Ensemble  0.08456 -0.02290 0.00397 0.35256     False     False    True   False
+2023-24 AUC[large_decrease]   SGroup-RandomForest          SigSci-TSENS -0.12872  0.02653 0.00806 0.60255     False     False    True   False
+2023-24 AUC[large_decrease]      UVAFluX-Ensemble          SigSci-TSENS -0.03491  0.15022 0.39166 0.00012     False     False   False    True
+2024-25 AUC[large_decrease]      UVAFluX-Ensemble FluSight-baseline_cat -0.07843  0.12089 0.15048 0.00169     False     False   False    True
+2024-25 AUC[large_decrease]      UVAFluX-Ensemble          SigSci-TSENS -0.02204  0.10916 0.66165 0.00378     False     False   False    True
+2024-25 AUC[large_decrease] FluSight-baseline_cat          SigSci-TSENS  0.05638 -0.01173 0.00845 0.51797     False     False    True   False
+2025-26 AUC[large_decrease] FluSight-baseline_cat      UVAFluX-Ensemble  0.05231 -0.21574 0.34219 0.00038     False     False   False    True
+2025-26 AUC[large_decrease] FluSight-baseline_cat          PSI-PROF_MOA  0.01823 -0.13451 0.76198 0.02183     False     False   False    True
