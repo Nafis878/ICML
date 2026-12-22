@@ -17,5 +17,5 @@ These rules come from PLAN.md and apply to every session.
 - The submission is double-blind: never link this repository or name the authors in the paper or the supplementary archive.
 - Keep the Limitations section. Report negative findings as prominently as positive ones.
 - Numbers not yet computed are written as `\PENDING{...}` and grepped before any build is called final.
-- `audit/numbers_registry.csv` maps every number in the paper to its source; `python -I code/audit_numbers.py --results results` must pass before a PDF is released.
+- `audit/numbers_registry.py` maps every number in the paper to its source; `python -I code/audit_numbers.py --results results` must pass before a PDF is released (`python -I build.py all` runs it with the paper build, the archive and the release scan).
 - Commits use `Nafis878 <Nafis878@users.noreply.github.com>`.
